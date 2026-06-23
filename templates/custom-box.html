@@ -1,0 +1,556 @@
+{% extends "base.html" %}
+
+{% block title %} Premium Cupcakes & Pastries - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<style>
+.cupcake-hero {
+    background: linear-gradient(135deg, #FF69B4 0%, #FFB6C1 50%, #FF1493 100%);
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.cupcake-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+    animation: sparkle 3s linear infinite;
+}
+@keyframes sparkle { 0%,100%{opacity:0.3} 50%{opacity:0.6} }
+.cupcake-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+.cupcake-grid {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #FFF8F0 0%, #FFE4EC 100%);
+}
+.cupcake-item {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(255,105,180,0.2);
+    transition: all 0.4s ease;
+    border: 3px solid transparent;
+    position: relative;
+}
+.cupcake-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #FF69B4, #FFB6C1, #FF1493);
+}
+.cupcake-item:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 25px 60px rgba(255,105,180,0.4);
+    border-color: #FF69B4;
+}
+.cupcake-image {
+    height: 280px;
+    background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.cupcake-image i {
+    font-size: 6rem;
+    z-index: 2;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+}
+.cupcake-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255,255,255,0.9);
+    color: #FF1493;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.cupcake-info {
+    padding: 30px;
+}
+.cupcake-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #C71585;
+    margin-bottom: 12px;
+}
+.cupcake-desc {
+    color: #DB7093;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+.cupcake-price-section {
+    background: linear-gradient(135deg, #FFF0F5, #FFE4EC);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    border: 2px dashed #FFB6C1;
+}
+.cupcake-price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #FF1493;
+}
+.cupcake-pack {
+    font-size: 0.95rem;
+    color: #DB7093;
+    font-style: italic;
+}
+.btn-cupcake-order {
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    border: none;
+    color: white;
+    padding: 16px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255,105,180,0.4);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none !important;
+    display: inline-block;
+}
+.btn-cupcake-order:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(255,105,180,0.6);
+    color: white;
+}
+.btn-cupcake-order::after {
+    content: '🧁';
+    margin-left: 10px;
+    font-size: 1.2rem;
+}
+.quick-order-section {
+    background: rgba(255,105,180,0.1);
+    padding: 40px;
+    border-radius: 25px;
+    border: 2px solid rgba(255,105,180,0.3);
+    margin-top: 60px;
+}
+@media (max-width: 768px) {
+    .cupcake-hero h1 { font-size: 2.5rem; }
+    .cupcake-grid { padding: 60px 0; }
+.cupcake-item { margin-bottom: 30px; }
+.col-lg-3.col-md-6 { margin-bottom: 1.5rem; }
+}
+.cupcake-grid {
+  scroll-margin-top: 100px;
+}
+
+/* Responsive Cupcake Item Cards */
+div.cupcake-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 20px 0;
+    margin-bottom: 40px;
+}
+@media (max-width: 991px) {
+    div.cupcake-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+    div.cupcake-grid { grid-template-columns: 1fr; }
+}
+.cupcake-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(255,105,180,0.15);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+.cupcake-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(255,105,180,0.3);
+    border-color: #FFB6C1;
+}
+.cupcake-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+.cupcake-card .card-body {
+    padding: 25px;
+    text-align: center;
+}
+.cupcake-card h4 {
+    font-family: 'Playfair Display', serif;
+    color: #C71585;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+.cupcake-card p {
+    color: #DB7093;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+.cupcake-card .price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #FF1493;
+    margin-bottom: 20px;
+    display: block;
+}
+.cupcake-card button {
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    border: none;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(255,105,180,0.4);
+}
+.cupcake-card button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(255,105,180,0.6);
+}
+</style>
+
+<script>
+function scrollToSection(sectionId) {
+  document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<!-- Elite Cupcake Hero -->
+<section class="cupcake-hero">
+    <div class="container">
+        <h1>Premium Cupcakes & Pastries ✨</h1>
+        <p class="lead mb-4" style="font-size: 1.4rem; opacity: 0.95;">Perfect bite-sized delights for every celebration. 100% Eggless • Freshly Baked Daily</p>
+        <div>
+<a href="#cupcakes" class="btn btn-lg me-3" style="background: rgba(255,255,255,0.2); border: 2px solid white; color: white; padding: 15px 40px; border-radius: 50px; font-weight: 600; backdrop-filter: blur(10px);" onclick="scrollToSection('cupcakes')">View Cupcakes 🧁</a>
+            <a href="#pastries" class="btn btn-lg" style="background: white; color: #FF69B4; padding: 15px 40px; border-radius: 50px; font-weight: 600;" onclick="scrollToSection('pastries')">View Pastries 🥮</a>
+        </div>
+    </div>
+</section>
+
+<!-- Cupcakes Grid -->
+<section id="cupcakes" class="cupcake-grid">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 style="font-family: 'Playfair Display'; color: #C71585; font-size: 3rem;">Premium Cupcakes Collection</h2>
+            <p class="lead text-muted">12 pcs per elegant box • Starting ₹350/box</p>
+        </div>
+
+        <!-- Sample Cupcake Item Cards -->
+        <div class="cupcake-grid">
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Chocolate Fantasy.jpg') }}" alt="Chocolate Truffle Cupcake" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Chocolate Truffle Cupcake</h4>
+                    <p>Rich chocolate cupcake with truffle frosting</p>
+                    <span class="price">₹120</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Red Velvet.jpg') }}" alt="Red Velvet Cupcake" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Red Velvet Cupcake</h4>
+                    <p>Classic red velvet with cream cheese frosting</p>
+                    <span class="price">₹130</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Vanilla Dream Cupcakes (12 pcsbox).jpg') }}" alt="Vanilla Sprinkle Cupcake" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Vanilla Sprinkle Cupcake</h4>
+                    <p>Soft vanilla cupcake topped with colorful sprinkles</p>
+                    <span class="price">₹110</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Strawberry Cream.jpg') }}" alt="Strawberry Delight Cupcake" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Strawberry Delight Cupcake</h4>
+                    <p>Fresh strawberry flavored cupcake</p>
+                    <span class="price">₹125</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Oreo Overload (12 pcsbox).jpg') }}" alt="Oreo Crunch Cupcake" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Oreo Crunch Cupcake</h4>
+                    <p>Chocolate cupcake topped with Oreo crumble</p>
+                    <span class="price">₹140</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Butterscotch Bliss.jpg') }}" alt="Butterscotch Bliss Cupcake" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Butterscotch Bliss Cupcake</h4>
+                    <p>Creamy butterscotch cupcake with caramel drizzle</p>
+                    <span class="price">₹135</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+{% for cupcake in cupcakes %}
+            <div class="col-lg-3 col-md-6">
+                <div class="cupcake-item" data-cake-id="{{ cupcake.id }}">
+                    <div class="cupcake-image">
+                        {% if cupcake.image and cupcake.image != '' %}
+                        <img src="{{ url_for('static', filename='images/' + cupcake.image) }}" alt="{{ cupcake.name }}" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; z-index:1;" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <i class="fas fa-birthday-cake" style="display:none; z-index:2;"></i>
+                        {% else %}
+                        <i class="fas fa-birthday-cake" style="z-index:2;"></i>
+                        {% endif %}
+                        <div class="cupcake-badge">{{ cupcake.pack_size }} pcs/box</div>
+                    </div>
+
+                    <div class="cupcake-info">
+                        <h3 class="cupcake-name">{{ cupcake.name.split('(')[0].strip() }}</h3>
+                        <p class="cupcake-desc">{{ cupcake.description }}</p>
+                        <div class="cupcake-price-section">
+                            <div class="cupcake-price">₹{{ cupcake.price }}</div>
+                            <div class="cupcake-pack">{{ cupcake.pack_size }} Premium Cupcakes per Box</div>
+                        </div>
+                        <a href="{{ url_for('gallery.cake_detail', cake_id=cupcake.id) }}" class="btn-cupcake-order" style="text-decoration: none !important;">Order Now</a>
+                    </div>
+                </div>
+            </div>
+{% endfor %}
+{% if not cupcakes %}
+            <div class="col-12 text-center py-5">
+                <div class="alert alert-info" role="alert" style="border-radius:20px; font-size:1.2rem;">
+                    <i class="fas fa-info-circle me-2"></i> Fresh cupcakes are baking! Check back soon.
+                </div>
+            </div>
+{% endif %}
+            <!-- Premium Static Cards -->
+            <div class="col-lg-3 col-md-6">
+                <div class="cupcake-item" style="background: linear-gradient(135deg, #FFD700, #FFB347); border-color:#FFD700;">
+                    <div class="cupcake-image" style="background: linear-gradient(135deg, #FFD700, #FFA500);">
+                        <i class="fas fa-gift" style="font-size:5rem; color:white; z-index:2;"></i>
+                        <div class="cupcake-badge" style="background:rgba(255,255,255,0.9); color:#DAA520;">NEW</div>
+                    </div>
+                    <div class="cupcake-info">
+                        <h3 class="cupcake-name" style="color:#B8860B;">Gift Box Premium</h3>
+                        <p class="cupcake-desc">Luxury ribbon-tied gift box with assorted bestsellers — perfect for celebrations!</p>
+                        <div class="cupcake-price-section" style="border-color:#FFD700;">
+                            <div class="cupcake-price" style="color:#DAA520;">₹650</div>
+                            <div class="cupcake-pack">12 Assorted Cupcakes</div>
+                        </div>
+                        <a href="{{ url_for('gallery.cupcake_customize') }}" class="btn-cupcake-order" style="background: linear-gradient(135deg, #FFD700, #FFA500); text-decoration: none !important;">Build Gift Box</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="cupcake-item" style="background: linear-gradient(135deg, #9370DB, #BA55D3); border-color:#9370DB;">
+                    <div class="cupcake-image" style="background: linear-gradient(135deg, #9370DB, #BA55D3);">
+                        <i class="fas fa-star" style="font-size:5rem; color:white; z-index:2;"></i>
+                        <div class="cupcake-badge" style="background:rgba(255,255,255,0.9); color:#8B008B;">POPULAR</div>
+                    </div>
+                    <div class="cupcake-info">
+                        <h3 class="cupcake-name" style="color:#8B008B;">Seasonal Special</h3>
+                        <p class="cupcake-desc">Limited-edition flavors curated by our head baker — changes every month!</p>
+                        <div class="cupcake-price-section" style="border-color:#9370DB;">
+                            <div class="cupcake-price" style="color:#8B008B;">₹550</div>
+                            <div class="cupcake-pack">12 Seasonal Cupcakes</div>
+                        </div>
+                        <a href="{{ url_for('contact.contact') }}" class="btn-cupcake-order" style="background: linear-gradient(135deg, #9370DB, #BA55D3); text-decoration: none !important;">Pre-Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pastries Section -->
+<section id="pastries" class="cupcake-grid" style="background: linear-gradient(135deg, #FFF5F8 0%, #FFE8F2 100%);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 style="font-family: 'Playfair Display'; color: #C71585; font-size: 3rem;">Exquisite Pastries</h2>
+            <p class="lead text-muted">10 pcs per luxury box • Starting ₹280/box</p>
+        </div>
+
+        <!-- Sample Pastry Item Cards -->
+        <div class="cupcake-grid">
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Classic Chocolate.jpg') }}" alt="Chocolate Éclair" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Chocolate Éclair</h4>
+                    <p>Classic French éclair with dark chocolate glaze</p>
+                    <span class="price">₹95</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Blueberry Cream.jpg') }}" alt="Berry Tartlet" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Berry Tartlet</h4>
+                    <p>Buttery pastry shell with fresh berries</p>
+                    <span class="price">₹105</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Choco Almond.jpg') }}" alt="Almond Croissant" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Almond Croissant</h4>
+                    <p>Flaky croissant with almond frangipane filling</p>
+                    <span class="price">₹115</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Lemon Burst Bliss (12 pcsbox).jpg') }}" alt="Lemon Bar" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Lemon Bar</h4>
+                    <p>Tangy lemon curd on buttery shortbread base</p>
+                    <span class="price">₹90</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Butterscotch Crunch.jpg') }}" alt="Cinnamon Roll" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Cinnamon Roll</h4>
+                    <p>Gooey cinnamon bun with cream cheese icing</p>
+                    <span class="price">₹100</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+            <div class="cupcake-card">
+                <img src="{{ url_for('static', filename='images/Pistachio Rose Cupcakes.jpg') }}" alt="Macaron Box" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/default-cake.png') }}'">
+
+                <div class="card-body">
+                    <h4>Macaron Box</h4>
+                    <p>Assorted French macarons in 5 flavors</p>
+                    <span class="price">₹125</span>
+                    <button>Add to Box</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+{% for pastry in pastries %}
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="cupcake-item" data-cake-id="{{ pastry.id }}">
+                    <div class="cupcake-image" style="background: linear-gradient(135deg, #FFD700, #FFA500);">
+                        {% if pastry.image and pastry.image != '' %}
+                        <img src="{{ url_for('static', filename='images/' + pastry.image) }}" alt="{{ pastry.name }}" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; z-index:1;" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <i class="fas fa-cookie-bite" style="display:none; z-index:2;"></i>
+                        {% else %}
+                        <i class="fas fa-cookie-bite" style="z-index:2;"></i>
+                        {% endif %}
+                        <div class="cupcake-badge">{{ pastry.pack_size }} pcs/box</div>
+                    </div>
+
+                    <div class="cupcake-info">
+                        <h3 class="cupcake-name">{{ pastry.name.split('(')[0].strip() }}</h3>
+                        <p class="cupcake-desc">{{ pastry.description }}</p>
+                        <div class="cupcake-price-section">
+                            <div class="cupcake-price">₹{{ pastry.price }}</div>
+                            <div class="cupcake-pack">{{ pastry.pack_size }} Premium Pastries per Box</div>
+                        </div>
+                        <a href="{{ url_for('gallery.cake_detail', cake_id=pastry.id) }}" class="btn-cupcake-order" style="text-decoration: none !important;">Order Now</a>
+                    </div>
+                </div>
+            </div>
+{% endfor %}
+{% if not pastries %}
+            <div class="col-12 text-center py-5">
+                <div class="alert alert-info" role="alert" style="border-radius:20px; font-size:1.2rem;">
+                    <i class="fas fa-info-circle me-2"></i> Fresh pastries are in the oven! Check back soon.
+                </div>
+            </div>
+{% endif %}
+            <!-- Premium Pastry Static Cards -->
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="cupcake-item" style="background: linear-gradient(135deg, #20B2AA, #48D1CC); border-color:#20B2AA;">
+                    <div class="cupcake-image" style="background: linear-gradient(135deg, #20B2AA, #48D1CC);">
+                        <i class="fas fa-leaf" style="font-size:5rem; color:white; z-index:2;"></i>
+                        <div class="cupcake-badge" style="background:rgba(255,255,255,0.9); color:#008B8B;">VEGAN</div>
+                    </div>
+                    <div class="cupcake-info">
+                        <h3 class="cupcake-name" style="color:#008B8B;">Vegan Pastry Box</h3>
+                        <p class="cupcake-desc">Plant-based, dairy-free pastries crafted with almond milk and coconut butter.</p>
+                        <div class="cupcake-price-section" style="border-color:#20B2AA;">
+                            <div class="cupcake-price" style="color:#008B8B;">₹420</div>
+                            <div class="cupcake-pack">10 Vegan Pastries</div>
+                        </div>
+                        <a href="{{ url_for('contact.contact') }}" class="btn-cupcake-order" style="background: linear-gradient(135deg, #20B2AA, #48D1CC); text-decoration: none !important;">Pre-Order</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="cupcake-item" style="background: linear-gradient(135deg, #DC143C, #FF6347); border-color:#DC143C;">
+                    <div class="cupcake-image" style="background: linear-gradient(135deg, #DC143C, #FF6347);">
+                        <i class="fas fa-fire" style="font-size:5rem; color:white; z-index:2;"></i>
+                        <div class="cupcake-badge" style="background:rgba(255,255,255,0.9); color:#8B0000;">HOT</div>
+                    </div>
+                    <div class="cupcake-info">
+                        <h3 class="cupcake-name" style="color:#8B0000;">Spiced Collection</h3>
+                        <p class="cupcake-desc">Warm cinnamon, cardamom, and nutmeg-infused pastries for cozy evenings.</p>
+                        <div class="cupcake-price-section" style="border-color:#DC143C;">
+                            <div class="cupcake-price" style="color:#8B0000;">₹380</div>
+                            <div class="cupcake-pack">10 Spiced Pastries</div>
+                        </div>
+                        <a href="{{ url_for('gallery.cupcake_customize') }}" class="btn-cupcake-order" style="background: linear-gradient(135deg, #DC143C, #FF6347); text-decoration: none !important;">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Order Section -->
+<section class="quick-order-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h3 style="color: #FF1493; font-family: 'Playfair Display'; font-size: 2.2rem;">Quick Cupcake Order ✨</h3>
+                <p class="lead">Bulk orders? Custom flavors? Contact our elite bakers for special requests.</p>
+            </div>
+            <div class="col-lg-4 text-center">
+                <a href="{{ url_for('gallery.cupcake_customize') }}" class="btn" style="background: linear-gradient(135deg, #FF69B4, #FF1493); color: white; padding: 18px 50px; border-radius: 50px; font-size: 1.2rem; font-weight: bold; box-shadow: 0 10px 30px rgba(255,105,180,0.4);">Custom Mix 🧁</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

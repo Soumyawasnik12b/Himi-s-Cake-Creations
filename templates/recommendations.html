@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Personalized Recommendations - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/customer-dashboard.css') }}">
+<style>
+  .reco-hero {
+    background: linear-gradient(135deg, #FF6B9D 0%, #A8EDEA 100%);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+    border-radius: 0 0 50px 50px;
+    margin-bottom: 3rem;
+  }
+  .cake-grid {
+    gap: 1.5rem;
+  }
+  .reco-card {
+    border: none;
+    box-shadow: 0 10px 40px rgba(255,107,157,0.2);
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+  .reco-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(255,107,157,0.3);
+  }
+  .reco-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, #10B981, #34D399);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper customer-dashboard">
+  <div class="reco-hero">
+    <div class="container">
+      <h1 class="display-3 fw-bold mb-3">✨ Your Perfect Picks</h1>
+      <p class="lead mb-4">Handpicked just for you based on likes &amp; orders</p>
+      <span class="badge fs-5 px-4 py-2" style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);">{{ recommended_cakes|length }} recommendations</span>
+    </div>
+  </div>
+
+  <div class="container">
+    {% if recommended_cakes %}
+    <div class="row cake-grid">
+      {% for cake in recommended_cakes %}
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card reco-card h-100">
+          <div class="reco-badge">
+            {% if cake.reason == 'liked' %}♥ Liked{% elif cake.reason == 'ordered' %}📦 Ordered{% else %}⭐ Trending{% endif %}
+          </div>
+          <img src="{{ url_for('static', filename='images/' + cake.image) if cake.image else url_for('static', filename='images/cake-placeholder.jpg') }}" class="card-img-top" alt="{{ cake.name }}" style="height: 280px; object-fit: cover;" onerror="this.src='{{ url_for('static', filename='images/cake-placeholder.jpg') }}'">
+          <div class="card-body">
+            <h5 class="card-title">{{ cake.name }}</h5>
+            <p class="card-text">{{ cake.description }}</p>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h4 class="text-primary mb-0">₹{{ cake.price }}</h4>
+              <button class="btn btn-success btn-sm like-btn-reco" data-cake-id="{{ cake.id }}">
+                {% if cake.reason == 'liked' %}♥ Liked{% else %}♡ Like{% endif %}
+              </button>
+            </div>
+            <a href="{{ url_for('gallery.cake_detail', cake_id=cake.id, category=cake.category) }}" class="btn btn-primary w-100">
+              Order Now
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-10">
+      <i class="fas fa-sparkles fa-6x text-muted mb-5"></i>
+      <h2 class="display-4 text-muted mb-4">Discover Your Favorites</h2>
+      <p class="lead text-muted mb-5">Like some cakes or place an order to get personalized recommendations!</p>
+      <div class="d-grid d-md-flex gap-3 justify-content-center">
+        <a href="{{ url_for('gallery.gallery') }}" class="btn btn-primary btn-lg px-5">
+          <i class="fas fa-cake-slice me-2"></i>Browse All Cakes
+        </a>
+        <a href="{{ url_for('customize.customize') }}" class="btn btn-outline-primary btn-lg px-5">
+          <i class="fas fa-magic me-2"></i>Custom Cake
+        </a>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="text-center mt-8">
+      <a href="{{ url_for('auth.profile') }}" class="btn btn-link">
+        ← Back to Dashboard
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('click', function(e) {
+  if (e.target.matches('.like-btn-reco')) {
+    e.target.classList.toggle('active');
+    e.target.innerHTML = e.target.classList.contains('active') ? '♥ Liked' : '♡ Like';
+  }
+});
+</script>
+{% endblock %}

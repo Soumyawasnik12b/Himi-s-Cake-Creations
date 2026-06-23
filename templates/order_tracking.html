@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}Track Order - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<style>
+    .tracking-section {
+        padding: 60px 0;
+    }
+    
+    .tracking-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .order-id-input {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .order-id-input input {
+        max-width: 300px;
+        text-align: center;
+    }
+    
+    .tracking-timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+    
+    .tracking-timeline::before {
+        content: '';
+        position: absolute;
+        left: 8px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #ddd;
+    }
+    
+    .timeline-item {
+        position: relative;
+        padding-bottom: 30px;
+    }
+    
+    .timeline-item:last-child {
+        padding-bottom: 0;
+    }
+    
+    .timeline-dot {
+        position: absolute;
+        left: -26px;
+        top: 0;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #ddd;
+    }
+    
+    .timeline-item.completed .timeline-dot {
+        background: #198754;
+    }
+    
+    .timeline-item.active .timeline-dot {
+        background: #D4AF37;
+        animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+        50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+    }
+    
+    .timeline-content h5 {
+        margin-bottom: 5px;
+    }
+    
+    .timeline-content p {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="tracking-section">
+    <div class="container">
+        <h1 class="text-center mb-5" style="font-family: 'Playfair Display', serif; color: #D4AF37;">Track Your Order</h1>
+        
+        {% if error %}
+        <div class="alert alert-danger text-center">{{ error }}</div>
+        {% endif %}
+        
+        <div class="tracking-card">
+            <form action="{{ url_for('order.track_order', order_id='-') }}" method="GET" class="order-id-input">
+                <div class="mb-3">
+
+                    <label for="order-id-input">Enter Order ID (e.g. HCC-ABC123)</label>
+                    <input type="text" id="order-id-input" name="order_id" class="form-control" placeholder="HCC-ABC123" maxlength="20" required>
+
+                </div>
+                <button type="submit" class="btn btn-primary">Track Order</button>
+            </form>
+            
+            {% if order %}
+            <hr>
+            
+
+            <div class="text-center mb-4">
+                <h4>Order #<span id="track-order-id">{{ order.order_id }}</span></h4>
+                <span class="badge bg-success">{{ order.order_status }}</span>
+                <p><strong>Cake:</strong> {{ order.cake_name or order.flavour or 'Custom Cake' }}</p>
+                <p><strong>Order Date:</strong> {{ order.order_date }}</p>
+                <p><strong>Delivery Date:</strong> {{ order.delivery_date }}</p>
+                <p><strong>Price:</strong> ₹{{ order.total_price }}</p>
+            </div>
+
+            <button id="track-refresh" class="btn btn-outline-primary btn-sm mb-3">🔄 Refresh Status</button>
+            
+            <div class="tracking-timeline">
+                <div class="timeline-item {% if order.order_status in ['Received', 'In Process', 'Ready', 'Out for Delivery', 'Delivered'] %}completed{% endif %}">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h5>Order Received</h5>
+                        <p>{{ order.order_date }}</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item {% if order.order_status in ['In Process', 'Ready', 'Out for Delivery', 'Delivered'] %}completed{% elif order.order_status == 'In Process' %}active{% endif %}">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h5>Processing</h5>
+                        <p>Your cake is being prepared</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item {% if order.order_status in ['Ready', 'Out for Delivery', 'Delivered'] %}completed{% elif order.order_status == 'Ready' %}active{% endif %}">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h5>Ready</h5>
+                        <p>Cake is ready for delivery</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item {% if order.order_status == 'Out for Delivery' %}active{% endif %}">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h5>Out for Delivery</h5>
+                        <p>Your cake is on the way</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item {% if order.order_status == 'Delivered' %}completed{% endif %}">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h5>Delivered</h5>
+                        <p>Enjoy your cake!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <h5>Order Summary</h5>
+                <p><strong>Item:</strong> 
+                    {% if order.order_type == 'custom' %}
+                    Custom Cake - {{ order.flavour|title }}
+                    {% else %}
+                    {{ order.cake_name }}
+                    {% endif %}
+                </p>
+                <p><strong>Delivery Date:</strong> {{ order.delivery_date }}</p>
+                <p><strong>Total Amount:</strong> ₹{{ order.total_price }}</p>
+    </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const input = document.getElementById('order-id-input');
+  if (input) {
+    input.addEventListener('input', function(e) {
+      e.target.value = e.target.value.toUpperCase().trim();
+    });
+    input.addEventListener('submit', function(e) {
+      if (!e.target.value.trim()) {
+        e.preventDefault();
+        alert('Please enter Order ID');
+      }
+    });
+  }
+});
+</script>
+<script src="{{ url_for('static', filename='js/track-order.js') }}"></script>
+{% endblock %}
+

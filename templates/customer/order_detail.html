@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.order_id }} - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/customer-dashboard.css') }}">
+<style>
+  .order-detail-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 24px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+  }
+  .order-image-large {
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    height: 420px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    border: 8px solid white;
+  }
+  .section-card {
+    background: #ffffff;
+    position: relative;
+    z-index: 1;
+
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.05);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .status-timeline {
+    position: relative;
+    z-index: 2;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .status-step {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .status-step.completed .status-circle {
+    background: linear-gradient(135deg, #10b981, #059669);
+  }
+  .status-step.current .status-circle {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    box-shadow: 0 0 20px rgba(59,130,246,0.4);
+  }
+  .status-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .status-line {
+    height: 4px;
+    background: #e5e7eb;
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    right: 0;
+    z-index: 1;
+  }
+  .status-step.completed .status-line {
+    background: linear-gradient(135deg, #10b981, #059669);
+  }
+  .btn-back-orders {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    border-radius: 16px;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+  .btn-back-orders:hover {
+    background: rgba(255,255,255,0.3);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .section-title {
+    font-size: 0.98rem;
+    letter-spacing: 0.2px;
+  }
+
+  .info-row {
+    border: 1px solid rgba(0,0,0,0.04);
+    background: linear-gradient(180deg, rgba(0,0,0,0.015), rgba(0,0,0,0));
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .info-label {
+    font-size: 0.78rem;
+    color: rgba(0,0,0,0.55);
+    margin-bottom: 6px;
+  }
+
+  .info-value {
+    font-weight: 600;
+  }
+
+  .order-cake-image-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 440px;
+    padding: 18px;
+    background: #fff8fb;
+    border: 1px solid rgba(255, 105, 180, 0.16);
+    border-radius: 28px;
+    margin-bottom: 18px;
+  }
+
+  .order-cake-image {
+    width: 100%;
+    max-width: 760px;
+    height: 420px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.14);
+    border: 8px solid #fff;
+  }
+
+  .muted-block {
+    color: rgba(0,0,0,0.62);
+    line-height: 1.6;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="position:relative; z-index:1;">
+  <!-- Back Button + Title -->
+  <div class="mb-4">
+    <a href="{{ order.back_url or url_for('orders.user_orders') }}" class="btn btn-back-orders mb-3">
+      <i class="fas fa-arrow-left me-2"></i>Back to Orders
+    </a>
+    <div class="d-flex justify-content-between align-items-center">
+      <h1 class="mb-0 fw-bold">Order #{{ order.order_id }}</h1>
+      <span class="badge bg-success px-4 py-2 fs-5 fw-semibold rounded-pill">
+        {{ order.order_status or 'Processing' }}
+      </span>
+    </div>
+  </div>
+
+  <div class="row g-5">
+    <!-- Order Summary -->
+    <div class="col-lg-3">
+      <div class="section-card h-100">
+        <div class="p-4">
+          <h5 class="fw-bold mb-4 border-bottom pb-3">
+            <i class="fas fa-file-invoice me-2 text-primary"></i>Order Summary
+          </h5>
+          <div class="mb-3">
+            <label class="text-muted small">Order Date</label>
+            <div class="h5 fw-semibold">{{ order.order_date }}</div>
+          </div>
+          <div class="mb-3">
+            <label class="text-muted small">Delivery Date</label>
+            <div class="h6">{{ order.delivery_date or 'TBD' }}</div>
+          </div>
+          <div class="mb-3">
+            <label class="text-muted small">Payment Method</label>
+            <div class="h6">{{ order.payment_method }}</div>
+          </div>
+          <div class="mb-4">
+            <label class="text-muted small">Total Amount</label>
+            <div class="h3 fw-bold text-success mb-1">₹{{ order.total_price }}</div>
+            <small class="text-success">✓ Paid</small>
+          </div>
+          
+          <!-- Status Timeline -->
+          <h6 class="mb-3">Order Progress</h6>
+          <div class="status-timeline">
+            {% set statuses = [
+              {'step': 'Received', 'icon': '📥', 'complete': order.order_status != 'Received'},
+              {'step': 'Processing', 'icon': '🔥', 'complete': order.order_status in ['Ready', 'Out for Delivery', 'Delivered']},
+              {'step': 'Ready', 'icon': '✅', 'complete': order.order_status in ['Out for Delivery', 'Delivered']},
+              {'step': 'Delivered', 'icon': '🚚', 'complete': order.order_status == 'Delivered'}
+            ] %}
+            {% for status in statuses %}
+            <div class="status-step {% if status.complete %}completed{% elif loop.first and order.order_status == status.step %}current{% endif %}">
+              <div class="status-circle">
+                {{ status.icon }}
+              </div>
+              <div class="ms-4">
+                <div class="fw-semibold">{{ status.step }}</div>
+                <small class="text-muted">{{ 'Completed' if status.complete else 'Pending' }}</small>
+              </div>
+              {% if not loop.last %}<div class="status-line"></div>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content: Cake + Customer -->
+    <div class="col-lg-9">
+      <div class="row g-4">
+        <!-- Cake Details -->
+        <div class="col-12">
+          <div class="section-card">
+            <div class="p-5">
+              <h5 class="fw-bold mb-4 border-bottom pb-3">
+                <i class="fas fa-birthday-cake me-2 text-danger"></i>Cake Details
+              </h5>
+              <div class="order-cake-image-wrap">
+                <img src="{{ url_for('static', filename=order.cake_image) }}" 
+                     alt="{{ order.cake_name or 'Custom Cake' }}"
+                     class="order-cake-image">
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="info-row">
+                    <div class="info-label">Cake Name</div>
+                    <div class="info-value">{{ order.cake_name or order.flavour|title ~ ' Custom Cake' }}</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="info-row">
+                    <div class="info-label">Flavor</div>
+                    <div class="info-value text-primary">{{ order.flavour or 'N/A' }}</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="info-row">
+                    <div class="info-label">Weight</div>
+                    <div class="info-value">{{ order.size or order.total_pieces ~ ' pieces' }}</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="info-row">
+                    <div class="info-label">Quantity</div>
+                    <div class="info-value">{{ order.quantity or 1 }}</div>
+                  </div>
+                </div>
+
+                {% if order.message %}
+                <div class="col-12">
+                  <div class="info-row">
+                    <div class="info-label">Message on Cake</div>
+                    <div class="muted-block fst-italic">{{ order.message }}</div>
+                  </div>
+                </div>
+                {% endif %}
+
+                <div class="col-12">
+                  <div class="info-row">
+                    <div class="info-label">Special Instructions</div>
+                    <div class="muted-block">{{ order.instructions or order.special_notes or 'None' }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="col-12">
+          <div class="section-card h-100">
+            <div class="p-5">
+              <h5 class="fw-bold mb-4 border-bottom pb-3">
+                <i class="fas fa-user me-2 text-info"></i>Delivery Details
+              </h5>
+              <div class="mb-4">
+                <label class="fw-semibold text-muted small mb-2 d-block">Customer Name</label>
+                <div class="h6">{{ order.customer_name }}</div>
+              </div>
+              <div class="mb-4">
+                <label class="fw-semibold text-muted small mb-2 d-block">Phone</label>
+                <div class="h6">{{ order.phone }}</div>
+              </div>
+              <div class="mb-4">
+                <label class="fw-semibold text-muted small mb-2 d-block">Delivery Address</label>
+                <div>{{ order.address }}</div>
+              </div>
+              <div class="mb-4">
+                <label class="fw-semibold text-muted small mb-2 d-block">Time Slot</label>
+                <div class="h6">{{ order.time_slot }}</div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-5">
+    <a href="{{ order.back_url or url_for('orders.user_orders') }}" class="btn btn-primary btn-lg px-5">
+      <i class="fas fa-arrow-left me-2"></i>Back to Orders
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,887 @@
+{% extends "base.html" %}
+
+{% block title %}Customize Your Cake - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --chocolate-dark: #8B4513;
+        --chocolate-medium: #D2691E;
+        --chocolate-light: #A0522D;
+        --tan: #D2B48C;
+        --cream: #FFF8F0;
+        --cream-dark: #F5E6D3;
+        --pink-light: #FFB6C1;
+        --pink-dark: #FF69B4;
+        --text-chocolate: #5D3A1A;
+        --text-brown: #6B5344;
+    }
+
+    .customize-page-wrapper {
+        min-height: 100vh;
+        background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+        padding-bottom: 50px;
+    }
+
+    .customize-header {
+        background: linear-gradient(135deg, var(--chocolate-dark) 0%, var(--chocolate-medium) 50%, var(--chocolate-light) 100%);
+        padding: 80px 0 100px;
+        margin-bottom: 0;
+        position: relative;
+        overflow: hidden;
+        border-radius: 0 0 50% 50% / 0 0 30% 30%;
+    }
+
+    .customize-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.05) 20px, rgba(255,255,255,0.05) 40px);
+    }
+
+    .customize-header::after {
+        content: '🎂';
+        position: absolute;
+        bottom: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 4rem;
+        animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50% { transform: translateX(-50%) translateY(-15px); }
+    }
+
+    .floating-cake {
+        position: absolute;
+        font-size: 2rem;
+        opacity: 0.3;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-cake:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+    .floating-cake:nth-child(2) { top: 30%; right: 15%; animation-delay: 1s; }
+    .floating-cake:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 2s; }
+    .floating-cake:nth-child(4) { bottom: 30%; right: 10%; animation-delay: 0.5s; }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    .customize-header h1 {
+        color: white;
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .customize-header p {
+        color: var(--pink-light);
+        font-size: 1.2rem;
+    }
+
+    .builder-steps {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 40px;
+        position: relative;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 25px;
+        margin: 0 8px;
+        background: white;
+        border-radius: 20px 20px 5px 5px;
+        transition: all 0.3s ease;
+        position: relative;
+        border: 2px solid var(--tan);
+        min-width: 120px;
+    }
+
+    .step::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 4px;
+        background: var(--chocolate-medium);
+        border-radius: 2px;
+    }
+
+    .step.active, .step.completed {
+        background: var(--cream-dark);
+        transform: translateY(-5px);
+    }
+
+    .step-number {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--chocolate-dark), var(--chocolate-medium));
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+        box-shadow: 0 4px 10px rgba(139, 69, 19, 0.3);
+    }
+
+    .step.active .step-number {
+        background: linear-gradient(135deg, var(--pink-dark), var(--pink-light));
+    }
+
+    .step div:last-child {
+        font-weight: 600;
+        color: var(--text-chocolate);
+        font-size: 0.9rem;
+    }
+
+    .step-content {
+        padding: 20px;
+    }
+
+    .step-content h3 {
+        font-family: 'Playfair Display', serif;
+        color: var(--text-chocolate);
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .step-content h5 {
+        color: var(--chocolate-dark);
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .option-card {
+        background: linear-gradient(180deg, white 0%, var(--cream) 100%);
+        border: 2px solid var(--tan);
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        -webkit-clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        padding: 40px 25px 45px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        text-align: center;
+        height: 100%;
+        min-height: 180px;
+    }
+
+    .option-card:hover {
+        border-color: var(--chocolate-dark);
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(139, 69, 19, 0.2);
+    }
+
+    .option-card.selected {
+        border-color: var(--pink-dark) !important;
+        background: linear-gradient(180deg, var(--pink-light) 0%, white 100%) !important;
+        box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4) !important;
+        transform: translateY(-5px) scale(1.02);
+    }
+
+    .option-card.selected::after {
+        content: '✨';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 1.2rem;
+        animation: sparkle 1s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    .option-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: var(--chocolate-medium);
+    }
+
+    .option-card:hover .option-icon {
+        transform: scale(1.1);
+    }
+
+    .option-name {
+        font-weight: 700;
+        color: var(--text-chocolate);
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .option-price {
+        color: var(--chocolate-dark);
+        font-size: 0.85rem;
+        font-weight: 600;
+        background: rgba(139, 69, 19, 0.1);
+        padding: 4px 12px;
+        border-radius: 15px;
+        display: inline-block;
+    }
+
+    .option-card input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .cake-preview {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        position: sticky;
+        top: 20px;
+        box-shadow: 0 10px 30px rgba(139, 69, 19, 0.15);
+        border: 2px solid var(--tan);
+    }
+
+    .cake-3d {
+        position: relative;
+        width: 200px;
+        height: 220px;
+        margin: 0 auto 20px;
+    }
+
+    .cake-layer {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--chocolate-dark), var(--chocolate-medium));
+        box-shadow: inset 0 -10px 20px rgba(0,0,0,0.2), 0 10px 20px rgba(139, 69, 19, 0.3);
+    }
+
+    .cake-layer-1 { width: 180px; height: 60px; bottom: 0; background: linear-gradient(135deg, #8B4513, #A0522D); }
+    .cake-layer-2 { width: 150px; height: 55px; bottom: 55px; background: linear-gradient(135deg, #D2691E, #8B4513); }
+    .cake-layer-3 { width: 120px; height: 50px; bottom: 105px; background: linear-gradient(135deg, #8B4513, #A0522D); }
+
+    .cake-frosting {
+        position: absolute;
+        bottom: 150px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 25px;
+        background: var(--pink-light);
+        border-radius: 50% 50% 20% 20%;
+        box-shadow: 0 5px 15px rgba(255, 182, 193, 0.5);
+    }
+
+    .cake-cherry {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2rem;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: translateX(-50%) scale(1); }
+        50% { transform: translateX(-50%) scale(1.1); }
+    }
+
+    .price-display {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--chocolate-dark), var(--chocolate-medium));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .cake-details {
+        background: var(--cream);
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 15px;
+    }
+
+    .cake-details p { margin: 5px 0; color: var(--text-brown); font-size: 0.9rem; }
+
+    .form-group label {
+        font-weight: 700;
+        color: var(--text-chocolate);
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .form-control {
+        padding: 15px 18px;
+        border: 2px solid var(--tan);
+        border-radius: 15px;
+        font-size: 1rem;
+        background: white;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--chocolate-dark);
+        box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        background: white;
+    }
+
+    .upload-area {
+        border: 2px dashed var(--tan);
+        border-radius: 15px;
+        padding: 40px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+    .upload-area:hover {
+        border-color: var(--pink-dark);
+        background: var(--cream);
+    }
+
+    .upload-area i {
+        font-size: 3rem;
+        color: var(--chocolate-medium);
+        margin-bottom: 15px;
+    }
+
+    .btn-next, .btn-primary {
+        background: linear-gradient(135deg, var(--chocolate-dark) 0%, var(--chocolate-medium) 100%);
+        border: none;
+        color: white;
+        padding: 15px 35px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(139, 69, 19, 0.3);
+    }
+
+    .btn-next:hover:not(:disabled), .btn-primary:hover:not(:disabled) {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 12px 30px rgba(139, 69, 19, 0.4);
+    }
+
+    .btn-next:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        box-shadow: none;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-dark) 100%);
+        border: none;
+        color: white;
+        padding: 15px 35px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(255, 105, 180, 0.3);
+    }
+
+    .btn-back:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 12px 30px rgba(255, 105, 180, 0.4);
+    }
+
+    .delivery-section {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        margin-top: 20px;
+        border: 2px solid var(--tan);
+    }
+
+    .delivery-section h3 {
+        color: var(--text-chocolate);
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    @media (max-width: 768px) {
+        .customize-header { padding: 60px 0 80px; border-radius: 0 0 30% 30% / 0 0 20% 20%; }
+        .customize-header h1 { font-size: 2rem; }
+        .customize-header::after { font-size: 2.5rem; bottom: -20px; }
+        .builder-steps { gap: 10px; }
+        .step { padding: 15px 15px; margin: 0 5px; min-width: 80px; }
+        .step::before { display: none; }
+        .step-number { width: 35px; height: 35px; font-size: 0.9rem; }
+        .step div:last-child { font-size: 0.75rem; }
+        .option-card { padding: 25px 15px 30px; min-height: 150px; }
+        .option-icon { font-size: 1.8rem; }
+        .cake-3d { transform: scale(0.8); }
+        .d-flex.justify-content-between { flex-direction: column; gap: 12px; }
+        .d-flex.justify-content-between .btn { width: 100%; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="customize-page-wrapper">
+    <div class="customize-header">
+        <div class="container text-center">
+            <span class="floating-cake">🧁</span>
+            <span class="floating-cake">🎂</span>
+            <span class="floating-cake">🧁</span>
+            <span class="floating-cake">🎂</span>
+            <h1>Design Your Dream Cake</h1>
+            <p>Create your perfect cake in just a few simple steps</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="builder-steps">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <div>Flavour</div>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <div>Size</div>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <div>Tier</div>
+            </div>
+            <div class="step" data-step="4">
+                <div class="step-number">4</div>
+                <div>Design</div>
+            </div>
+            <div class="step" data-step="5">
+                <div class="step-number">5</div>
+                <div>Delivery</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="step-content" id="step-1">
+                    <h3>Choose Your Flavour</h3>
+                    <h5>Select Cake Flavour</h5>
+                    <div class="row">
+                        {% for flavour in options.flavours %}
+                        <div class="col-6 col-md-4 mb-4">
+                            <label class="option-card" data-group="flavour">
+                                <input type="radio" name="flavour" value="{{ flavour.name }}" data-price="{{ flavour.price }}" {% if loop.first %}checked{% endif %}>
+                                <div class="option-icon"><i class="fas fa-birthday-cake"></i></div>
+                                <div class="option-name">{{ flavour.name }}</div>
+                                <div class="option-price">+₹{{ flavour.price }}</div>
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <h5 class="mt-4">Select Filling</h5>
+                    <div class="row">
+                        {% for filling in options.fillings %}
+                        <div class="col-6 col-md-4 mb-4">
+                            <label class="option-card" data-group="filling">
+                                <input type="radio" name="filling" value="{{ filling.name }}" data-price="{{ filling.price }}" {% if loop.first %}checked{% endif %}>
+                                <div class="option-icon"><i class="fas fa-cookie-bite"></i></div>
+                                <div class="option-name">{{ filling.name }}</div>
+                                <div class="option-price">+₹{{ filling.price }}</div>
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <div></div>
+                        <button class="btn btn-next" id="btn-step-1" onclick="nextStep(2)">Next Step <i class="fas fa-arrow-right ms-2"></i></button>
+                    </div>
+                </div>
+
+                <div class="step-content" id="step-2" style="display:none;">
+                    <h3>Choose Your Size</h3>
+                    <div class="row">
+                        {% for size in options.sizes %}
+                        <div class="col-6 col-md-4 mb-4">
+                            <label class="option-card" data-group="size">
+                                <input type="radio" name="size" value="{{ size.name }}" data-price="{{ size.price }}" data-lb="{{ size.id }}" {% if loop.index == 2 %}checked{% endif %}>
+                                <div class="option-icon"><i class="fas fa-weight-hanging"></i></div>
+                                <div class="option-name">{{ size.name }}</div>
+                                <div class="option-price">+₹{{ size.price }}</div>
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <button class="btn btn-back" onclick="prevStep(1)"><i class="fas fa-arrow-left me-2"></i> Back</button>
+                        <button class="btn btn-next" id="btn-step-2" onclick="nextStep(3)">Next Step <i class="fas fa-arrow-right ms-2"></i></button>
+                    </div>
+                </div>
+
+                <div class="step-content" id="step-3" style="display:none;">
+                    <h3>Select Cake Tier</h3>
+                    <div class="row">
+                        {% for tier in options.tiers %}
+                        <div class="col-6 col-md-4 mb-4">
+                            <label class="option-card" data-group="tier">
+                                <input type="radio" name="tier" value="{{ tier.name }}" data-price="{{ tier.price }}" data-min-lb="{% if loop.index0 == 0 %}0.5{% elif loop.index0 == 1 %}1.5{% elif loop.index0 == 2 %}3{% else %}5{% endif %}" data-max-lb="5" {% if loop.first %}checked{% endif %}>
+
+                                <div class="option-icon"><i class="fas fa-layer-group"></i></div>
+                                <div class="option-name">{{ tier.name }}</div>
+                                <div class="option-price">+₹{{ tier.price }}</div>
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <button class="btn btn-back" onclick="prevStep(2)"><i class="fas fa-arrow-left me-2"></i> Back</button>
+                        <button class="btn btn-next" id="btn-step-3" onclick="nextStep(4)">Next Step <i class="fas fa-arrow-right ms-2"></i></button>
+                    </div>
+                </div>
+
+                <div class="step-content" id="step-4" style="display:none;">
+                    <h3>Design Your Cake</h3>
+                    <h5>Theme/Occasion</h5>
+                    <div class="row mb-4">
+                        {% for event in options.events %}
+                        <div class="col-4 col-md-3 mb-3">
+                            <label class="option-card" data-group="event">
+                                <input type="radio" name="event" value="{{ event.name }}" {% if loop.first %}checked{% endif %}>
+                                <div class="option-icon"><i class="fas fa-birthday-cake"></i></div>
+                                <div class="option-name">{{ event.name }}</div>
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <h5>Message on Cake</h5>
+                    <div class="form-group mb-4">
+                        <input type="text" class="form-control" name="message" placeholder="Enter message to be written on cake (max 30 characters)" maxlength="30">
+                    </div>
+                    <h5>Upload Reference Image (Optional)</h5>
+                    <div class="upload-area mb-4" id="upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p class="mb-2">Click to upload or drag and drop</p>
+                        <small class="text-muted">PNG, JPG up to 5MB</small>
+                        <input type="file" id="reference-image" accept="image/*" style="display:none;">
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <button class="btn btn-back" onclick="prevStep(3)"><i class="fas fa-arrow-left me-2"></i> Back</button>
+                        <button class="btn btn-next" id="btn-step-4" onclick="nextStep(5)">Next Step <i class="fas fa-arrow-right ms-2"></i></button>
+                    </div>
+                </div>
+
+
+                <div class="step-content" id="step-5" style="display:none;">
+                    <h3>Delivery Details</h3>
+                    <div class="delivery-section">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Delivery Date</label>
+                                    <input type="date" class="form-control" name="delivery_date" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Time Slot</label>
+                                    <select class="form-control" name="time_slot">
+                                        <option>Morning (9AM - 12PM)</option>
+                                        <option>Afternoon (12PM - 3PM)</option>
+                                        <option>Evening (3PM - 6PM)</option>
+                                        <option>Night (6PM - 8PM)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Delivery Address</label>
+                            <textarea class="form-control" name="address" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Number</label>
+                            <input type="tel" class="form-control" name="contact" required>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <button class="btn btn-back" onclick="prevStep(3)"><i class="fas fa-arrow-left me-2"></i> Back</button>
+                        <button type="button" class="btn btn-next" onclick="placeOrder()">Place Order <i class="fas fa-check ms-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="cake-preview">
+                    <div class="cake-3d">
+                        <div class="cake-layer cake-layer-3"></div>
+                        <div class="cake-frosting"></div>
+                        <div class="cake-layer cake-layer-2"></div>
+                        <div class="cake-layer cake-layer-1"></div>
+                        <div class="cake-cherry">🍒</div>
+                    </div>
+                    <div class="cake-details">
+                        <p><strong>Flavour:</strong> <span id="preview-flavour">Chocolate</span></p>
+                        <p><strong>Filling:</strong> <span id="preview-filling">Butter Cream</span></p>
+                        <p><strong>Tier:</strong> <span id="preview-tier">Single Tier</span></p>
+                        <p><strong>Size:</strong> <span id="preview-size">1 Pound</span></p>
+                        <p><strong>Theme:</strong> <span id="preview-event">Birthday</span></p>
+                        <p><strong>Message:</strong> <span id="preview-message">Happy Birthday</span></p>
+                    </div>
+                    <div class="price-display mt-3">₹<span id="total-price">600</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentStep = 1;
+    const basePrice = 600;
+
+function validateStep(step) {
+        if (step === 1) {
+            const flavour = document.querySelector('input[name="flavour"]:checked');
+            const filling = document.querySelector('input[name="filling"]:checked');
+            return flavour && filling;
+        } else if (step === 2) {
+            const size = document.querySelector('input[name="size"]:checked');
+            return size;
+        } else if (step === 3) {
+            const tier = document.querySelector('input[name="tier"]:checked');
+            return tier && validateTierForSize();
+        } else if (step === 4) {
+            const event = document.querySelector('input[name="event"]:checked');
+            return event;
+        }
+        return true;
+    }
+
+    function updateButtonState() {
+        const step1Valid = validateStep(1);
+        const btn1 = document.getElementById('btn-step-1');
+        if (btn1) btn1.disabled = !step1Valid;
+
+        const step2Valid = validateStep(2);
+        const btn2 = document.getElementById('btn-step-2');
+        if (btn2) btn2.disabled = !step2Valid;
+
+        const step3Valid = validateStep(3);
+        const btn3 = document.getElementById('btn-step-3');
+        if (btn3) btn3.disabled = !step3Valid;
+    }
+
+    function updateSelectedCards() {
+        // Remove selected class from all option cards
+        document.querySelectorAll('.option-card').forEach(card => {
+            card.classList.remove('selected');
+        });
+
+        // Add selected class to checked radio buttons' parent cards
+        document.querySelectorAll('input[type="radio"]:checked').forEach(radio => {
+            const card = radio.closest('.option-card');
+            if (card) {
+                card.classList.add('selected');
+            }
+        });
+    }
+
+function nextStep(step) {
+        if (!validateStep(currentStep)) {
+            alert('Please select a valid option before proceeding! Make sure tier is available for your cake size.');
+            return;
+        }
+        
+        document.getElementById('step-' + currentStep).style.display = 'none';
+        document.querySelectorAll('.step')[currentStep-1].classList.remove('active');
+        currentStep = step;
+        document.getElementById('step-' + currentStep).style.display = 'block';
+        document.querySelectorAll('.step')[currentStep-1].classList.add('active');
+        
+        if (currentStep === 3) updateTierOptions();
+        document.querySelector('.customize-page-wrapper').scrollIntoView({ behavior: 'smooth' });
+        
+        updatePreview();
+    }
+
+    function prevStep(step) {
+        document.getElementById('step-' + currentStep).style.display = 'none';
+        document.querySelectorAll('.step')[currentStep-1].classList.remove('active');
+        currentStep = step;
+        document.getElementById('step-' + currentStep).style.display = 'block';
+        document.querySelectorAll('.step')[currentStep-1].classList.add('active');
+        
+        document.querySelector('.customize-page-wrapper').scrollIntoView({ behavior: 'smooth' });
+        
+        updatePreview();
+    }
+
+function updateTierOptions() {
+        const sizeInput = document.querySelector('input[name="size"]:checked');
+        if (!sizeInput) return;
+        
+        const sizeLb = parseFloat(sizeInput.dataset.lb || 0);
+        const tierCards = document.querySelectorAll('input[name="tier"]');
+        
+        let hasValidTier = false;
+        tierCards.forEach(tierInput => {
+            const card = tierInput.closest('.option-card');
+            const minLb = parseFloat(tierInput.dataset.minLb || 0);
+            const maxLb = parseFloat(tierInput.dataset.maxLb || Infinity);
+            
+            if (sizeLb >= minLb && sizeLb <= maxLb) {
+                card.style.display = 'block';
+                if (!hasValidTier) {
+                    tierInput.checked = true;
+                    hasValidTier = true;
+                }
+            } else {
+                card.style.display = 'none';
+                tierInput.checked = false;
+            }
+        });
+        
+        updateSelectedCards();
+        updatePreview();
+        updateButtonState();
+    }
+
+    function validateTierForSize() {
+        const sizeInput = document.querySelector('input[name="size"]:checked');
+        const tierInput = document.querySelector('input[name="tier"]:checked');
+        if (!sizeInput || !tierInput) return false;
+        
+        const sizeLb = parseFloat(sizeInput.dataset.lb || 0);
+        const minLb = parseFloat(tierInput.dataset.minLb || 0);
+        const maxLb = parseFloat(tierInput.dataset.maxLb || Infinity);
+        
+        return sizeLb >= minLb && sizeLb <= maxLb;
+    }
+
+    function updatePreview() {
+        const flavour = document.querySelector('input[name="flavour"]:checked');
+        const filling = document.querySelector('input[name="filling"]:checked');
+        const size = document.querySelector('input[name="size"]:checked');
+        const tier = document.querySelector('input[name="tier"]:checked');
+        const event = document.querySelector('input[name="event"]:checked');
+        const message = document.querySelector('input[name="message"]');
+        
+        if (flavour) document.getElementById('preview-flavour').textContent = flavour.value;
+        if (filling) document.getElementById('preview-filling').textContent = filling.value;
+        if (size) document.getElementById('preview-size').textContent = size.value;
+        if (tier) document.getElementById('preview-tier') ? document.getElementById('preview-tier').textContent = tier.value : null;
+        if (event) document.getElementById('preview-event').textContent = event.value;
+        if (message) document.getElementById('preview-message').textContent = message.value || 'No message';
+        
+        calculatePrice();
+    }
+
+    function calculatePrice() {
+        let totalPrice = basePrice;
+        document.querySelectorAll('input[name="flavour"]:checked, input[name="filling"]:checked, input[name="size"]:checked, input[name="tier"]:checked').forEach(input => {
+            totalPrice += parseInt(input.dataset.price) || 0;
+        });
+        document.getElementById('total-price').textContent = totalPrice;
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        updateSelectedCards();
+        updateButtonState();
+        
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.querySelector('input[type="date"]').min = tomorrow.toISOString().split('T')[0];
+    });
+
+    // Add click handler for option cards
+    document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const radio = this.querySelector('input[type="radio"]');
+            if (radio) {
+                radio.checked = true;
+                updateSelectedCards();
+                updatePreview();
+                updateButtonState();
+            }
+        });
+    });
+
+    // Track changes for all radio inputs
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.addEventListener('change', function() {
+            if (input.name === 'size') {
+                updateTierOptions();
+            } else {
+                updateSelectedCards();
+                updatePreview();
+                updateButtonState();
+            }
+        });
+    });
+
+    document.getElementById('upload-area').addEventListener('click', function() {
+        document.getElementById('reference-image').click();
+    });
+
+    document.getElementById('reference-image').addEventListener('change', function(e) {
+        if (e.target.files.length > 0) {
+            document.querySelector('#upload-area p').textContent = 'Selected: ' + e.target.files[0].name;
+        }
+    });
+
+function placeOrder() {
+        // Validate required fields
+        const requiredFields = ['delivery_date', 'time_slot', 'address', 'contact'];
+        for (let field of requiredFields) {
+            const input = document.querySelector('[name="' + field + '"]');
+            if (!input || !input.value.trim()) {
+                alert('Please fill all delivery details before placing order: ' + field.replace('_', ' ').toUpperCase());
+                input?.focus();
+                return;
+            }
+        }
+        if (!document.querySelector('input[name="size"]:checked')) {
+            alert('Please select cake size');
+            return;
+        }
+        
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '{{ url_for("order.order_summary") }}';
+        const fields = ['flavour', 'filling', 'size', 'tier', 'event', 'message', 'delivery_date', 'time_slot', 'address', 'contact'];
+        fields.forEach(field => {
+            const input = document.querySelector('[name="' + field + '"]');
+            if (input) {
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = field;
+                hiddenInput.value = input.value || '';
+                form.appendChild(hiddenInput);
+            }
+        });
+        const priceInput = document.createElement('input');
+        priceInput.type = 'hidden';
+        priceInput.name = 'cake_price';
+        priceInput.value = parseInt(document.getElementById('total-price').textContent.replace(/[₹,]/g, '')) || 0;
+        form.appendChild(priceInput);
+        const orderTypeInput = document.createElement('input');
+        orderTypeInput.type = 'hidden';
+        orderTypeInput.name = 'order_type';
+        orderTypeInput.value = 'custom';
+        form.appendChild(orderTypeInput);
+        document.body.appendChild(form);
+        form.submit();
+    }
+</script>
+{% endblock %}

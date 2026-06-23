@@ -1,0 +1,310 @@
+{% extends "base.html" %}
+
+{% block title %}Order Details - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<style>
+    .order-detail-hero {
+        background: linear-gradient(135deg, #D4AF37 0%, #722F37 100%);
+        color: white;
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .order-detail-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #fff, transparent);
+    }
+    
+    .cake-preview {
+        width: 100%;
+        max-width: 760px;
+        height: 420px;
+        border-radius: 20px;
+        object-fit: contain;
+        background: #fff;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        border: 8px solid #fff;
+        transition: transform 0.3s ease;
+    }
+    
+    .cake-preview:hover {
+        transform: scale(1.02);
+    }
+    
+    .instructions-highlight {
+        background: linear-gradient(120deg, #fff3cd, #ffeaa7);
+        border-left: 5px solid #ffc107;
+        padding: 20px;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+    
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+    
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 15px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #D4AF37;
+    }
+    
+    .timeline-item {
+        position: relative;
+        margin-bottom: 25px;
+    }
+    
+    .timeline-dot {
+        position: absolute;
+        left: -42px;
+        top: 5px;
+        width: 20px;
+        height: 20px;
+        background: #D4AF37;
+        border-radius: 50%;
+        border: 3px solid white;
+        box-shadow: 0 0 0 3px #D4AF37;
+    }
+    
+    .image-carousel {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .cake-mockup {
+        width: 100%;
+        min-height: 450px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: #fff8fb;
+        border: 1px solid rgba(212, 175, 55, 0.28);
+        border-radius: 28px;
+    }
+
+    .cake-preview-placeholder {
+        width: 100%;
+        max-width: 760px;
+        height: 420px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        border-radius: 20px;
+        border: 8px solid #fff;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+    
+    .order-detail-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .status-select {
+        padding: 8px 15px;
+        border-radius: 20px;
+        border: 2px solid #D4AF37;
+        background: white;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="order-detail-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3>Order #{{ order.order_id }}</h3>
+                    <select class="status-select" id="orderStatus" onchange="updateStatus('{{ order.order_id }}')">
+                        <option value="Received" {% if order.order_status == 'Received' %}selected{% endif %}>Received</option>
+                        <option value="In Process" {% if order.order_status == 'In Process' %}selected{% endif %}>In Process</option>
+                        <option value="Ready" {% if order.order_status == 'Ready' %}selected{% endif %}>Ready</option>
+                        <option value="Out for Delivery" {% if order.order_status == 'Out for Delivery' %}selected{% endif %}>Out for Delivery</option>
+                        <option value="Delivered" {% if order.order_status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                    </select>
+                </div>
+                
+                <!-- Elite Custom Cake Preview -->
+                <div class="text-center mb-4">
+                    <div class="cake-mockup">
+                        {% if order.reference_image %}
+                        <img src="/uploads/{{ order.reference_image }}" alt="Customer reference" class="cake-preview">
+                        {% else %}
+                        <div class="cake-preview-placeholder">
+                            <i class="fas fa-cake-slice fa-5x text-gold"></i>
+                            <p class="mt-3">{{ order.flavour or 'Custom' }} {{ order.size or '' }} lb</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Customer Details</h5>
+                        <p><strong>Name:</strong> {{ order.customer_name }}</p>
+                        <p><strong>Phone:</strong> {{ order.phone }}</p>
+                        <p><strong>Email:</strong> {{ order.email or 'N/A' }}</p>
+                        <p><strong>Address:</strong> {{ order.address }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Order Specification</h5>
+                        {% if order.order_type == 'custom' %}
+                        <ul class="list-unstyled">
+                            <li><strong>Flavour:</strong> {{ order.flavour|title }}</li>
+                            <li><strong>Size:</strong> {{ order.size }} Pound</li>
+                            <li><strong>Design:</strong> {{ order.design_level|title }}</li>
+                            <li><strong>Message:</strong> {{ order.message or 'N/A' }}</li>
+                        </ul>
+                        {% else %}
+                        <p><strong>Cake:</strong> {{ order.cake_name }} ({{ order.category|title }})</p>
+                        {% endif %}
+                        <p><strong>Delivery:</strong> {{ order.delivery_date }} - {{ order.time_slot }}</p>
+                    </div>
+                </div>
+                
+                <!-- Special Instructions -->
+                {% if order.instructions or order.special_notes %}
+                <div class="instructions-highlight mb-4">
+                    <h5><i class="fas fa-sticky-note me-2"></i>Special Instructions</h5>
+                    <p>{{ order.instructions or order.special_notes }}</p>
+                </div>
+                {% endif %}
+                
+                <hr>
+                
+                <!-- Timeline & Payment -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Payment & Pricing</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Cake Price</span> <strong>₹{{ order.cake_price }}</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Delivery Charge</span> <strong>₹{{ order.delivery_charge }}</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between bg-light">
+                                <span class="font-weight-bold">Total</span> <strong class="text-success">₹{{ order.total_price }}</strong>
+                            </li>
+                        </ul>
+                        <span class="badge bg-{{ 'success' if order.payment_status == 'Paid' else 'warning' }} mt-2">
+                            {{ order.payment_status }}
+                        </span>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Order Timeline</h5>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div>Order Placed: {{ order.order_date }}</div>
+                            </div>
+                            {% if order.status_updated %}
+                            <div class="timeline-item">
+                                <div class="timeline-dot bg-success"></div>
+                                <div>Status Updated: {{ order.status_updated }}</div>
+                            </div>
+                            {% endif %}
+                            <div class="timeline-item">
+                                <div class="timeline-dot bg-info"></div>
+                                <div>Delivery: {{ order.delivery_date }} {{ order.time_slot }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3">
+            <div class="order-detail-card">
+                <h5>Actions</h5>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-success" onclick="sendWhatsAppUpdate('{{ order.order_id }}', '{{ order.phone }}')">
+                        <i class="fab fa-whatsapp me-2"></i>Send WhatsApp Update
+                    </button>
+                    <button class="btn btn-danger" onclick="deleteOrder('{{ order.order_id }}')">
+                        <i class="fas fa-trash me-2"></i>Delete Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    function updateStatus(orderId) {
+        const status = document.getElementById('orderStatus').value;
+        
+        if (confirm('Update order status to ' + status + '?')) {
+            const formData = new FormData();
+            formData.append('order_id', orderId);
+            formData.append('status', status);
+            
+            fetch('/admin/order/update-status', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Status updated successfully!');
+                } else {
+                    alert('Error updating status');
+                }
+            });
+        }
+    }
+    
+    function sendWhatsAppUpdate(orderId, phone) {
+        const message = `Order Update for ${orderId}: Your order status has been updated. Track your order at our website.`;
+        window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(message)}`, '_blank');
+    }
+    
+    function deleteOrder(orderId) {
+        if (confirm('Are you sure you want to delete this order?')) {
+            const formData = new FormData();
+            formData.append('order_id', orderId);
+            
+            fetch('/admin/order/delete', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Order deleted');
+                    window.location.href = '/admin/dashboard';
+                } else {
+                    alert('Error deleting order');
+                }
+            });
+        }
+    }
+</script>
+{% endblock %}
+{% endblock %}

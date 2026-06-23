@@ -1,0 +1,93 @@
+Project: Himi's Cake Creations
+Hardware Requirements
+Component	Specification
+Operating System	Windows 11
+Processor	Intel Core i3 or equivalent (minimum)
+RAM	4GB minimum (8GB recommended)
+Storage	500MB for application + space for images/data
+Display	1024x768 or higher resolution
+Network	Internet connection for ngrok/remote access
+Software Requirements
+Software	Version/Purpose
+Python	3.x (latest stable)
+Flask	Web framework
+Werkzeug	Utility library for file handling
+Text Editor	VSCode (installed)
+Backend Technology
+Component	Details
+Framework	Flask (Python)
+Language	Python 3.x
+Server	Flask Development Server (0.0.0.0:5000)
+Data Storage	JSON files (file-based NoSQL)
+Session Management	Flask sessions with secure cookies
+File Uploads	Werkzeug secure filename handling
+Frontend Technology
+Component	Technology Used
+HTML	HTML5 with Jinja2 templating
+CSS	CSS3 (multiple stylesheets: style.css, theme.css, admin-theme.css)
+JavaScript	Vanilla JS + jQuery (for interactivity)
+Images	JPG, PNG, WebP formats
+Database (JSON-Based)
+File	Purpose
+cakes.json	Product catalog (cakes, cupcakes, pastries)
+users.json	Customer accounts & authentication
+orders.json	Order history and tracking
+
+Project Structure
+
+Himi's Cake Creations/
+├── app.py              # Main Flask application
+├── routes/             # Blueprint route modules
+│   ├── home.py, gallery.py, customize.py
+│   ├── order.py, admin.py, customer.py
+│   └── auth.py, api.py, etc.
+├── templates/           # HTML templates (Jinja2)
+├── static/
+│   ├── css/          # Stylesheets
+│   ├── js/           # JavaScript files
+│   └── images/       # Product images
+├── data/              # JSON databases
+└── utils.py           # Utility functions
+Key Features Implemented
+✅ Cake Gallery with categories (Birthday, Wedding, Anniversary, Festive)
+✅ Cupcakes & Pastries (12pcs/10pcs boxes)
+✅ Custom Cake Builder
+✅ Customer Authentication (OTP-based)
+✅ Order Tracking System
+✅ Admin Dashboard
+✅ AI Recommendations
+✅ Wishlist functionality
+✅ Responsive design
+This is a complete Flask-based e-commerce bakery website with all the essential features for online cake ordering an
+
+
+Task Completed
+Hardware & Software Requirements for Himi's Cake Creations
+Hardware Requirements:
+Operating System: Windows 11
+Processor: Intel Core i3 or equivalent
+RAM: 4GB minimum (8GB recommended)
+Storage: 500MB+ for application + image storage
+Network: Internet connection for remote access
+Software Requirements:
+Python: 3.x (Flask framework)
+Flask: Web framework
+Werkzeug: File handling utilities
+Text Editor: VSCode (installed)
+Backend Technology:
+Framework: Flask (Python)
+Language: Python
+Server: Flask Development Server (port 5000)
+Data Storage: JSON file-based database
+Session: Flask sessions with secure cookies
+Frontend Technology:
+HTML: HTML5 with Jinja2 templating
+CSS: CSS3 (multiple themes)
+JavaScript: Vanilla JS + jQuery
+Images: JPG, PNG, WebP
+Database (JSON Files):
+File	Purpose
+cakes.json	Product catalog (cakes, cupcakes, pastries)
+users.json	Customer accounts
+orders.json	Order history
+This bakery website uses a Flask + JSON-based stack, making it lightweight and easy to deploy without complex database setup.

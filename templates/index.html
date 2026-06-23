@@ -1,0 +1,664 @@
+{% extends "base.html" %}
+
+{% block title %}Himi's Cake Creations - Premium Bakery{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        position: relative;
+        height: 100vh;
+        min-height: 600px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.15) 100%);
+        overflow: hidden;
+    }
+    
+    .hero-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.35);
+        z-index: 1;
+    }
+
+    
+    .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("{{ url_for('static', filename='images/cake-bg.png') }}") no-repeat center/cover fixed;
+        z-index: -2;
+    }
+    
+    .hero-content {
+        text-align: center;
+        color: white;
+        max-width: 800px;
+        padding: 20px;
+        animation: fadeInUp 1s ease-out;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .hero-title {
+        font-size: 4.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-shadow: 4px 4px 12px rgba(0,0,0,0.8);
+        animation: float 6s ease-in-out infinite;
+        letter-spacing: 2px;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.6rem;
+        margin-bottom: 35px;
+        opacity: 0.95;
+        font-weight: 300;
+        letter-spacing: 1px;
+    }
+
+    .hero-buttons .btn {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    }
+
+    .hero-buttons .btn:hover {
+        transform: translateY(-5px) scale(1.05) !important;
+        box-shadow: 0 15px 35px rgba(255,105,180,0.6) !important;
+    }
+    
+    .featured-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #FFF8F0 0%, #F8F1E9 100%);
+    }
+    
+    .cupcakes-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #FFF0F5 0%, #FFE4EC 100%);
+    }
+    
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+    
+    .section-title h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.8rem;
+        background: linear-gradient(135deg, #FF69B4, #FF1493);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 15px;
+    }
+    
+    .section-title p {
+        color: #8B7355;
+        font-size: 1.15rem;
+        font-weight: 400;
+    }
+    
+    .cake-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.25s ease-out; /* Faster transition */
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        background: rgba(255,255,255,0.85);
+        backdrop-filter: blur(10px);
+        margin-bottom: 30px;
+        opacity: 0;
+        transform: translateY(20px); /* Less initial offset */
+    }
+
+    .cake-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .cake-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+    }
+
+    .cake-card.featured-premium {
+        border: 2px solid transparent;
+        background: linear-gradient(white, white) padding-box,
+                    linear-gradient(135deg, #FFD700, #FFA500, #FF69B4) border-box;
+        position: relative;
+    }
+
+    .premium-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: linear-gradient(135deg, #FFD700, #FFA500);
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        z-index: 10;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .category-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        z-index: 10;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .category-birthday {
+        background: linear-gradient(135deg, #FF69B4, #FF1493);
+        color: #fff;
+    }
+
+    .category-wedding {
+        background: linear-gradient(135deg, #FFD700, #FFA500);
+        color: #fff;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .category-anniversary {
+        background: linear-gradient(135deg, #FF6B6B, #EE5A5A);
+        color: #fff;
+    }
+
+    .category-festive {
+        background: linear-gradient(135deg, #FF8C00, #FF7F50);
+        color: #fff;
+    }
+    
+    .cake-card-img {
+        height: 260px;
+        background: linear-gradient(135deg, #F8F1E9, #FFF5EE);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cake-card-img::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,182,193,0.3) 0%, transparent 70%);
+        animation: rotate 20s linear infinite;
+    }
+    
+    .cake-card-img img[class*="-real-img"] {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0;
+        transition: all 0.5s ease;
+        z-index: 2;
+    }
+    .cake-card-img img[class*="-real-img"]:hover {
+        transform: scale(1.08);
+    }
+    .cake-card-img i {
+        font-size: 4.5rem;
+        color: #FF69B4;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+    }
+    
+    @keyframes rotate {
+        100% { transform: rotate(360deg); }
+    }
+    
+    .cake-card-body {
+        padding: 25px;
+    }
+    
+    .cake-card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        color: #8B4513;
+        margin-bottom: 12px;
+    }
+    
+    .cake-card-desc {
+        color: #A67C52;
+        font-size: 0.95rem;
+        margin-bottom: 18px;
+        line-height: 1.6;
+    }
+    
+    .cake-card-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #FF69B4, #FF1493);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .why-choose-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #FFF5EE 0%, #F0E6D2 100%);
+    }
+    
+    .feature-box {
+        text-align: center;
+        padding: 40px 30px;
+        background: rgba(255,255,255,0.7);
+        backdrop-filter: blur(15px);
+        border-radius: 25px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 182, 193, 0.2);
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    .feature-box.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .feature-box:hover {
+        transform: translateY(-12px) scale(1.03);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+        background: rgba(255,255,255,0.9);
+    }
+    
+    .feature-icon {
+        width: 90px;
+        height: 90px;
+        background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        box-shadow: 0 10px 30px rgba(255,105,180,0.4);
+        transition: all 0.4s ease;
+    }
+
+    .feature-box:hover .feature-icon {
+        transform: scale(1.1) rotate(10deg);
+        box-shadow: 0 15px 40px rgba(255,105,180,0.6);
+    }
+    
+    .feature-icon i {
+        font-size: 2.2rem;
+        color: white;
+    }
+    
+    .feature-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        color: #8B4513;
+        margin-bottom: 15px;
+    }
+    
+    .testimonials-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #F8F1E9 0%, #FFF8F0 100%);
+    }
+    
+    .testimonial-card {
+        background: rgba(255,248,240,0.8);
+        backdrop-filter: blur(15px);
+        padding: 40px 35px;
+        border-radius: 25px;
+        text-align: center;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 182, 193, 0.3);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    .testimonial-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    }
+    
+    .testimonial-img {
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 25px rgba(255,105,180,0.4);
+    }
+    
+    .testimonial-img i {
+        font-size: 2.2rem;
+        color: white;
+    }
+    
+    .testimonial-text {
+        font-style: italic;
+        color: #A67C52;
+        margin-bottom: 20px;
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+    
+    .testimonial-author {
+        font-weight: 600;
+        color: #8B4513;
+        font-size: 1.1rem;
+    }
+    
+    .stars {
+        color: #FFAB91;
+        font-size: 1.2rem;
+        margin: 15px 0;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+    
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.8rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+        }
+        
+        .cake-card-img {
+            height: 200px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-background"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">Himi's Cake Creations</h1>
+        <p class="hero-subtitle">Crafting Sweet Memories for Every Celebration</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('gallery.gallery') }}" class="btn btn-lg me-3" style="background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%); color: #fff; border: none; padding: 14px 30px; border-radius: 30px; font-weight: 600; box-shadow: 0 5px 15px rgba(255,105,180,0.4); transition: all 0.3s ease;">View Cakes</a>
+            <a href="{{ url_for('customize.customize') }}" class="btn btn-lg" style="background: transparent; color: #fff; border: 2px solid #FF69B4; padding: 14px 30px; border-radius: 30px; font-weight: 600; transition: all 0.3s ease;">Customize Cake</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Cakes Section -->
+<section class="featured-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Cake Collection</h2>
+            <p>Complete collection of our finest creations — every cake, handcrafted with love</p>
+        </div>
+        
+        <div class="row">
+            {% for cake in featured_cakes %}
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="cake-card featured-premium {% if loop.first %}visible{% endif %}" data-cake-id="{{ cake.id }}" data-reveal>
+                    {% if loop.first %}
+                    <div class="premium-badge">Bestseller</div>
+                    {% endif %}
+                    <div class="category-badge category-{{ cake.category }}">{{ cake.category|title }}</div>
+                    <div class="cake-card-img">
+                        {% if cake.image and cake.image != '' %}
+                        <img src="{{ url_for('static', filename='images/' + cake.image) }}" alt="{{ cake.name }}" class="cake-card-real-img" loading="lazy">
+                        {% endif %}
+                        <i class="fas fa-birthday-cake" {% if cake.image and cake.image != '' %}style="display:none;"{% endif %}></i>
+                    </div>
+
+                    <div class="cake-card-body">
+                        <h5 class="cake-card-title">{{ cake.name }}</h5>
+                        <p class="cake-card-desc">{{ cake.description }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="cake-card-price">₹{{ cake.price }}</span>
+                            <a href="{{ url_for('gallery.cake_detail', cake_id=cake.id) }}" class="btn btn-sm" style="background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%); color: #fff; border: none; padding: 8px 16px; border-radius: 20px; font-weight: 500;">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('gallery.gallery') }}" class="btn btn-lg" style="background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%); color: #fff; border: none; padding: 14px 40px; border-radius: 30px; font-weight: 600; box-shadow: 0 5px 20px rgba(255,105,180,0.4); transition: all 0.3s ease;">View Full Gallery</a>
+        </div>
+    </div>
+</section>
+
+<!-- Cupcakes & Pastries Section -->
+<section id="cupcakes-section" class="cupcakes-section" style="background: linear-gradient(135deg, #FFF0F5 0%, #FFE4EC 100%);">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h2 style="font-family: 'Playfair Display', serif; color: #FF69B4; font-size: 3rem;">🧁 Premium Cupcakes</h2>
+            <p class="lead" style="color: #8B7355; font-size: 1.2rem;">12 pcs/box • Bite-sized perfection for every occasion</p>
+        </div>
+        <div class="row g-4">
+{% for cupcake in cupcakes %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 glass-card position-relative p-4 text-center d-flex flex-column transform-hover cake-card" data-cake-id="{{ cupcake.id }}" data-reveal style="border-radius: 25px; background: rgba(255,182,193,0.2); backdrop-filter: blur(20px); border: 2px solid rgba(255,105,180,0.4); min-height: 320px; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(255,105,180,0.2);">
+
+                    <div class="mb-4 flex-grow-1 d-flex align-items-center justify-content-center">
+                        {% if cupcake.image and cupcake.image != '' %}
+                        <img src="{{ url_for('static', filename='images/' + cupcake.image) }}" alt="{{ cupcake.name }}" class="cupcake-card-real-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="width:100%; height:100%; object-fit:cover; border-radius:15px;" loading="lazy">
+                        {% endif %}
+                        <i class="fas fa-cake-slice" style="font-size: 4.5rem; color: #FF69B4; text-shadow: 0 2px 4px rgba(0,0,0,0.1);" {% if cupcake.image and cupcake.image != '' %}style="display:none;"{% endif %}></i>
+                    </div>
+                    <h5 class="card-title fw-bold mb-3 text-truncate" style="color: #8B4513;">{{ cupcake.name.split(' (')[0] }}</h5>
+                    <p class="card-text small mb-4 flex-grow-1" style="color: #A67C52;">{{ cupcake.description[:70] }}...</p>
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="fw-bold fs-4 text-dark">₹{{ cupcake.price }}/box</span>
+                            <i class="fas fa-box fa-2x" style="color: #FF1493;"></i>
+                        </div>
+                        <a href="{{ url_for('gallery.cake_detail', cake_id=cupcake.id) }}" class="btn btn-premium w-100 mb-0" style="background: linear-gradient(135deg, #FF69B4, #FF1493); border: none; border-radius: 25px; font-weight: 600; box-shadow: 0 5px 15px rgba(255,105,180,0.4);">
+                            <i class="fas fa-shopping-cart me-2"></i>Add to Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5 d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url_for('gallery.gallery', category='cupcakes') }}" class="btn btn-lg px-5 py-3" style="background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%); color: white; border: none; border-radius: 50px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(255,105,180,0.5);">
+                <i class="fas fa-eye me-2"></i>View All Cupcakes
+            </a>
+            <a href="{{ url_for('gallery.gallery', category='pastries') }}" class="btn btn-lg px-5 py-3" style="background: linear-gradient(135deg, #FF8C00 0%, #FF7F50 100%); color: white; border: none; border-radius: 50px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(255,140,0,0.5);">
+                <i class="fas fa-eye me-2"></i>View Pastries
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="pastries-section" class="pastries-section" style="background: linear-gradient(135deg, #FFF8F0 0%, #FFF2E6 100%); padding: 100px 0;">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h2 style="font-family: 'Playfair Display', serif; color: #FF8C00; font-size: 3rem;">🍰 Gourmet Pastries</h2>
+            <p class="lead" style="color: #8B7355; font-size: 1.2rem;">10 pcs/box • French-inspired delights for sophisticated tastes</p>
+        </div>
+        <div class="row g-4">
+            {% for pastry in pastries[:6] %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 glass-card position-relative p-4 text-center d-flex flex-column transform-hover cake-card" data-cake-id="{{ pastry.id }}" data-reveal style="border-radius: 25px; background: rgba(255,248,240,0.4); backdrop-filter: blur(20px); border: 2px solid rgba(255,140,0,0.4); min-height: 320px; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(255,140,0,0.2);">
+
+                    <div class="mb-4 flex-grow-1 d-flex align-items-center justify-content-center">
+                        {% if pastry.image and pastry.image != '' %}
+                        <img src="{{ url_for('static', filename='images/' + pastry.image) }}" alt="{{ pastry.name }}" class="pastry-card-real-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="width:100%; height:100%; object-fit:cover; border-radius:15px;" loading="lazy">
+                        {% endif %}
+                        <i class="fas fa-cookie-bite" style="font-size: 4.5rem; color: #FF8C00; text-shadow: 0 2px 4px rgba(0,0,0,0.1);" {% if pastry.image and pastry.image != '' %}style="display:none;"{% endif %}></i>
+                    </div>
+                    <h5 class="card-title fw-bold mb-3 text-truncate" style="color: #8B4513;">{{ pastry.name.split(' (')[0] }}</h5>
+                    <p class="card-text small mb-4 flex-grow-1" style="color: #A67C52;">{{ pastry.description[:70] }}...</p>
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="fw-bold fs-4 text-dark">₹{{ pastry.price }}/box</span>
+                            <i class="fas fa-gift fa-2x" style="color: #FF69B4;"></i>
+                        </div>
+                        <a href="{{ url_for('gallery.cake_detail', cake_id=pastry.id) }}" class="btn btn-premium w-100 mb-0" style="background: linear-gradient(135deg, #FF8C00, #FF7F50); border: none; border-radius: 25px; font-weight: 600; box-shadow: 0 5px 15px rgba(255,140,0,0.4);">
+                            <i class="fas fa-shopping-cart me-2"></i>Add to Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{{ url_for('gallery.gallery', category='pastries') }}" class="btn btn-lg px-5 py-3" style="background: linear-gradient(135deg, #FF8C00 0%, #FF7F50 100%); color: white; border: none; border-radius: 50px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(255,140,0,0.5);">
+                <i class="fas fa-eye me-2"></i>View All Pastries ({{ pastries|length }}+) 
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+.transform-hover:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(255,105,180,0.3) !important;
+}
+</style>
+
+<!-- Why Choose Us Section -->
+<section class="why-choose-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Why Choose Us</h2>
+            <p>Premium quality & exceptional service</p>
+        </div>
+        
+        <div class="row">
+            {% for feature in why_choose_us %}
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-box" data-reveal>
+                    <div class="feature-icon">
+                        <i class="{{ feature.icon }}"></i>
+                    </div>
+                    <h4 class="feature-title">{{ feature.title }}</h4>
+                    <p>{{ feature.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>What Our Customers Say</h2>
+            <p>Real reviews from happy customers</p>
+        </div>
+        
+        <div class="row">
+            {% for testimonial in testimonials %}
+            <div class="col-md-4">
+                <div class="testimonial-card" data-reveal>
+                    <div class="testimonial-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <p class="testimonial-text">"{{ testimonial.message }}"</p>
+                    <div class="stars">
+                        {% for i in range(testimonial.rating) %}
+                        <i class="fas fa-star"></i>
+                        {% endfor %}
+                    </div>
+                    <h5 class="testimonial-author mt-3">{{ testimonial.name }}</h5>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5" style="background: linear-gradient(135deg, #FFF8F0 0%, #FFE4EC 100%); position: relative; overflow: hidden;">
+    <div class="container text-center position-relative">
+        <div style="font-size: 2.5rem; color: rgba(255,105,180,0.6); margin-bottom: 15px;">🎂✨</div>
+        <h2 class="mb-4" style="font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; background: linear-gradient(135deg, #FF69B4, #FF1493); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Ready for Sweetness?</h2>
+        <p class="mb-5" style="font-size: 1.3rem; color: #8B7355; max-width: 600px; margin: 0 auto 40px;">Premium cakes delivered to your door</p>
+        <div>
+            <a href="{{ url_for('customize.customize') }}" class="btn btn-lg me-4 px-5 py-3" style="background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%); color: #fff; border: none; border-radius: 50px; font-weight: 600; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(255,105,180,0.5); transition: all 0.3s ease;">Customize Now</a>
+            <a href="{{ url_for('gallery.gallery') }}" class="btn btn-lg px-5 py-3" style="background: transparent; color: #FF1493; border: 3px solid #FF69B4; border-radius: 50px; font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease;">Browse Gallery</a>
+        </div>
+    </div>
+</section>
+
+<script>
+// Scroll reveal animation
+(function() {
+        const revealElements = document.querySelectorAll('[data-reveal]');
+    
+        const revealOnScroll = () => {
+            revealElements.forEach((el, index) => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 50; // Faster reveal (was 100)
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    el.classList.add('visible'); // Instant, no timeout delay
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', revealOnScroll, { passive: true });
+        window.addEventListener('load', revealOnScroll);
+        revealOnScroll();
+    })();
+</script>
+
+{% endblock %} 
+

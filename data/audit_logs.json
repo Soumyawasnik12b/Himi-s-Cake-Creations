@@ -1,0 +1,554 @@
+[
+  {
+    "id": "682caa20-103a-4d23-a840-023d6cef541c",
+    "timestamp": "2026-05-12T05:59:23.907548",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "004882f0-6b3c-4d65-a5e5-91d4937d5a35",
+    "timestamp": "2026-05-12T05:59:32.148528",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "17c8beae-31e2-4f00-bdd2-4324a572a583",
+    "timestamp": "2026-05-12T05:59:41.288384",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "b6c1bc02-1276-4fab-a7ce-b6c1c6972d69",
+    "timestamp": "2026-05-12T06:24:32.811237",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "fc0c5bfe-2795-4098-a7b1-7d2dfb1af417",
+    "timestamp": "2026-05-13T06:38:25.673430",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "cbebe53d-74c7-4a92-9fef-8d641aceb3b1",
+    "timestamp": "2026-05-13T06:39:49.311270",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-WJX5J3",
+    "changes": {
+      "order_status": "Delivered"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "2dbc22b2-a6c8-48f4-8bfb-60532adffdbe",
+    "timestamp": "2026-05-13T06:39:54.200770",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-MB4A3X",
+    "changes": {
+      "order_status": "Ready"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "d5e8725c-aadc-4646-b1f9-deefcf89af94",
+    "timestamp": "2026-05-17T06:50:13.303519",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "62aaa5d5-8bff-4b38-a7b6-6c2d31f27cef",
+    "timestamp": "2026-05-17T06:52:27.238619",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-WJX5J3",
+    "changes": {
+      "order_status": "Received"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "b8546540-6b01-479a-ae06-8f232c72fb6b",
+    "timestamp": "2026-05-17T06:52:35.983866",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-WJX5J3",
+    "changes": {
+      "order_status": "Delivered"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "d5118d3c-18d0-411e-8a05-605e499190f7",
+    "timestamp": "2026-05-17T06:52:42.103485",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-30VLB2",
+    "changes": {
+      "order_status": "In Process"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "e5bdbd00-8c76-4354-be42-536d9399eb7a",
+    "timestamp": "2026-05-17T07:20:01.716782",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "90b43542-af3e-47a6-817a-eaf94a26c22a",
+    "timestamp": "2026-05-17T07:28:47.577806",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "6aa1dc2c-c777-4c63-b622-cb50be8170c1",
+    "timestamp": "2026-05-17T10:01:33.718670",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "3b6de090-c3a7-49a1-b83a-23f072f06f07",
+    "timestamp": "2026-05-18T08:39:09.743674",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "b034dee6-0bde-4fd2-b461-300fe057d6c4",
+    "timestamp": "2026-05-18T08:59:18.509423",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-WBDAQ9",
+    "changes": {
+      "order_status": "Ready"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "0bdc3fbd-29f9-47c8-87d0-67a9f77ec704",
+    "timestamp": "2026-05-18T08:59:27.543125",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-WBDAQ9",
+    "changes": {
+      "order_status": "Delivered"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "4ff7e99f-c55b-472e-9b85-3a5f9101d453",
+    "timestamp": "2026-05-20T06:15:45.992987",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "836ca7c9-2ed6-4031-a457-9ba701d4da7a",
+    "timestamp": "2026-05-20T10:17:43.746402",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "8909e55e-95e5-41e6-8e66-cce2600740a7",
+    "timestamp": "2026-05-20T10:17:59.424026",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-OB6YKQ",
+    "changes": {
+      "order_status": "Ready"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "9cb68e6e-da0d-4e09-9500-ccd3ccd66fd3",
+    "timestamp": "2026-05-20T17:04:55.279423",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "3edd8173-1c62-4d51-b420-d8d66af698c3",
+    "timestamp": "2026-05-20T18:18:53.992293",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "288455e9-a531-41ee-8941-cd835b02aeb1",
+    "timestamp": "2026-05-21T10:11:30.067109",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "0e33736d-264f-494a-a99f-57366e342fa6",
+    "timestamp": "2026-05-21T10:15:20.822917",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-OB6YKQ",
+    "changes": {
+      "order_status": "Ready"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "283c718e-802f-43b7-b3e0-f15730832578",
+    "timestamp": "2026-05-21T10:15:26.836227",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-OB6YKQ",
+    "changes": {
+      "order_status": "Delivered"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "81324596-19cc-4713-a4e2-c95554f3f0b4",
+    "timestamp": "2026-05-21T10:16:15.953709",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-30VLB2",
+    "changes": {
+      "order_status": "Out for Delivery"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "8e20d541-b4c4-4499-9540-b5acc0c1ff5f",
+    "timestamp": "2026-05-21T10:16:29.415290",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-MB4A3X",
+    "changes": {
+      "order_status": "Delivered"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "4963556e-3d30-4132-a586-a21c4caa1ad3",
+    "timestamp": "2026-05-21T10:16:44.768460",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_delete",
+    "target_type": "order",
+    "target_id": "HCC-OB6YKQ",
+    "changes": {
+      "deleted_order_snapshot": {
+        "order_type": "premade",
+        "user_id": "user1",
+        "order_id": "HCC-OB6YKQ",
+        "order_date": "20-05-2026 15:46",
+        "customer_name": "Soumya",
+        "phone": "9131155097",
+        "email": "soumyawasnik12b@gmail.com",
+        "address": null,
+        "delivery_date": "2026-05-23",
+        "time_slot": "Morning (9AM - 12PM)",
+        "cake_id": "p1",
+        "cake_name": "Classic Chocolate (10 pcs/box)",
+        "category": "pastries",
+        "size": "",
+        "quantity": 1,
+        "pack_size": "",
+        "total_pieces": "",
+        "cake_price": 300,
+        "delivery_charge": 50,
+        "total_price": 350,
+        "payment_status": "Paid",
+        "order_status": "Delivered",
+        "image_url": "Chocolate Fantasy.jpg",
+        "payment_method": "upi",
+        "payment_date": "20-05-2026 15:46",
+        "status_updated": "21-05-2026 15:45",
+        "status_updated_by": "Admin"
+      }
+    },
+    "metadata": {}
+  },
+  {
+    "id": "87431188-bb95-4ac8-b10e-3ac7e9ffaf53",
+    "timestamp": "2026-06-13T13:30:05.429808",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "3f3f9697-ce48-4ca2-9537-2324057805d1",
+    "timestamp": "2026-06-13T13:33:51.475222",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-MB4A3X",
+    "changes": {
+      "order_status": "Delivered"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "2a350dd8-0efc-4c26-8b7c-46f0cba5d515",
+    "timestamp": "2026-06-13T13:34:00.705927",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-L4G148",
+    "changes": {
+      "order_status": "Ready"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "125aefd6-d7ed-4337-ac28-1853cc5d12f3",
+    "timestamp": "2026-06-13T13:34:06.440491",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-QP8MGO",
+    "changes": {
+      "order_status": "Delivered"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "31fa4385-90a9-4c9e-845d-0413de488786",
+    "timestamp": "2026-06-13T13:34:38.094422",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-PPDNPO",
+    "changes": {
+      "order_status": "Delivered"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "e836deb3-aab4-484b-8e0e-0a2321cc9f80",
+    "timestamp": "2026-06-13T14:55:11.268759",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "ea985fdf-ee5a-44f5-9637-da7b38470e25",
+    "timestamp": "2026-06-13T15:11:00.798436",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "670c4dc1-9b0d-406e-96d7-3640bd3cf9ea",
+    "timestamp": "2026-06-13T15:16:20.617977",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "6c01e091-69c3-469c-be6c-76b480dd069e",
+    "timestamp": "2026-06-13T15:52:25.627728",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "e74153e1-572d-48aa-a543-3a2db9cdb58f",
+    "timestamp": "2026-06-14T07:06:46.109662",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "52dcf2c8-e782-4b06-ac21-6da2fb535b94",
+    "timestamp": "2026-06-14T07:07:36.526241",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-NLJS8I",
+    "changes": {
+      "order_status": "Ready"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "d6a5bf8c-ffa3-4304-abfe-f651521dd404",
+    "timestamp": "2026-06-14T11:13:04.248024",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "2e69efdc-86aa-47a0-9e2e-c941af16b38d",
+    "timestamp": "2026-06-14T11:21:25.975567",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-L4G148",
+    "changes": {
+      "order_status": "In Process"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "33b80708-9c84-42af-9e7b-7b72510f0f73",
+    "timestamp": "2026-06-14T14:17:21.693911",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "19542747-115d-4216-a0a7-fbe845ab87ea",
+    "timestamp": "2026-06-14T14:23:23.104731",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "admin_login",
+    "target_type": "admin_user",
+    "target_id": "himi",
+    "changes": {},
+    "metadata": {}
+  },
+  {
+    "id": "fbb77544-eab9-451b-b7cc-bd0a2c84c3e1",
+    "timestamp": "2026-06-14T14:24:02.495497",
+    "admin_user": "himi",
+    "admin_role": "Owner",
+    "action": "order_status_update",
+    "target_type": "order",
+    "target_id": "HCC-7QQU4S",
+    "changes": {
+      "order_status": "In Process"
+    },
+    "metadata": {}
+  }
+]

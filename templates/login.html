@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+.login-hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FF69B4 0%, #D4AF37 50%, #722F37 100%);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.login-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.05)"/></svg>');
+  opacity: 0.3;
+  animation: sparkle 4s ease-in-out infinite;
+}
+@keyframes sparkle { 0%,100%{opacity:0.3} 50%{opacity:0.6} }
+.login-container {
+  max-width: 500px;
+  width: 100%;
+  margin: auto;
+  z-index: 10;
+  position: relative;
+}
+.login-card {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 50px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  animation: slideUp 0.8s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.logo-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.logo-section i {
+  font-size: 4rem;
+  background: linear-gradient(135deg, #FF69B4, #D4AF37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.logo-section h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: #2c1810;
+  margin: 10px 0;
+}
+.tagline {
+  color: #DB7093;
+  font-weight: 500;
+}
+.form-floating {
+  margin-bottom: 20px;
+}
+.form-floating input {
+  border: 2px solid #f0e6d2;
+  border-radius: 15px;
+  padding: 15px 20px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+.form-floating input:focus {
+  border-color: #FF69B4;
+  box-shadow: 0 0 0 0.2rem rgba(255,105,180,0.15);
+}
+.btn-premium {
+  background: linear-gradient(135deg, #FF69B4, #D4AF37);
+  border: none;
+  color: white;
+  padding: 15px;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  width: 100%;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(255,105,180,0.4);
+  position: relative;
+  overflow: hidden;
+}
+.btn-premium:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(255,105,180,0.6);
+  color: white;
+}
+.btn-premium::after {
+  content: '✨';
+  margin-left: 10px;
+}
+.otp-section {
+  display: none;
+}
+.guest-login {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  margin-top: 20px;
+}
+.social-login {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.social-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.google-btn {
+  background: #fff;
+  color: #4285f4;
+  border: 2px solid #4285f4;
+}
+.whatsapp-btn {
+  background: #25D366;
+  color: white;
+}
+@media (max-width: 576px) {
+  .login-card {
+    padding: 30px 20px;
+    margin: 20px;
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-hero">
+  <div class="login-container">
+    <div class="login-card" data-aos="fade-up">
+      <div class="logo-section">
+        <i class="fas fa-crown"></i>
+        <h1>Himi's Cake Creations</h1>
+        <p class="tagline">Welcome back! Login to your premium account ✨</p>
+      </div>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="alert alert-warning rounded-3 mb-4" role="alert">
+            {{ messages[0] }}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form id="loginForm">
+<div class="form-floating mb-4">
+  <input type="tel" class="form-control" id="phone" name="phone" placeholder="9131155097" maxlength="13" required>
+  <label for="phone"><i class="fas fa-phone me-2"></i>Phone (10 digits or +91xxxxxxxxxx)</label>
+  <small class="form-text text-muted">OTP sent to console. Test: 9131155097</small>
+</div>
+<div id="errorMsg" class="alert alert-danger small mt-2" style="display:none;"></div>
+
+
+<button type="submit" class="btn btn-premium mb-3" id="sendBtn">
+  <span id="btnText">Send OTP ✨</span>
+  <span id="spinner" class="spinner-border spinner-border-sm ms-2" style="display:none;"></span>
+</button>
+
+      </form>
+
+      <div id="otpSection" class="otp-section">
+        <div class="form-floating mb-4">
+          <input type="text" class="form-control text-center fs-3 fw-bold" id="otp" name="otp" maxlength="6" placeholder="OTP" required>
+          <label for="otp">Enter OTP</label>
+        </div>
+        <button onclick="verifyOTP()" class="btn btn-premium mb-3">
+          Verify & Login ✨
+        </button>
+        <small class="text-muted d-block text-center mb-3">Didn't receive? <a href="#" onclick="resendOTP()" class="text-decoration-none fw-bold">Resend OTP</a></small>
+      </div>
+
+      <div class="text-divider">
+        <span class="px-3 bg-white">or</span>
+      </div>
+
+      <button type="button" class="btn guest-login w-100 mb-3" onclick="continueAsGuest()">
+        Continue as Guest
+      </button>
+
+      <div class="social-login">
+        <a href="#" class="social-btn google-btn d-flex align-items-center justify-content-center">
+          <i class="fab fa-google me-2"></i>Google
+        </a>
+        <a href="http://wa.me/9131155097?text=Hi%2C%20I%20want%20to%20order%20a%20cake" class="social-btn whatsapp-btn d-flex align-items-center justify-content-center">
+          <i class="fab fa-whatsapp me-2"></i>WhatsApp
+        </a>
+      </div>
+
+      <div class="text-center mt-4">
+        <small class="text-muted">New user? OTP signup works for both! 😊</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+<script src="{{ url_for('static', filename='js/quick_login.js') }}"></script>
+
+{% endblock %}

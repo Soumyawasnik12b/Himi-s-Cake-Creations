@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin-theme.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set today_orders = recent_orders|length %}
+{% set revenue_value = stats.total_revenue|default(0) %}
+{% set pending_deliveries = (stats.out_for_delivery|default(0)) + (stats.ready|default(0)) %}
+{% set low_stock_count = 4 %}
+{% set failed_payments_count = 2 %}
+
+<div class="admin-shell" id="adminShell">
+    <!-- Left Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-brand">
+            <div class="brand-dot"></div>
+            <div>
+                <h5 class="mb-0">Admin Panel</h5>
+                <small>Himi's Cake Creations</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="sidebar-link active" href="{{ url_for('admin.all_orders') }}"><i class="fas fa-receipt"></i> Orders</a>
+            <a class="sidebar-link" href="{{ url_for('admin.cake_upload') }}"><i class="fas fa-box-open"></i> Products</a>
+            <a class="sidebar-link" href="{{ url_for('admin.inventory') }}"><i class="fas fa-warehouse"></i> Inventory</a>
+            <a class="sidebar-link" href="{{ url_for('admin.customers') }}"><i class="fas fa-users"></i> Customers</a>
+            <a class="sidebar-link" href="{{ url_for('admin.payments') }}"><i class="fas fa-credit-card"></i> Payments</a>
+            <a class="sidebar-link" href="{{ url_for('admin.reports') }}"><i class="fas fa-chart-line"></i> Reports</a>
+            <a class="sidebar-link" href="{{ url_for('admin.settings') }}"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+        <!-- Top Bar -->
+        <header class="admin-topbar">
+            <button class="btn btn-sm btn-gold d-lg-none" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="topbar-search-wrap">
+                <i class="fas fa-search"></i>
+                <input id="globalSearch" class="topbar-search" type="text" placeholder="Search orders, customers, queues...">
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-btn" id="notifBtn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notif-badge">5</span>
+                </button>
+
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-warning dropdown-toggle" data-bs-toggle="dropdown">Quick Actions</button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{{ url_for('admin.all_orders') }}">Open Orders</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('admin.cake_upload') }}">Add Product Images</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('admin.inventory') }}">Check Inventory</a></li>
+                    </ul>
+                </div>
+
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light dropdown-toggle profile-chip" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle me-1"></i> Himi Admin
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">Profile</a></li>
+                        <li><a class="dropdown-item" href="#">Preferences</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="{{ url_for('admin.admin_logout') }}">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid">
+            <article class="kpi-card status-pending" data-kpi="today_orders">
+                <div class="kpi-label">Today’s Orders</div>
+                <div class="kpi-value">{{ today_orders }}</div>
+                <small class="kpi-note">New incoming requests</small>
+            </article>
+
+            <article class="kpi-card status-healthy" data-kpi="revenue">
+                <div class="kpi-label">Revenue</div>
+                <div class="kpi-value">₹{{ revenue_value }}</div>
+                <small class="kpi-note">Paid transactions only</small>
+            </article>
+
+            <article class="kpi-card status-pending" data-kpi="pending_deliveries">
+                <div class="kpi-label">Pending Deliveries</div>
+                <div class="kpi-value">{{ pending_deliveries }}</div>
+                <small class="kpi-note">Ready + Out for Delivery</small>
+            </article>
+
+            <article class="kpi-card status-risk" data-kpi="low_stock">
+                <div class="kpi-label">Low Stock</div>
+                <div class="kpi-value">{{ low_stock_count }}</div>
+                <small class="kpi-note">Items below threshold</small>
+            </article>
+
+            <article class="kpi-card status-urgent" data-kpi="failed_payments">
+                <div class="kpi-label">Failed Payments</div>
+                <div class="kpi-value">{{ failed_payments_count }}</div>
+                <small class="kpi-note">Needs immediate review</small>
+            </article>
+        </section>
+
+        <!-- Alert Strip -->
+        <section class="alert-strip" id="alertStrip">
+            <div class="alert-item urgent">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span><strong>Overdue Orders:</strong> 3 orders exceeded promised delivery time.</span>
+            </div>
+            <div class="alert-item urgent">
+                <i class="fas fa-box-open"></i>
+                <span><strong>Stockouts:</strong> Chocolate Ganache, Fresh Cream unavailable.</span>
+            </div>
+            <div class="alert-item urgent">
+                <i class="fas fa-credit-card"></i>
+                <span><strong>Failed Transactions:</strong> 2 payment attempts failed in last 2 hours.</span>
+            </div>
+        </section>
+
+        <!-- Work Queues -->
+        <section>
+            <div class="section-title">Needs Action Now</div>
+            <div class="queue-grid">
+                <div class="queue-card" data-queue="new_orders">
+                    <h6>New Orders</h6>
+                    <ul>
+                        {% for order in recent_orders[:4] %}
+                        <li data-search-item>
+                            <span>{{ order.order_id or 'N/A' }} - {{ order.customer_name or 'Customer' }}</span>
+                            <span class="queue-badge yellow">{{ order.order_status or 'Received' }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="queue-card" data-queue="custom_approvals">
+                    <h6>Customization Approvals</h6>
+                    <ul>
+                        {% for order in recent_orders if (order.instructions or order.special_notes) %}
+                        {% if loop.index <= 4 %}
+                        <li data-search-item>
+                            <span>{{ order.order_id or 'N/A' }} - Custom notes pending</span>
+                            <span class="queue-badge yellow">Pending</span>
+                        </li>
+                        {% endif %}
+                        {% else %}
+                        <li data-search-item>
+                            <span>No pending custom approvals</span>
+                            <span class="queue-badge green">Healthy</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="queue-card" data-queue="refunds">
+                    <h6>Refunds</h6>
+                    <ul>
+                        <li data-search-item><span>ORD-HCC-1021 - Payment gateway timeout</span><span class="queue-badge red">Urgent</span></li>
+                        <li data-search-item><span>ORD-HCC-1014 - Duplicate debit complaint</span><span class="queue-badge yellow">Review</span></li>
+                    </ul>
+                </div>
+
+                <div class="queue-card" data-queue="support_tickets">
+                    <h6>Support Tickets</h6>
+                    <ul>
+                        <li data-search-item><span>TKT-9001 - Delivery address correction</span><span class="queue-badge yellow">Open</span></li>
+                        <li data-search-item><span>TKT-9002 - Flavor replacement request</span><span class="queue-badge yellow">Open</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="chart-grid">
+            <div class="chart-panel">
+                <h6>Sales Trends</h6>
+                <canvas id="salesTrendChart"></canvas>
+            </div>
+            <div class="chart-panel">
+                <h6>Order Funnel</h6>
+                <canvas id="orderFunnelChart"></canvas>
+            </div>
+            <div class="chart-panel">
+                <h6>Product Performance</h6>
+                <canvas id="productPerformanceChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Drill-down -->
+        <section class="drilldown-panel" id="kpiDrilldownPanel">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="mb-0" id="drillTitle">KPI Details</h6>
+                <button class="btn btn-sm btn-outline-secondary" id="closeDrilldown">Close</button>
+            </div>
+            <div id="drillContent" class="drill-content">
+                <p class="text-muted mb-0">Click any KPI card to open filtered details.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    window.pageStats = {{ stats|tojson|safe }};
+    window.pageOrders = {{ all_orders|tojson|safe }};
+    window.pageRecentOrders = {{ recent_orders|tojson|safe }};
+</script>
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+{% endblock %}

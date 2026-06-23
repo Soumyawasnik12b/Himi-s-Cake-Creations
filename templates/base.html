@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-user-id="{% if session.user_id %}{{ session.user_id }}{% endif %}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Admin Enterprise CDNs -->
+    {% if 'admin' in request.path %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    {% endif %}
+
+    <title>{% block title %}Himi's Cake Creations{% endblock %}</title>
+
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/logo.png') }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=restore-20260508">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?v=restore-20260508">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/like-btn.css') }}?v=restore-20260508">
+
+    <style>
+        .btn-quick-mix {
+            background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%) !important;
+            color: white !important;
+            border: none !important;
+            padding: 12px 28px !important;
+            border-radius: 25px !important;
+            font-weight: 700 !important;
+            font-size: 1.05rem !important;
+            font-family: 'Poppins', sans-serif !important;
+            text-decoration: none !important;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4) !important;
+            transition: all 0.3s ease !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            white-space: nowrap !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3) !important;
+        }
+        .btn-quick-mix:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6) !important;
+            color: white !important;
+            text-decoration: none !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.4) !important;
+        }
+        .btn-quick-mix:active {
+            transform: translateY(0) !important;
+        }
+        @media (max-width: 991px) {
+            .btn-quick-mix {
+                margin: 5px 0 !important;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body data-user-id="{% if session.user_id %}{{ session.user_id }}{% endif %}" data-user-logged-in="{% if session.user_id %}true{% else %}false{% endif %}">
+    <!-- Header -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="{{ url_for('home.index') }}">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Himi's Cake Creations" class="logo-img">
+                    <span class="brand-text">Himi's Cake Creations</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('home.index') }}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('gallery.gallery', category='cupcakes') }}">Cupcakes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('gallery.gallery', category='pastries') }}">Pastries</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('gallery.gallery') }}">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('customize.customize') }}">Customize</a>
+                        </li>
+                        <li class="nav-item">                            <a class="nav-link btn-quick-mix" href="{{ url_for('gallery.cupcake_customize') }}">Quick Mix 🧁🍰</a>                        </li>
+                        <li class="nav-item dropdown">
+                            {# Hide customer profile dropdown inside the admin section (prevents “User ####” showing on admin login/session) #}
+                            {% set is_admin_page = ('admin' in request.path) or ('admin' in (request.endpoint or '')) %}
+                            {% if not is_admin_page %}
+                                {% if session.user_id %}
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-crown me-1"></i>{{ session.user_name or 'Profile' }}
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end" style="z-index: 5000 !important; background: white; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); position: absolute !important;">
+                                        <li><span class="dropdown-item-text px-3 py-2 fw-bold">{{ session.user_name }}</span></li>
+                                        <li><hr class="dropdown-divider mx-2"></li>
+                                        <li><a class="dropdown-item" href="{{ url_for('auth.profile') }}"><i class="fas fa-gauge-high me-2"></i>Dashboard</a></li>
+                                        <li><a class="dropdown-item" href="{{ url_for('auth.profile') }}#orders-tab"><i class="fas fa-shopping-bag me-2"></i>My Orders</a></li>
+                                        <li><a class="dropdown-item" href="{{ url_for('order.track_order', order_id='HCC123') }}"><i class="fas fa-map-marker-alt me-2"></i>Track Order</a></li>
+
+                                        <li><hr class="dropdown-divider mx-2"></li>
+                                        <li><a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                                    </ul>
+                                {% else %}
+                                    <a class="nav-link" href="{{ url_for('auth.login') }}"><i class="fas fa-user-lock me-1"></i>Login</a>
+                                {% endif %}
+                            {% endif %}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-brand">
+                        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Himi's Cake Creations" class="footer-logo">
+                        <h4>Himi's Cake Creations</h4>
+                    </div>
+                    <p class="footer-desc">Creating delicious memories for every celebration. Freshly baked with love.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/__himis_cake_creations__/"><i class="fab fa-instagram"></i></a>
+                        <a href="http://wa.me/9131155097"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('home.index') }}">Home</a></li>
+                        <li><a href="{{ url_for('gallery.gallery') }}">Gallery</a></li>
+                        <li><a href="{{ url_for('customize.customize') }}">Customize</a></li>
+                        <li><a href="{{ url_for('gallery.cupcake_customize') }}">Quick Cupcake Mix</a></li>
+                        <li><a href="{{ url_for('about.about') }}">About</a></li>
+                        <li><a href="{{ url_for('contact.contact') }}">Contact</a></li>
+                        <li><a href="{{ url_for('faq.faq') }}">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5>Cake Categories</h5>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('gallery.gallery', category='birthday') }}">Birthday Cakes</a></li>
+                        <li><a href="{{ url_for('gallery.gallery', category='wedding') }}">Wedding Cakes</a></li>
+                        <li><a href="{{ url_for('gallery.gallery', category='anniversary') }}">Anniversary Cakes</a></li>
+                        <li><a href="{{ url_for('gallery.gallery', category='festive') }}">Festive Cakes</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5>Contact Us</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Street 5A, House Number 58, Vidyut Nagar, Durg - 491001</li>
+                        <li><i class="fas fa-phone"></i> +91 9131155097</li>
+                        <li><i class="fas fa-envelope"></i> soumyawasnik12b@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Open: 9AM - 8PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2021 <span>Himi's Cake Creations</span>. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const currentUserId = document.body.dataset.userId || '';
+            const storedUserId = localStorage.getItem('hcc_current_user_id') || '';
+            const customerKeys = ['wishlist', 'hcc_cart', 'hcc_checkout', 'hcc_notifications'];
+
+            function clearCustomerStorage() {
+                customerKeys.forEach((key) => localStorage.removeItem(key));
+                sessionStorage.clear();
+                if ('caches' in window) {
+                    caches.keys().then((keys) => {
+                        keys.filter((key) => key.startsWith('hcc-')).forEach((key) => caches.delete(key));
+                    }).catch(() => {});
+                }
+            }
+
+            if (!currentUserId) {
+                if (storedUserId) clearCustomerStorage();
+                localStorage.removeItem('hcc_current_user_id');
+            } else if (storedUserId && storedUserId !== currentUserId) {
+                clearCustomerStorage();
+                localStorage.setItem('hcc_current_user_id', currentUserId);
+            } else if (!storedUserId) {
+                clearCustomerStorage();
+                localStorage.setItem('hcc_current_user_id', currentUserId);
+            }
+
+            document.addEventListener('click', function (event) {
+                const link = event.target.closest('a[href$="/logout"]');
+                if (link) {
+                    clearCustomerStorage();
+                    localStorage.removeItem('hcc_current_user_id');
+                }
+            });
+        })();
+    </script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=restore-20260508"></script>
+    <script src="{{ url_for('static', filename='js/like-btn.js') }}?v=restore-20260508"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

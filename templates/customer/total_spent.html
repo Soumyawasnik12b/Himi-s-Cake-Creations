@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+{% block title %}Total Spent - Himi's Cake Creations{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-gradient-primary text-white text-center py-4">
+          <h1 class="mb-1"><i class="fas fa-chart-line me-3"></i>Total Spending Analytics</h1>
+          <p class="lead mb-0">Your journey with Himi's Cakes</p>
+        </div>
+        <div class="card-body p-5">
+          <div class="row text-center mb-5">
+            <div class="col-md-4">
+              <div class="stat-box bg-light rounded-4 p-4 shadow-sm">
+                <h2 class="text-primary fw-bold mb-1">₹{{ total_spent }}</h2>
+                <p class="text-muted mb-0 fs-6">Lifetime Total</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-box bg-light rounded-4 p-4 shadow-sm">
+                <h2 class="text-success fw-bold mb-1">{{ orders|length }}</h2>
+                <p class="text-muted mb-0 fs-6">Total Orders</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-box bg-light rounded-4 p-4 shadow-sm">
+                <h2 class="text-warning fw-bold mb-1">{{ monthly_spent|length }}</h2>
+                <p class="text-muted mb-0 fs-6">Active Months</p>
+              </div>
+            </div>
+          </div>
+          
+          <h4 class="mb-4">Monthly Breakdown</h4>
+          <div class="table-responsive mb-4">
+            <table class="table table-hover">
+              <thead class="table-dark">
+                <tr>
+                  <th>Month</th>
+                  <th>Orders</th>
+                  <th>Amount</th>
+                  <th>Avg Order</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for month, amount in monthly_spent.items() %}
+                <tr>
+                  <td>{{ month }}</td>
+                  <td>1</td>
+                  <td class="fw-bold">₹{{ amount }}</td>
+                  <td>₹{{ (amount / 1)|round(0) }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="text-center">
+            <a href="{{ url_for('customer.payments') }}" class="btn btn-primary btn-lg px-5">
+              <i class="fas fa-receipt me-2"></i>View Detailed Payments
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

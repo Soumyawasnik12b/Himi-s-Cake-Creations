@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}All Orders - Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin-theme.css') }}">
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+<style>
+    .admin-orders-header {
+        background: linear-gradient(135deg, #D4AF37 0%, #722F37 100%);
+        padding: 30px 0;
+        margin-bottom: 30px;
+    }
+    
+    .orders-filter {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+    
+    .orders-table {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .orders-table th {
+        background: #D4AF37;
+        color: white;
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    
+    .status-filter-btn {
+        padding: 8px 20px;
+        margin: 5px;
+        border-radius: 25px;
+        text-decoration: none;
+    }
+    
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    .status-received { background: #fff3cd; color: #856404; }
+    .status-in-process { background: #cff4fc; color: #055160; }
+    .status-ready { background: #d1ecf1; color: #0c5460; }
+    .status-delivered { background: #d1edff; color: #084298; }
+    
+    .action-buttons .btn {
+        margin: 2px;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .total-row {
+        font-size: 1.2rem;
+        font-weight: 700;
+        background: #f8f9fa !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-orders-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="text-white mb-0"><i class="fas fa-list me-2"></i>All Orders ({{ orders|length }})</h2>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-light">
+                <i class="fas fa-chart-line me-1"></i>Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Filters -->
+    <div class="orders-filter">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h5>Filter by Status:</h5>
+                <a href="{{ url_for('admin.all_orders', status='all') }}" 
+                   class="btn btn-outline-secondary status-filter-btn {% if current_filter == 'all' %}active{% endif %}">
+                    All
+                </a>
+                <a href="{{ url_for('admin.all_orders', status='Received') }}" 
+                   class="btn btn-outline-warning status-filter-btn {% if current_filter == 'Received' %}active{% endif %}">
+                    Pending ({{ stats.pending|default(0) }})
+                </a>
+                <a href="{{ url_for('admin.all_orders', status='In Process') }}" 
+                   class="btn btn-outline-info status-filter-btn {% if current_filter == 'In Process' %}active{% endif %}">
+                    In Process
+                </a>
+                <a href="{{ url_for('admin.all_orders', status='Delivered') }}" 
+                   class="btn btn-outline-success status-filter-btn {% if current_filter == 'Delivered' %}active{% endif %}">
+                    Delivered
+                </a>
+            </div>
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <div class="d-inline-block">
+                    <strong>Total Revenue: ₹{{ stats.total_revenue|default(0) }}</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Orders Table -->
+    <div class="orders-table">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td><strong>{{ order.order_id }}</strong></td>
+                        <td>{{ order.customer_name }}</td>
+                        <td>{{ order.phone }}</td>
+                        <td>
+                            {{ order.cake_name or order.cake_type or order.flavour or 'Custom' }}
+                            {% if order.category %}<br><small>{{ order.category|title }}</small>{% endif %}
+                            {% if order.get('quantity', 0) > 1 %}<br><small>x{{ order.quantity }}</small>{% endif %}
+                        </td>
+                        <td><strong>₹{{ order.total_price }}</strong></td>
+                        <td>
+                            <span class="badge {% if order.payment_status == 'Paid' %}bg-success{% else %}bg-warning{% endif %}">
+                                {{ order.payment_status }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge status-{{ order.order_status|lower|replace(' ', '-') }}">
+                                {{ order.order_status }}
+                            </span>
+                        </td>
+                        <td>{{ order.order_date }}</td>
+                        <td>
+                            <div class="action-buttons btn-group btn-group-sm" role="group">
+                                <a href="{{ url_for('admin.order_detail', order_id=order.order_id) }}" class="btn btn-primary">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <button class="btn btn-success update-status" data-id="{{ order.order_id }}" data-status="In Process">
+                                    <i class="fas fa-cog"></i>
+                                </button>
+                                <button class="btn btn-info update-status" data-id="{{ order.order_id }}" data-status="Ready">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="btn btn-warning update-status" data-id="{{ order.order_id }}" data-status="Delivered">
+                                    <i class="fas fa-truck"></i>
+                                </button>
+                                <button class="btn btn-danger delete-order" data-id="{{ order.order_id }}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                {% if orders %}
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="4"><strong>TOTAL REVENUE</strong></td>
+                        <td><strong>₹{{ stats.total_revenue|default(0) }}</strong></td>
+                        <td colspan="4"></td>
+                    </tr>
+                </tfoot>
+                {% endif %}
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+$(document).ready(function() {
+    $('.update-status').click(function() {
+        const orderId = $(this).data('id');
+        const status = $(this).data('status');
+        
+        if (confirm(`Update ${orderId} to ${status}?`)) {
+            $.post('/admin/order/update-status', {
+                order_id: orderId,
+                status: status
+            }).done(function(data) {
+                alert(data.message);
+                location.reload();
+            });
+        }
+    });
+    
+    $('.delete-order').click(function() {
+        const orderId = $(this).data('id');
+        if (confirm(`Delete ${orderId}?`)) {
+            $.post('/admin/order/delete', {
+                order_id: orderId
+            }).done(function(data) {
+                alert(data.message);
+                location.reload();
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

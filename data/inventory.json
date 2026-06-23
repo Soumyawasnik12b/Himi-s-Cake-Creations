@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "item_id": "RM-001",
+      "name": "Flour",
+      "category": "raw_material",
+      "unit": "kg",
+      "stock": 50,
+      "reorder_point": 15,
+      "supplier_id": "SUP-001",
+      "last_updated": "2026-05-12 12:00",
+      "batch_no": "FLR-202605",
+      "expiry_date": "2026-09-30",
+      "active": true
+    },
+    {
+      "item_id": "RM-002",
+      "name": "Fresh Cream",
+      "category": "raw_material",
+      "unit": "litre",
+      "stock": 18,
+      "reorder_point": 20,
+      "supplier_id": "SUP-002",
+      "last_updated": "2026-05-12 12:00",
+      "batch_no": "CRM-202605",
+      "expiry_date": "2026-06-15",
+      "active": true
+    },
+    {
+      "item_id": "PK-001",
+      "name": "Cake Box 1kg",
+      "category": "packaging",
+      "unit": "pcs",
+      "stock": 120,
+      "reorder_point": 40,
+      "supplier_id": "SUP-003",
+      "last_updated": "2026-05-12 12:00",
+      "batch_no": "BOX-202605",
+      "expiry_date": "",
+      "active": true
+    }
+  ],
+  "purchase_logs": []
+}

@@ -1,0 +1,570 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section - Minimal, Premium & Bubbly */
+    .contact-hero {
+        background: linear-gradient(135deg, #FFF5F8 0%, #FFE4EC 50%, #FFF0F5 100%);
+        padding: 80px 0 100px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    /* Subtle bubble decorations */
+    .contact-hero::before,
+    .contact-hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.4;
+    }
+    
+    .contact-hero::before {
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, #FFB6C1 0%, transparent 70%);
+        top: -100px;
+        right: -50px;
+    }
+    
+    .contact-hero::after {
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, #FF69B4 0%, transparent 70%);
+        bottom: -50px;
+        left: -30px;
+    }
+    
+    .contact-hero .hero-content {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+    
+    /* Minimal premium title */
+    .contact-hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem;
+        color: #2D1B36;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+    
+    .contact-hero .subtitle {
+        font-size: 1.2rem;
+        color: #888;
+        font-weight: 400;
+    }
+    
+    /* Soft bubbly divider */
+    .contact-hero .divider {
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, #FF69B4, #FFB6C1);
+        border-radius: 2px;
+        margin: 20px auto 0;
+    }
+    
+    /* Contact Cards - Bubbly & Premium */
+    .contact-cards-section {
+        padding: 50px 0;
+        margin-top: -30px;
+    }
+    
+    .contact-card {
+        background: white;
+        border-radius: 24px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 8px 30px rgba(255, 105, 180, 0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 1px solid rgba(255, 105, 180, 0.1);
+    }
+    
+    .contact-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(255, 105, 180, 0.15);
+        background: #2D1B36;
+    }
+    
+    .contact-card:hover .contact-card-icon {
+        background: #2D1B36;
+    }
+    
+    .contact-card:hover .contact-card-icon i {
+        color: #FF69B4;
+    }
+    
+    .contact-card:hover h4,
+    .contact-card:hover p {
+        color: #fff;
+    }
+    
+    .contact-card:hover a {
+        color: #FFB6C1;
+    }
+    
+    .contact-card-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #FFF0F5 0%, #FFE4EC 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 18px;
+    }
+    
+    .contact-card-icon i {
+        font-size: 1.6rem;
+        color: #FF69B4;
+    }
+    
+    .contact-card h4 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        color: #2D1B36;
+        margin-bottom: 8px;
+    }
+    
+    .contact-card p {
+        color: #777;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+    
+    .contact-card a {
+        color: #FF69B4;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .contact-card a:hover {
+        color: #FF1493;
+    }
+    
+    /* Main Content - Clean & Minimal */
+    .contact-content-section {
+        padding: 60px 0;
+        background: #fff;
+    }
+    
+    .contact-form-wrapper {
+        background: #FFFCFE;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 8px 30px rgba(255, 105, 180, 0.06);
+        border: 1px solid rgba(255, 105, 180, 0.08);
+    }
+    
+    .contact-form-wrapper h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        color: #2D1B36;
+        margin-bottom: 8px;
+        text-align: center;
+    }
+    
+    .form-subtitle {
+        color: #999;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 0.95rem;
+    }
+    
+    .form-control, .form-select {
+        border: 2px solid #F0F0F0;
+        border-radius: 16px;
+        padding: 14px 18px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        background: #FAFAFA;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #FFB6C1;
+        box-shadow: 0 0 0 4px rgba(255, 182, 193, 0.15);
+        background: #fff;
+    }
+    
+    .btn-submit {
+        background: linear-gradient(135deg, #FF69B4 0%, #FF8FB1 100%);
+        border: none;
+        padding: 14px 40px;
+        border-radius: 50px;
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(255, 105, 180, 0.25);
+        display: block;
+        margin: 0 auto;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 105, 180, 0.35);
+    }
+    
+    /* Hours Card - Soft & Rounded */
+    .hours-card {
+        background: #FFFCFE;
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(234, 183, 209, 0.08);
+        border: 1px solid rgba(234, 183, 209, 0.08);
+    }
+    
+    .hours-card h4 {
+        font-family: 'Playfair Display', serif;
+        color: #401041;
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 1.2rem;
+    }
+    
+    .hours-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .hours-list li {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #F5F5F5;
+    }
+    
+    .hours-list li:last-child {
+        border-bottom: none;
+    }
+    
+    .hours-list .day {
+        font-weight: 500;
+        color: #555;
+        text-transform: capitalize;
+    }
+    
+    .hours-list .time {
+        color: #FF69B4;
+        font-weight: 500;
+    }
+    
+    /* Social Section - Minimal */
+    .social-section {
+        padding: 50px 0;
+        background: #FFF5F8;
+        text-align: center;
+    }
+    
+    .social-section h3 {
+        font-family: 'Playfair Display', serif;
+        color: #2D1B36;
+        font-size: 1.4rem;
+        margin-bottom: 8px;
+    }
+    
+    .social-section p {
+        color: #999;
+        margin-bottom: 25px;
+        font-size: 0.9rem;
+    }
+    
+    .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .social-link {
+        width: 50px;
+        height: 50px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FF69B4;
+        font-size: 1.2rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+    }
+    
+    .social-link:hover {
+        background: #FF69B4;
+        color: white;
+        transform: translateY(-3px);
+    }
+    
+    /* Map Section */
+    .map-section {
+        padding: 60px 0;
+        background: #fff;
+    }
+    
+    .map-container {
+        border-radius: 20px;
+        overflow: hidden;
+        height: 350px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    }
+    
+    .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+    
+    /* FAQ CTA - Soft */
+    .faq-cta-section {
+        padding: 50px 0;
+        background: linear-gradient(180deg, #FFF 0%, #FFF5F8 100%);
+        text-align: center;
+    }
+    
+    .faq-cta-section h3 {
+        font-family: 'Playfair Display', serif;
+        color: #2D1B36;
+        font-size: 1.4rem;
+        margin-bottom: 8px;
+    }
+    
+    .faq-cta-section p {
+        color: #999;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+    
+    .btn-faq {
+        display: inline-block;
+        background: white;
+        color: #FF69B4;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+        border: 2px solid #FFB6C1;
+    }
+    
+    .btn-faq:hover {
+        background: #FF69B4;
+        color: white;
+        border-color: #FF69B4;
+    }
+    
+    /* Responsive */
+    @media (max-width: 991px) {
+        .contact-hero h1 { font-size: 2.5rem; }
+        .contact-form-wrapper { padding: 30px; }
+    }
+    
+    @media (max-width: 768px) {
+        .contact-hero { padding: 50px 0 60px; }
+        .contact-hero h1 { font-size: 2rem; }
+        .contact-cards-section { margin-top: 0; padding: 30px 0; }
+        .contact-content-section, .social-section, .map-section { padding: 40px 0; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="contact-hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Contact Us</h1>
+            <p class="subtitle">We'd love to hear from you</p>
+            <div class="divider"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Cards Section -->
+<section class="contact-cards-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-lg-3">
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h4>Visit Us</h4>
+                    <p>{{ contact.address }}</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h4>Call Us</h4>
+                    <p><a href="tel:{{ contact.phone }}">{{ contact.phone }}</a></p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h4>Email Us</h4>
+                    <p><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h4>WhatsApp</h4>
+                    <p><a href="https://wa.me/{{ contact.whatsapp }}" target="_blank">{{ contact.whatsapp }}</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content Section -->
+<section class="contact-content-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="contact-form-wrapper">
+                    <h3>Send Us a Message</h3>
+                    <p class="form-subtitle">Have a question or want to place an order?</p>
+                    
+                    <form id="contactForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" name="name" placeholder="Enter your name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" name="email" placeholder="Enter your email" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" name="phone" placeholder="Enter your phone" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Subject</label>
+                                    <select class="form-select" name="subject">
+                                        <option value="General Inquiry">General Inquiry</option>
+                                        <option value="Custom Order">Custom Order</option>
+                                        <option value="Bulk Order">Bulk Order</option>
+                                        <option value="Feedback">Feedback</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" name="message" rows="4" placeholder="Tell us about your requirements..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="hours-card">
+                    <h4><i class="fas fa-clock me-2"></i>Business Hours</h4>
+                    <ul class="hours-list">
+                        {% for day, hours in contact.business_hours.items() %}
+                        <li>
+                            <span class="day">{{ day }}</span>
+                            <span class="time">{{ hours }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Social Media Section -->
+<section class="social-section">
+    <div class="container">
+        <h3>Follow Us</h3>
+        <p>Stay updated with our latest creations</p>
+        
+        <div class="social-links">
+            <a href="{{ contact.social_media.instagram }}" class="social-link" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/{{ contact.whatsapp }}" class="social-link" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section">
+    <div class="container">
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3718.5714285714284!2d81.284785!3d21.194353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjFCsCExMScxNC40Ik4gODHCsDE3JzAuNCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ CTA Section -->
+<section class="faq-cta-section">
+    <div class="container">
+        <h3>Have Questions?</h3>
+        <p>Check out our FAQs for quick answers</p>
+        <a href="{{ url_for('faq.faq') }}" class="btn-faq">View FAQ</a>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        
+        fetch('/contact/submit', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                this.reset();
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    });
+</script>
+{% endblock %}

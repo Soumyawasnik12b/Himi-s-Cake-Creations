@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+ngrok.exe
+ngrok.zip
+ngrok-new.zip
+
+cookies.txt
+cookies_test.txt
+
+uploads/

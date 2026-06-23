@@ -1,0 +1,106 @@
+{
+  "birthday": [
+    {"id": "b1", "name": "Chocolate Fantasy", "price": 650, "image": "Chocolate Fantasy.jpg", "description": "Rich chocolate with choco chips", "category": "birthday", "pack_size": null},
+    {"id": "b2", "name": "Rainbow Delight", "price": 750, "image": "Rainbow Delight.jpg", "description": "Colorful layers with vanilla cream", "category": "birthday", "pack_size": null},
+    {"id": "b3", "name": "Unicorn Dream", "price": 850, "image": "Unicorn Dream.jpg", "description": "Magical unicorn themed cake", "category": "birthday", "pack_size": null},
+    {"id": "b4", "name": "Spiderman Adventure", "price": 700, "image": "Spiderman Adventure.jpg", "description": "Kids favorite superhero theme", "category": "birthday", "pack_size": null},
+    {"id": "b5", "name": "Princess Royale", "price": 800, "image": "Princess Royale.jpg", "description": "Elegant princess themed cake", "category": "birthday", "pack_size": null},
+    {"id": "b6", "name": "Cars Racing", "price": 650, "image": "Cars Racing.jpg", "description": "Fast cars themed for car lovers", "category": "birthday", "pack_size": null},
+    {"id": "b7", "name": "Butterscotch Bliss", "price": 720, "image": "Butterscotch Bliss.jpg", "description": "Creamy butterscotch with caramel drizzle and golden hues", "category": "birthday", "pack_size": null},
+    {"id": "b8", "name": "Strawberry Shortcake", "price": 780, "image": "Strawberry Shortcake.png", "description": "Fresh strawberries with whipped cream layers and rose petals", "category": "birthday", "pack_size": null},
+    {"id": "b9", "name": "Black Forest Delight", "price": 850, "image": "Black Forest Delight.png", "description": "Classic black forest with cherries and rich chocolate shavings", "category": "birthday", "pack_size": null}
+  ],
+  "wedding": [
+    {"id": "w1", "name": "White Wedding Elegance", "price": 2500, "image": "White Wedding Elegance.jpg", "description": "Classic white wedding cake", "category": "wedding", "pack_size": null},
+    {"id": "w2", "name": "Floral Fantasy", "price": 3000, "image": "Floral Fantasy.jpg", "description": "Hand-crafted sugar flowers", "category": "wedding", "pack_size": null},
+    {"id": "w3", "name": "Gold Rush", "price": 3500, "image": "Gold Rush.jpg", "description": "Gold dusted premium wedding cake", "category": "wedding", "pack_size": null},
+    {"id": "w4", "name": "Rustic Romance", "price": 2200, "image": "Rustic Romance.jpg", "description": "Rustic themed wedding cake", "category": "wedding", "pack_size": null},
+    {"id": "w5", "name": "Tiered Elegance", "price": 4000, "image": "Tiered Elegance.jpg", "description": "3-tier royal wedding cake", "category": "wedding", "pack_size": null},
+    {"id": "w6", "name": "Lavender Love", "price": 3200, "image": "Lavender Love.jpg", "description": "Lavender-infused tiers with delicate floral accents", "category": "wedding", "pack_size": null},
+    {"id": "w7", "name": "Blush Pink Elegance", "price": 2800, "image": "Blush Pink Elegance.jpg", "description": "Soft blush pink buttercream with pearl details", "category": "wedding", "pack_size": null}
+  ],
+  "anniversary": [
+    {"id": "a1", "name": "Love Forever", "price": 950, "image": "Love Forever.jpg", "description": "Romantic heart shaped cake", "category": "anniversary", "pack_size": null},
+    {"id": "a2", "name": "Golden Anniversary", "price": 1200, "image": "Golden Anniversary.jpg", "description": "Special golden jubilee cake", "category": "anniversary", "pack_size": null},
+    {"id": "a3", "name": "Rose Romance", "price": 850, "image": "Rose Romance.jpg", "description": "Beautiful rose decorated cake", "category": "anniversary", "pack_size": null},
+    {"id": "a4", "name": "Couple Special", "price": 1000, "image": "Couple Special.jpg", "description": "Custom couple figurine cake", "category": "anniversary", "pack_size": null},
+    {"id": "a5", "name": "Silver Jubilee", "price": 1500, "image": "Silver Jubilee.png", "description": "Elegant silver-themed 25th anniversary celebration cake", "category": "anniversary", "pack_size": null},
+    {"id": "a6", "name": "Velvet Rose", "price": 1100, "image": "Love Forever.jpg", "description": "Red velvet layers with rose cream frosting", "category": "anniversary", "pack_size": null}
+  ],
+  "festive": [
+    {"id": "f1", "name": "Diwali Special", "price": 800, "image": "Diwali Special.jpg", "description": "Festive designer cake for Diwali", "category": "festive", "pack_size": null},
+    {"id": "f2", "name": "Christmas Joy", "price": 850, "image": "Christmas Joy.jpg", "description": "Christmas themed special", "category": "festive", "pack_size": null},
+    {"id": "f3", "name": "Holi Colors", "price": 750, "image": "Holi Colors.jpg", "description": "Colorful holi special cake", "category": "festive", "pack_size": null},
+    {"id": "f4", "name": "Durga Puja Mahotsav", "price": 900, "image": "Durga Puja Mahotsav.png", "description": "Festive themed celebration cake", "category": "festive", "pack_size": null},
+    {"id": "f5", "name": "Rakhi Sweetness", "price": 820, "image": "Rakhi Sweetness.png", "description": "Raksha Bandhan special with traditional motifs", "category": "festive", "pack_size": null},
+    {"id": "f6", "name": "Ganesh Chaturthi Bliss", "price": 950, "image": "Ganesh Chaturthi Bliss.png", "description": "Modak-flavored festive delight for Ganesh Chaturthi", "category": "festive", "pack_size": null}
+  ],
+  "cupcakes": [
+    {"id": "c1", "name": "Elite Chocolate Cupcakes (12 pcs/box)", "price": 400, "image": "Elite Chocolate Cupcakes (12 pcsbox).jpg", "description": "Rich Belgian chocolate cupcakes w/ ganache", "category": "cupcakes", "pack_size": 12},
+    {"id": "c2", "name": "Vanilla Dream Cupcakes (12 pcs/box)", "price": 350, "image": "Vanilla Dream Cupcakes (12 pcsbox).jpg", "description": "Madagascar vanilla bean cupcakes", "category": "cupcakes", "pack_size": 12},
+    {"id": "c3", "name": "Red Velvet Royalty (12 pcs/box)", "price": 500, "image": "Red Velvet Royalty (12 pcsbox).jpg", "description": "Premium red velvet w/ cream cheese frosting", "category": "cupcakes", "pack_size": 12},
+    {"id": "c4", "name": "Exotic Fruit Fusion (12 pcs/box)", "price": 450, "image": "Exotic Fruit Fusion (12 pcsbox).jpg", "description": "Fresh seasonal fruits & berries", "category": "cupcakes", "pack_size": 12},
+    {"id": "c5", "name": "Lemon Burst Bliss (12 pcs/box)", "price": 380, "image": "Lemon Burst Bliss (12 pcsbox).jpg", "description": "Zesty lemon curd centers w/ Italian meringue", "category": "cupcakes", "pack_size": 12},
+    {"id": "c6", "name": "Salted Caramel Supreme (12 pcs/box)", "price": 420, "image": "Salted Caramel Supreme (12 pcsbox).jpg", "description": "Luxury salted caramel swirl w/ fleur de sel", "category": "cupcakes", "pack_size": 12},
+    {"id": "c7", "name": "Matcha Magic (12 pcs/box)", "price": 580, "image": "Matcha Magic (12 pcsbox).jpg", "description": "Premium Japanese ceremonial grade matcha", "category": "cupcakes", "pack_size": 12},
+    {"id": "c8", "name": "Oreo Overload (12 pcs/box)", "price": 550, "image": "Oreo Overload (12 pcsbox).jpg", "description": "Triple Oreo cookies & ultra cream filling", "category": "cupcakes", "pack_size": 12},
+    {"id": "c9", "name": "Blueberry Burst Cupcakes (12 pcs/box)", "price": 480, "image": "Blueberry Burst Cupcakes (12 pcsbox).jpg", "description": "Fresh blueberries bursting with flavor in vanilla sponge", "category": "cupcakes", "pack_size": 12},
+    {"id": "c10", "name": "Coffee Caramel Cupcakes (12 pcs/box)", "price": 460, "image": "Coffee Caramel Cupcakes (12 pcsbox).jpg", "description": "Rich espresso-infused cupcakes with caramel drizzle", "category": "cupcakes", "pack_size": 12},
+    {"id": "c11", "name": "Pistachio Rose Cupcakes (12 pcs/box)", "price": 520, "image": "Pistachio Rose Cupcakes (12 pcsbox).jpg", "description": "Delicate pistachio sponge topped with rosewater frosting", "category": "cupcakes", "pack_size": 12},
+    {"id": "c12", "name": "Coconut Cream Cupcakes (12 pcs/box)", "price": 440, "image": "Coconut Cream Cupcakes (12 pcsbox).jpg", "description": "Tropical coconut cupcakes with creamy coconut frosting", "category": "cupcakes", "pack_size": 12},
+    {"id": "c13", "name": "Choco Hazelnut Heaven (12 pcs/box)", "price": 490, "image": "Choco Hazelnut Heaven (12 pcsbox).jpg", "description": "Rich hazelnut-chocolate frosted cupcakes with praline crunch", "category": "cupcakes", "pack_size": 12},
+    {"id": "c14", "name": "Mango Tango (12 pcs/box)", "price": 470, "image": "Mango Tango (12 pcsbox).jpg", "description": "Tropical mango cream cupcakes with fresh fruit topping", "category": "cupcakes", "pack_size": 12},
+    {"id": "c15", "name": "Double Chocolate Fudge (12 pcs/box)", "price": 510, "image": "Double Chocolate Fudge.png", "description": "Intense double chocolate cupcakes with gooey fudge centers", "category": "cupcakes", "pack_size": 12},
+    {"id": "c16", "name": "Raspberry Ripple (12 pcs/box)", "price": 530, "image": "Raspberry Ripple (12 pcsbox).jpg", "description": "Fresh raspberry swirl vanilla cupcakes with buttercream", "category": "cupcakes", "pack_size": 12},
+    {"id": "c17", "name": "Caramel Apple Delight (12 pcs/box)", "price": 450, "image": "Caramel Apple Delight (12 pcsbox).jpg", "description": "Warm caramel apple cupcakes with cinnamon spice", "category": "cupcakes", "pack_size": 12},
+    {"id": "c18", "name": "Bubblegum Blast (12 pcs/box)", "price": 390, "image": "Bubblegum Blast (12 pcsbox).jpg", "description": "Fun bubblegum-flavored cupcakes with rainbow sprinkles", "category": "cupcakes", "pack_size": 12},
+    {"id": "c19", "name": "Toffee Crunch (12 pcs/box)", "price": 480, "image": "Toffee Crunch (12 pcsbox).jpg", "description": "Buttery toffee cupcakes with crunchy honeycomb bits", "category": "cupcakes", "pack_size": 12},
+    {"id": "c20", "name": "Strawberry Cheesecake (12 pcs/box)", "price": 520, "image": "Strawberry Cheesecake (12 pcsbox).jpg", "description": "Creamy cheesecake-filled cupcakes with strawberry topping", "category": "cupcakes", "pack_size": 12},
+    {"id": "c21", "name": "White Chocolate Raspberry (12 pcs/box)", "price": 540, "image": "White Chocolate Raspberry (12 pcsbox).jpg", "description": "Smooth white chocolate cupcakes with raspberry coulis", "category": "cupcakes", "pack_size": 12},
+    {"id": "c22", "name": "Peanut Butter Cup (12 pcs/box)", "price": 500, "image": "Peanut Butter Cup.jpg", "description": "Rich peanut butter cupcakes with chocolate ganache topping", "category": "cupcakes", "pack_size": 12},
+    {"id": "c23", "name": "Orange Creamsicle (12 pcs/box)", "price": 430, "image": "Orange Creamsicle.jpg", "description": "Zesty orange cupcakes with vanilla cream frosting", "category": "cupcakes", "pack_size": 12},
+    {"id": "c24", "name": "S'mores Delight (12 pcs/box)", "price": 480, "image": "S'mores Delight.jpg", "description": "Graham cracker base with marshmallow fluff and chocolate", "category": "cupcakes", "pack_size": 12}
+  ],
+  "pastries": [
+    {"id": "p1", "name": "Classic Chocolate (10 pcs/box)", "price": 300, "image": "Classic Chocolate.jpg", "description": "Rich, smooth chocolate layers with a clean finish.", "category": "pastries", "pack_size": 10},
+    {"id": "p2", "name": "Belgian Chocolate Truffle (10 pcs/box)", "price": 350, "image": "Belgian Chocolate Truffle.png", "description": "Deep chocolate with a soft, luxurious truffle core.", "category": "pastries", "pack_size": 10},
+    {"id": "p3", "name": "Dark Chocolate Noir (10 pcs/box)", "price": 320, "image": "Dark Chocolate Noir.jpg", "description": "Bold cocoa intensity for true chocolate lovers.", "category": "pastries", "pack_size": 10},
+    {"id": "p4", "name": "Nutella Hazelnut (10 pcs/box)", "price": 280, "image": "Nutella Hazelnut.jpg", "description": "Creamy Nutella with roasted hazelnut notes.", "category": "pastries", "pack_size": 10},
+    {"id": "p5", "name": "Choco Almond (10 pcs/box)", "price": 340, "image": "Choco Almond.jpg", "description": "Smooth chocolate paired with crunchy almonds.", "category": "pastries", "pack_size": 10},
+    {"id": "p6", "name": "Black Forest (10 pcs/box)", "price": 380, "image": "Black Forest.jpg", "description": "Chocolate sponge layered with cream and cherries.", "category": "pastries", "pack_size": 10},
+    {"id": "p7", "name": "Fresh Cream Pineapple (10 pcs/box)", "price": 320, "image": "Fresh Cream Pineapple.jpg", "description": "Light cream with juicy pineapple — simple and refreshing.", "category": "pastries", "pack_size": 10},
+    {"id": "p8", "name": "Strawberry Cream (10 pcs/box)", "price": 420, "image": "Strawberry Cream.jpg", "description": "Soft layers with fresh strawberry sweetness.", "category": "pastries", "pack_size": 10},
+    {"id": "p9", "name": "Blueberry Cream (10 pcs/box)", "price": 360, "image": "Blueberry Cream.jpg", "description": "Sweet-tangy blueberry with smooth whipped cream.", "category": "pastries", "pack_size": 10},
+    {"id": "p10", "name": "Raspberry Cream (10 pcs/box)", "price": 310, "image": "Raspberry Cream.jpg", "description": "Delicate balance of sweet and tart raspberry.", "category": "pastries", "pack_size": 10},
+    {"id": "p11", "name": "Mango Cream (10 pcs/box)", "price": 400, "image": "Mango Cream.jpg", "description": "Tropical mango with light, airy cream layers.", "category": "pastries", "pack_size": 10},
+    {"id": "p12", "name": "Butterscotch Crunch (10 pcs/box)", "price": 380, "image": "Butterscotch Crunch.jpg", "description": "Caramel cream with a gentle crunchy bite.", "category": "pastries", "pack_size": 10},
+    {"id": "p13", "name": "Caramel Creme (10 pcs/box)", "price": 350, "image": "Caramel Creme.jpg", "description": "Silky caramel with a buttery finish.", "category": "pastries", "pack_size": 10},
+    {"id": "p14", "name": "Classic Vanilla Bean (10 pcs/box)", "price": 290, "image": "Classic Vanilla Bean.jpg", "description": "Clean, soft vanilla with a premium touch.", "category": "pastries", "pack_size": 10},
+    {"id": "p15", "name": "Red Velvet (10 pcs/box)", "price": 410, "image": "Red Velvet.jpg", "description": "Velvety sponge with smooth cream cheese layers.", "category": "pastries", "pack_size": 10},
+    {"id": "p16", "name": "Mocha Coffee (10 pcs/box)", "price": 330, "image": "Mocha Coffee.jpg", "description": "A refined blend of coffee and chocolate.", "category": "pastries", "pack_size": 10}
+  ],
+  "brownies": [
+    {"id": "br1", "name": "Fudge Brownie", "price": 360, "image": "Double Chocolate Fudge.png", "description": "Rich, dense brownie with intense chocolate flavor and a soft fudgy center.", "category": "brownies", "pack_size": null},
+    {"id": "br2", "name": "Walnut Brownie", "price": 360, "image": "Walnut Brownie.jpg", "description": "Classic chocolate brownie loaded with crunchy walnuts and a crackly top.", "category": "brownies", "pack_size": null},
+    {"id": "br3", "name": "Choco Chip Brownie", "price": 340, "image": "Choco Chip Brownie.jpg", "description": "Moist chocolate brownie filled with gooey chocolate chips in every bite.", "category": "brownies", "pack_size": null},
+    {"id": "br4", "name": "Nutella Brownie", "price": 370, "image": "Nutella Brownie.jpg", "description": "Soft and fudgy brownie blended with creamy Nutella and chocolate richness.", "category": "brownies", "pack_size": null}
+  ],
+  "jar_cakes": [
+    {"id": "j1", "name": "Chocolate Jar Cake", "price": 180, "image": "cake-placeholder.jpg", "description": "Layers of moist chocolate sponge, creamy chocolate mousse, and rich ganache in a dessert jar.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j2", "name": "Red Velvet Jar Cake", "price": 180, "image": "cake-placeholder.jpg", "description": "Soft red velvet crumbs layered with smooth cream cheese frosting.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j3", "name": "Oreo Jar Cake", "price": 180, "image": "cake-placeholder.jpg", "description": "Crunchy Oreo cookies layered with chocolate cream and soft cake sponge.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j4", "name": "KitKat Jar Cake", "price": 180, "image": "cake-placeholder.jpg", "description": "Chocolate cake layered with creamy mousse and crunchy KitKat pieces.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j5", "name": "Ferrero Rocher Jar Cake", "price": 239, "image": "cake-placeholder.jpg", "description": "Premium chocolate hazelnut jar dessert topped with Ferrero-style crunch.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j6", "name": "Nutella Jar Cake", "price": 200, "image": "cake-placeholder.jpg", "description": "Rich Nutella cream layered with moist chocolate cake and choco chips.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j7", "name": "Strawberry Jar Cake", "price": 180, "image": "cake-placeholder.jpg", "description": "Fresh strawberry cream layered with vanilla sponge and strawberry compote.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j8", "name": "Blueberry Cheesecake Jar", "price": 180, "image": "cake-placeholder.jpg", "description": "Creamy cheesecake layers with blueberry filling and biscuit crumble.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j9", "name": "Mango Jar Cake", "price": 180, "image": "cake-placeholder.jpg", "description": "Refreshing mango dessert layered with soft vanilla sponge and mango cream.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j10", "name": "Butterscotch Jar Cake", "price": 180, "image": "cake-placeholder.jpg", "description": "Creamy butterscotch layers topped with caramel crunch and cake crumbs.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j11", "name": "Tiramisu Jar Cake", "price": 199, "image": "cake-placeholder.jpg", "description": "Coffee-soaked sponge layered with creamy mascarpone-style filling and cocoa dust.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j12", "name": "Black Forest Jar Cake", "price": 180, "image": "cake-placeholder.jpg", "description": "Chocolate sponge layered with whipped cream and juicy cherry filling.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j13", "name": "Lotus Biscoff Jar Cake", "price": 229, "image": "cake-placeholder.jpg", "description": "Creamy Biscoff spread layered with biscuit crumble and soft sponge.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j14", "name": "Pineapple Jar Cake", "price": 180, "image": "cake-placeholder.jpg", "description": "Light pineapple cream layered with vanilla sponge and pineapple chunks.", "category": "jar_cakes", "pack_size": null},
+    {"id": "j15", "name": "Rainbow Jar Cake", "price": 180, "image": "cake-placeholder.jpg", "description": "Colorful layered sponge cake with creamy frosting in a fun dessert jar.", "category": "jar_cakes", "pack_size": null}
+  ]
+}
+

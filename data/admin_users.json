@@ -1,0 +1,38 @@
+{
+  "himi": {
+    "username": "himi",
+    "password": "cake123",
+    "role": "Owner",
+    "name": "Himi Admin",
+    "two_fa_enabled": false,
+    "session_version": 1
+  },
+  "manager": {
+    "username": "manager",
+    "password": "manager123",
+    "role": "Manager",
+    "name": "Ops Manager",
+    "two_fa_enabled": false
+  },
+  "baker": {
+    "username": "baker",
+    "password": "baker123",
+    "role": "Baker",
+    "name": "Head Baker",
+    "two_fa_enabled": false
+  },
+  "support": {
+    "username": "support",
+    "password": "support123",
+    "role": "Support",
+    "name": "Support Agent",
+    "two_fa_enabled": false
+  },
+  "delivery": {
+    "username": "delivery",
+    "password": "delivery123",
+    "role": "Delivery Admin",
+    "name": "Delivery Admin",
+    "two_fa_enabled": false
+  }
+}

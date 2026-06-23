@@ -1,0 +1,16 @@
+{
+  "name": "Himi's Cake Creations - Customer Dashboard",
+  "short_name": "Himi's Cakes",
+  "description": "Premium bakery customer dashboard for orders, wishlist, and profile",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f1e",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "{{ url_for('static', filename='images/logo.png') }}",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

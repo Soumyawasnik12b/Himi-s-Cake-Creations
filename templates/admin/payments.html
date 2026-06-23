@@ -1,0 +1,427 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Payments - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin-theme.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0"><i class="fas fa-credit-card me-2"></i>Payments</h2>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.dashboard') }}">Back to Dashboard</a>
+    </div>
+
+    <!-- Filters -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label mb-1">Payment Status</label>
+                    <select id="paymentStatusFilter" class="form-select">
+                        <option value="all">All</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Failed">Failed</option>
+                        <option value="Cancelled">Cancelled</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label mb-1">From Date (optional)</label>
+                    <input id="fromDateFilter" type="date" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label mb-1">To Date (optional)</label>
+                    <input id="toDateFilter" type="date" class="form-control">
+                </div>
+                <div class="col-md-3 text-md-end">
+                    <button type="button" id="resetPaymentFilters" class="btn btn-outline-secondary w-100 w-md-auto">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settlement summaries -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-muted small">Paid</div>
+                            <div class="fs-4 fw-bold" id="paidAmountCard">₹{{ settlement_summary.totals.paid_amount }}</div>
+                        </div>
+                        <div class="badge bg-success" id="paidCountCard">{{ settlement_summary.counts.get('Paid', 0) }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-muted small">Pending</div>
+                            <div class="fs-4 fw-bold" id="pendingAmountCard">₹{{ settlement_summary.totals.pending_amount }}</div>
+                        </div>
+                        <div class="badge bg-warning text-dark" id="pendingCountCard">
+                            {{ settlement_summary.counts.get('Pending', 0) + settlement_summary.counts.get('Processing', 0) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-muted small">Failed / Other</div>
+                            <div class="fs-4 fw-bold" id="failedAmountCard">₹{{ settlement_summary.totals.failed_amount }}</div>
+                        </div>
+                        <div class="badge bg-secondary" id="failedCountCard">
+                            {{ (settlement_summary.counts.get('Failed', 0) + settlement_summary.counts.get('Cancelled', 0) + settlement_summary.counts.get('Other', 0) + (settlement_summary.counts|length*0)) }}
+                        </div>
+                    </div>
+                    <div class="text-muted small mt-2">
+                        Derived from payment_status values other than Paid/Pending.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart + Table -->
+    <div class="row g-3 mb-4">
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="mb-3"><i class="fas fa-chart-pie me-2"></i>Payment Breakdown</h5>
+                    <canvas id="paymentBreakdownChart" height="140"></canvas>
+                    <div class="text-muted small mt-2">
+                        Updates when filters change.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5 class="mb-1"><i class="fas fa-receipt me-2"></i>Payment History</h5>
+                            <div class="text-muted small">All payment records from orders.json</div>
+                        </div>
+                        <div class="text-muted small">
+                            Showing <strong id="rowsShownCount">0</strong> record(s)
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                    <th>Payment Status</th>
+                                    <th>Order Status</th>
+                                    <th>Receipt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentTableBody">
+                                {% for order in orders %}
+                                <tr
+                                    data-payment-status="{{ (order.payment_status or 'Pending') }}"
+                                    data-order-date="{{ order.order_date or '' }}"
+                                >
+                                    <td><strong>{{ order.order_id or order.id }}</strong></td>
+                                    <td>{{ order.order_date }}</td>
+
+                                    <td>
+                                        {% if order.order_type == 'custom' %}
+                                            Custom {{ order.flavour or '' }} Cake
+                                        {% elif order.order_type == 'cupcake_mix' %}
+                                            Cupcake Mix
+                                        {% else %}
+                                            {{ order.cake_name or order.cake or '' }}
+                                        {% endif %}
+                                    </td>
+
+                                    <td><strong class="text-success">₹{{ order.total_price or 0 }}</strong></td>
+
+                                    <td>
+                                        <span class="badge bg-primary">{{ order.payment_method or 'UPI' }}</span>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge
+                                            {% if order.payment_status == 'Paid' %}bg-success
+                                            {% elif order.payment_status in ['Pending', 'Processing'] %}bg-warning text-dark
+                                            {% else %}bg-secondary{% endif %}">
+                                            {{ order.payment_status or 'Pending' }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-light text-dark border">
+                                            {{ order.order_status or '' }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-primary receipt-btn"
+                                                data-order-id="{{ order.order_id or order.id }}"
+                                                data-phone="{{ order.phone or order.customer_phone or '' }}"
+                                                {% if not (order.phone or order.customer_phone) %}disabled{% endif %}>
+                                            <i class="fab fa-whatsapp"></i> Receipt
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {% if not orders %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-credit-card fa-4x text-muted mb-4"></i>
+                        <h4 class="text-muted mb-3">No payment history</h4>
+                        <p class="lead text-muted mb-0">There are currently no orders with payment records.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function normalizePhone(phone) {
+  let p = String(phone || '').replace(/[^0-9]/g, '');
+  if (p && !p.startsWith('91')) p = '91' + p;
+  return p;
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('waReceiptForm');
+  if (!form) return;
+
+  // Auto-refresh payments list so new orders show up quickly
+  // (kept lightweight: full reload)
+  setInterval(() => {
+    // avoid reloading while user is interacting with date picker/filters
+    // (simple heuristic)
+    const active = document.activeElement;
+    if (active && (active.id === 'fromDateFilter' || active.id === 'toDateFilter' || active.id === 'paymentStatusFilter')) return;
+    window.location.reload();
+  }, 15000);
+
+  document.querySelectorAll('.receipt-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const orderId = btn.getAttribute('data-order-id');
+      const phoneRaw = btn.getAttribute('data-phone');
+      const phone = normalizePhone(phoneRaw);
+
+      if (!orderId || !phone) return;
+
+      form.querySelector('input[name="order_id"]').value = orderId;
+      form.querySelector('input[name="phone"]').value = phone;
+
+      fetch('/order/whatsapp-receipt', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `order_id=${encodeURIComponent(orderId)}&phone=${encodeURIComponent(phone)}`
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.success) window.open(data.whatsapp_url, '_blank');
+      });
+    });
+  });
+});
+
+<form id="waReceiptForm" style="display:none;">
+  <input type="hidden" name="order_id" value="">
+  <input type="hidden" name="phone" value="">
+</form>
+
+// Interactive payment filters + chart
+(function () {
+  const rowsShownCountEl = document.getElementById('rowsShownCount');
+  const tbody = document.getElementById('paymentTableBody');
+  const statusFilterEl = document.getElementById('paymentStatusFilter');
+  const fromDateEl = document.getElementById('fromDateFilter');
+  const toDateEl = document.getElementById('toDateFilter');
+  const resetBtn = document.getElementById('resetPaymentFilters');
+
+  const paidAmountCard = document.getElementById('paidAmountCard');
+  const paidCountCard = document.getElementById('paidCountCard');
+  const pendingAmountCard = document.getElementById('pendingAmountCard');
+  const pendingCountCard = document.getElementById('pendingCountCard');
+  const failedAmountCard = document.getElementById('failedAmountCard');
+  const failedCountCard = document.getElementById('failedCountCard');
+
+  let chart = null;
+  let chartReady = false;
+
+  function parseDateSafe(s) {
+    // order_date formats vary; try Date() first then fallback to dd-mm-YYYY HH:MM
+    if (!s) return null;
+    const d1 = new Date(s);
+    if (!isNaN(d1.getTime())) return d1;
+
+    // Try dd-mm-YYYY HH:MM
+    const m = String(s).match(/^(\d{2})-(\d{2})-(\d{4})\s+(\d{2}):(\d{2})/);
+    if (m) {
+      const dd = Number(m[1]), mm = Number(m[2]), yyyy = Number(m[3]);
+      const hh = Number(m[4]), min = Number(m[5]);
+      return new Date(yyyy, mm - 1, dd, hh, min);
+    }
+    return null;
+  }
+
+  function getBucket(paymentStatus) {
+    const ps = (paymentStatus || '').toLowerCase();
+    if (ps === 'paid') return 'Paid';
+    if (ps === 'pending') return 'Pending';
+    if (ps === 'processing') return 'Processing';
+    if (ps === 'failed') return 'Failed';
+    if (ps === 'cancelled') return 'Cancelled';
+    return 'Other';
+  }
+
+  function loadChartIfNeeded() {
+    if (chartReady) return Promise.resolve();
+    if (!document.getElementById('paymentBreakdownChart')) return Promise.resolve();
+
+    if (typeof Chart === 'undefined') {
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+        script.onload = () => resolve();
+        document.head.appendChild(script);
+      });
+    }
+    chartReady = true;
+    return Promise.resolve();
+  }
+
+  function renderChart(paid, pending, failedOther) {
+    if (typeof Chart === 'undefined') return;
+
+    const ctx = document.getElementById('paymentBreakdownChart').getContext('2d');
+    const labels = ['Paid', 'Pending', 'Failed/Other'];
+    const values = [paid, pending, failedOther];
+    const bg = ['#198754', '#ffc107', '#6c757d'];
+
+    if (chart) chart.destroy();
+    chart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          backgroundColor: bg,
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+  }
+
+  function update() {
+    if (!tbody) return;
+
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const statusFilter = statusFilterEl ? statusFilterEl.value : 'all';
+    const fromDate = fromDateEl && fromDateEl.value ? new Date(fromDateEl.value + 'T00:00:00') : null;
+    const toDate = toDateEl && toDateEl.value ? new Date(toDateEl.value + 'T23:59:59') : null;
+
+    let shown = 0;
+    let paidAmount = 0, pendingAmount = 0, failedAmount = 0;
+    let paidCount = 0, pendingCount = 0, failedCount = 0;
+
+    rows.forEach(tr => {
+      const ps = tr.getAttribute('data-payment-status') || '';
+      const od = tr.getAttribute('data-order-date') || '';
+      const d = parseDateSafe(od);
+
+      const bucket = getBucket(ps);
+      const amountText = tr.querySelector('td:nth-child(4) strong')?.textContent || '₹0';
+      const amount = Number(amountText.replace(/[^0-9.]/g, '')) || 0;
+
+      const statusOk =
+        statusFilter === 'all' ||
+        (bucket === statusFilter) ||
+        (statusFilter === 'Pending' && bucket === 'Processing') ||
+        (statusFilter === 'Processing' && bucket === 'Pending');
+
+      const dateOk =
+        (!fromDate || (d && d >= fromDate)) &&
+        (!toDate || (d && d <= toDate));
+
+      const ok = statusOk && dateOk;
+
+      tr.style.display = ok ? '' : 'none';
+      if (!ok) return;
+
+      shown += 1;
+
+      if (bucket === 'Paid') { paidAmount += amount; paidCount += 1; }
+      else if (bucket === 'Pending' || bucket === 'Processing') { pendingAmount += amount; pendingCount += 1; }
+      else { failedAmount += amount; failedCount += 1; }
+    });
+
+    if (rowsShownCountEl) rowsShownCountEl.textContent = String(shown);
+
+    if (paidAmountCard) paidAmountCard.textContent = '₹' + paidAmount;
+    if (paidCountCard) paidCountCard.textContent = paidCount;
+    if (pendingAmountCard) pendingAmountCard.textContent = '₹' + pendingAmount;
+    if (pendingCountCard) pendingCountCard.textContent = pendingCount;
+    if (failedAmountCard) failedAmountCard.textContent = '₹' + failedAmount;
+    if (failedCountCard) failedCountCard.textContent = failedCount;
+
+    // chart based on amounts
+    renderChart(paidAmount, pendingAmount, failedAmount);
+  }
+
+  async function init() {
+    if (!tbody) return;
+    await loadChartIfNeeded();
+
+    // default counts + chart
+    update();
+
+    if (statusFilterEl) statusFilterEl.addEventListener('change', update);
+    if (fromDateEl) fromDateEl.addEventListener('change', update);
+    if (toDateEl) toDateEl.addEventListener('change', update);
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (statusFilterEl) statusFilterEl.value = 'all';
+        if (fromDateEl) fromDateEl.value = '';
+        if (toDateEl) toDateEl.value = '';
+        update();
+      });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+{% endblock %}

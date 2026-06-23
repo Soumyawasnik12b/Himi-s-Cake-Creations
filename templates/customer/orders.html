@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}My Orders - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/customer-dashboard.css') }}">
+<style>
+  .orders-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+  }
+
+  .order-card {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    margin-bottom: 20px;
+    padding: 20px;
+  }
+
+  .order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+
+    .order-image {
+      width: 90px;
+      height: 90px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.8);
+    }
+    
+    .order-id {
+      font-size: 13px;
+      color: #6c757d;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+    
+    .border-radius-25 {
+      border-radius: 25px !important;
+    }
+
+
+  .status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .btn-details {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .btn-details:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Header -->
+<section class="orders-hero">
+  <div class="container">
+    <h1 class="display-4 fw-bold mb-3">My Orders</h1>
+    <p class="lead mb-0">Track all your delicious cake deliveries</p>
+  </div>
+</section>
+
+<div class="container my-5">
+  {% if orders %}
+  <div class="row g-4">
+    {% for order in orders %}
+    <div class="col-lg-6 col-xl-4">
+      <div class="order-card h-100">
+        <div class="p-4">
+
+
+  <div class="d-flex flex-wrap justify-content-between align-items-start mb-4">
+
+            <div class="order-left">
+
+
+              <img src="{{ order.image_url if order.image_url else url_for('static', filename='images/cake-placeholder.jpg') }}" 
+                   alt="{{ order.cake_name or 'Custom Cake' }}" 
+                   class="order-image shadow-sm">
+
+
+            </div>
+            <div class="flex-grow-1 ms-3">
+
+              <h5 class="fw-bold mb-2">{{ order.cake_name or 'Custom ' ~ order.flavour ~ ' Cake' }}</h5>
+              <p class="order-id">
+                Order ID: {{ order.order_id }}
+              </p>
+              <p class="text-muted small mb-1">
+                <i class="fas fa-calendar me-1"></i>{{ order.order_date }}
+              </p>
+
+              <p class="text-muted small mb-2">
+                Qty: {{ order.quantity or 1 }} • {{ order.size or order.total_pieces or 'Mix' }} {{ 'pcs' if order.total_pieces or order.category in ['cupcakes', 'pastries'] else 'lb' }}
+              </p>
+            </div>
+            <div class="text-end">
+              <div class="fw-bold text-primary h5 mb-3">₹{{ order.total_price }}</div>
+              {% set status = order.order_status|lower %}
+              <span class="status-badge 
+                {%- if status == 'received' %}bg-secondary
+                {%- elif status == 'processing' %}bg-warning
+                {%- elif status == 'delivered' %}bg-success
+                {%- elif status == 'cancelled' %}bg-danger
+                {%- else %}bg-light text-dark{% endif %}
+                px-3 py-2 rounded-pill fw-semibold d-block mb-2">
+                {{ order.order_status|title }}
+              </span>
+              <div class="d-grid gap-1">
+
+                <button onclick="confirmReorder('{{ order.order_id }}')" class="btn btn-success btn-sm fw-semibold border-radius-25 py-2 px-3">
+                  <i class="fas fa-redo me-1"></i>Reorder
+                </button>
+                {%- if order.order_status not in ['Delivered', 'Cancelled'] %}
+                <button onclick="confirmCancel('{{ order.order_id }}')" class="btn btn-outline-danger btn-sm fw-semibold border-radius-25 py-2 px-3">
+                  <i class="fas fa-times me-1"></i>Cancel
+                </button>
+{%- endif %}
+                <a href="/orders/order-detail/{{ order.order_id }}" class="btn btn-primary btn-sm fw-semibold border-radius-25 py-2">
+                  <i class="fas fa-eye me-1"></i>View Details
+                </a>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+
+  <div class="text-center py-5">
+    <i class="fas fa-birthday-cake fa-5x text-muted mb-4" style="font-size: 8rem;"></i>
+    <h3 class="text-muted mb-3">You haven't placed any orders yet</h3>
+    <p class="lead text-muted mb-5">Your first delicious cake awaits!</p>
+    <a href="{{ url_for('gallery.gallery') }}" class="btn btn-primary btn-lg px-5">
+      <i class="fas fa-cake-slice me-2"></i>Browse Cakes
+    </a>
+  </div>
+
+  {% endif %}
+
+
+</div>
+
+<script>
+function confirmCancel(orderId) {
+    if (confirm("Are you sure you want to cancel this order?")) {
+window.location.href = "/cancel/" + orderId;
+    }
+}
+
+function confirmReorder(orderId) {
+    if (confirm("Do you want to reorder this cake?")) {
+        window.location.href = "/reorder/" + orderId;
+    }
+}
+</script>
+{% endblock %}
+

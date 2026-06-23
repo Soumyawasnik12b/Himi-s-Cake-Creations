@@ -1,0 +1,31 @@
+{
+  "suppliers": [
+    {
+      "supplier_id": "SUP-001",
+      "name": "Bharat Flour Mills",
+      "contact_person": "Rajesh Verma",
+      "phone": "9876543210",
+      "email": "sales@bharatflour.example",
+      "address": "Industrial Area, Durg",
+      "active": true
+    },
+    {
+      "supplier_id": "SUP-002",
+      "name": "Fresh Dairy Partners",
+      "contact_person": "Anita Sharma",
+      "phone": "9988776655",
+      "email": "support@freshdairy.example",
+      "address": "Main Market Road, Bhilai",
+      "active": true
+    },
+    {
+      "supplier_id": "SUP-003",
+      "name": "PackRight Solutions",
+      "contact_person": "Mohit Jain",
+      "phone": "9123456780",
+      "email": "orders@packright.example",
+      "address": "Logistics Park, Raipur",
+      "active": true
+    }
+  ]
+}

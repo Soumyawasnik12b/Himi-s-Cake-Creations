@@ -1,0 +1,392 @@
+{% extends "base.html" %}
+
+{% block title %}Order Summary - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<style>
+    .order-summary-section {
+        padding: 60px 0;
+    }
+    
+    .summary-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    
+    .summary-header {
+        background: linear-gradient(135deg, #D4AF37 0%, #722F37 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+    
+    .summary-header h2 {
+        margin-bottom: 10px;
+    }
+    
+    .summary-body {
+        padding: 30px;
+    }
+    
+    .order-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .order-item:last-child {
+        border-bottom: none;
+    }
+    
+    .order-label {
+        color: #666;
+        font-size: 0.9rem;
+    }
+    
+    .order-value {
+        color: #333;
+        font-weight: 600;
+    }
+    
+    .total-section {
+        background: #FFF8E7;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+    
+    .total-amount {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #D4AF37;
+    }
+    
+    .payment-section {
+        margin-top: 30px;
+    }
+    
+    .upi-qr {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        border: 2px dashed #D4AF37;
+        margin: 20px 0;
+    }
+    
+    .upi-qr i {
+        font-size: 4rem;
+        color: #D4AF37;
+    }
+    
+    .payment-btn {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: #D4AF37;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin: 10px 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .payment-btn:hover {
+        background: #722F37;
+    }
+    
+    .whatsapp-btn {
+        background: #25D366;
+    }
+    
+    .whatsapp-btn:hover {
+        background: #128C7E;
+    }
+
+    .mix-banner {
+        background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+        color: white;
+        padding: 25px;
+        border-radius: 20px;
+        margin: 20px 0;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(255,105,180,0.3);
+    }
+    .mix-banner h4 { 
+        margin-bottom: 10px; 
+        font-family: 'Playfair Display', serif; 
+    }
+    .mix-banner p { 
+        font-size: 1.1rem; 
+        font-weight: 600; 
+        opacity: 0.95; 
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="order-summary-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <h2>Order Summary</h2>
+                        <p>Order ID: {{ order.order_id }}</p>
+                    </div>
+                    
+                    <div class="summary-body">
+                        <!-- Order Details -->
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="order-label">Order Type</span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="order-value">{{ order.order_type|title }} Cake</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {% if order.order_type == 'custom' %}
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="order-label">Flavour</span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="order-value">{{ order.flavour|title }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="order-label">Size</span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="order-value">{{ order.size }} Pound</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="order-label">Design</span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="order-value">{{ order.design_level|title }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% elif order.order_type == 'cupcake_mix' %}
+                        <div class="mix-banner">
+                            <h4>🎁 Your Custom Mix</h4>
+                            <p>{{ order.mix_summary or 'Custom selection' }}</p>
+                        </div>
+                        <h5 class="mt-4 mb-3">Your Mix Items</h5>
+                        {% for item in order.items %}
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-8">
+                                    <span class="order-label">{{ item.type|title }}: {{ item.name.split('(')[0] }}</span>
+                                </div>
+                                <div class="col-4 text-end">
+                                    <span class="order-value">{{ item.qty }} boxes ({{ item.qty * item.pack_size }} pcs) - ₹{{ item.price * item.qty }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        {% if order.special_notes %}
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-12">
+                                    <span class="order-label">Special Notes:</span>
+                                    <span class="order-value">{{ order.special_notes }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% else %}
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="order-label">Cake</span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="order-value">{{ order.cake_name }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="order-label">Size/Quantity</span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="order-value">
+                Quantity: {{ order.quantity or 1 }} {{ order.pack_size or '' }} ({{ order.total_pieces or ( (order.quantity|int * (order.pack_size|int or 12)) if order.pack_size else order.size or 'N/A') }})
+                                        {% if order.size %}{{ order.size }} Pound{% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="order-label">Delivery Date</span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="order-value">{{ order.delivery_date }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="order-label">Time Slot</span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="order-value">{{ order.time_slot }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Customer Details -->
+                        <h5 class="mt-4 mb-3">Delivery Details</h5>
+                        
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="order-label">Name</span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="order-value">{{ order.customer_name }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="order-label">Phone</span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="order-value">{{ order.phone }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-item">
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="order-label">Address</span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="order-value">{{ order.address }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Price Summary -->
+                        <div class="total-section">
+                            <div class="order-item">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span>Cake Price</span>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <span>₹{{ order.cake_price }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-item">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span>Delivery Charge</span>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <span>₹{{ order.delivery_charge }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="order-item">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <strong>Total Amount</strong>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <span class="total-amount">₹{{ order.total_price }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Section -->
+                        <div class="payment-section">
+                            <h5 class="mb-3">Payment Options</h5>
+                            
+                            <div class="upi-qr">
+                                <img src="{{ url_for('static', filename='images/QR.jpeg') }}" alt="Payment QR Code" style="max-width: 200px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                                <h6 class="mt-3">Scan to Pay via UPI</h6>
+                                <p class="text-muted mb-0">UPI ID: {{ upi_id }}</p>
+                            </div>
+                            
+                            <form action="{{ url_for('order.confirm_order') }}" method="POST">
+                                <input type="hidden" name="order_id" value="{{ order.order_id }}">
+                                <input type="hidden" name="payment_method" value="upi">
+                                
+                                <button type="submit" class="payment-btn">
+                                    <i class="fas fa-check-circle me-2"></i>I've Made the Payment
+                                </button>
+                            </form>
+                            
+                            <button class="payment-btn whatsapp-btn" onclick="sendWhatsAppReceipt()">
+                                <i class="fab fa-whatsapp me-2"></i>Send Receipt to WhatsApp
+                            </button>
+                            
+                            <p class="text-muted text-center mt-3">
+                                <small>After payment, you will receive a confirmation on WhatsApp</small>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    function sendWhatsAppReceipt() {
+        const phone = "{{ order.phone }}".replace(/[^0-9]/g, '');
+        const orderId = "{{ order.order_id }}";
+        
+        fetch('/order/whatsapp-receipt', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: `order_id=${orderId}&phone=91${phone}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                window.open(data.whatsapp_url, '_blank');
+            } else {
+                alert('Error sending receipt');
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+</script>
+{% endblock %}
+{% endblock %}

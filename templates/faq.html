@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<style>
+    .faq-header {
+        background: linear-gradient(135deg, #96267c 0%, #432f95 50%, #9b59b6 100%);
+        padding: 60px 0;
+        margin-bottom: 50px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .faq-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 40%, rgba(255,255,255,0.1) 0%, transparent 30%),
+                    radial-gradient(circle at 60% 70%, rgba(255,255,255,0.1) 0%, transparent 30%);
+    }
+    
+    .faq-header::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+        background-size: 30px 30px;
+        animation: faqDots 15s linear infinite;
+    }
+    
+    @keyframes faqDots {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(30px); }
+    }
+    
+    .faq-header h1, .faq-header p {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .faq-header h1 {
+        color: #fff;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .faq-header p {
+        color: rgba(255,255,255,0.9);
+    }
+    
+    .faq-section {
+        padding: 50px 0;
+        background: linear-gradient(180deg, #f8f9ff 0%, #e8ecf1 100%);
+        min-height: 60vh;
+    }
+    
+    .faq-item {
+        background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+        border-radius: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
+        overflow: hidden;
+        border: 1px solid rgba(102, 126, 234, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .faq-item:hover {
+        box-shadow: 0 8px 30px rgba(102, 126, 234, 0.25);
+        transform: translateY(-2px);
+    }
+    
+    .faq-question {
+        padding: 20px 25px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: #2c3e50;
+        background: linear-gradient(90deg, rgba(102, 126, 234, 0.05) 0%, transparent 100%);
+        transition: all 0.3s ease;
+    }
+    
+    .faq-question:hover {
+        background: linear-gradient(90deg, rgba(102, 126, 234, 0.12) 0%, rgba(155, 89, 182, 0.08) 100%);
+        color: #667eea;
+    }
+    
+    .faq-answer {
+        padding: 0 25px 20px;
+        color: #555;
+        line-height: 1.8;
+        display: none;
+        border-top: 1px solid rgba(102, 126, 234, 0.1);
+        margin-top: 0;
+        padding-top: 15px;
+    }
+    
+    .faq-item.active .faq-answer {
+        display: block;
+    }
+    
+    .faq-item.active .faq-question {
+        color: #667eea;
+        border-left: 4px solid #667eea;
+    }
+    
+    .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+        color: #9b59b6;
+    }
+    
+    .faq-icon {
+        transition: transform 0.3s ease;
+        color: #667eea;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="faq-header">
+    <div class="container">
+        <h1>Frequently Asked Questions</h1>
+        <p>Find answers to common questions</p>
+    </div>
+</div>
+
+<div class="faq-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                {% for faq in faqs %}
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>{{ faq.question }}</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>{{ faq.answer }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+</div>
+</div>
+
+<div data-faq-widget>
+  <div class="faq-widget">
+    <div class="faq-widget-header">
+      <span>Ask our Cake Assistant</span>
+      <span style="opacity:.9">AI</span>
+    </div>
+    <div class="faq-widget-body" data-faq-messages></div>
+    <div class="faq-widget-footer">
+      <input class="faq-input" data-faq-input name="faq_message" placeholder="Ask about delivery, orders..." />
+      <button class="faq-send" type="button" data-faq-send>Send</button>
+    </div>
+  </div>
+</div>
+
+{% block extra_js %}
+
+<style>
+  [data-faq-widget] { position: fixed; right: 18px; bottom: 18px; z-index: 9999; width: 320px; }
+  .faq-widget { background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 16px; box-shadow: 0 14px 45px rgba(0,0,0,.12); overflow: hidden; }
+  .faq-widget-header { padding: 12px 14px; background: linear-gradient(135deg,#96267c,#432f95); color:#fff; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+  .faq-widget-body { padding: 12px 14px; max-height: 260px; overflow:auto; }
+  .faq-bubble { padding: 10px 12px; border-radius: 14px; margin-bottom: 10px; font-size: .95rem; line-height:1.4; white-space: pre-wrap; }
+  .faq-user { background: rgba(149, 195, 255, 0.25); margin-left: 30px; }
+  .faq-bot { background: rgba(155, 89, 182, 0.15); margin-right: 30px; }
+  .faq-widget-footer { padding: 12px 14px; border-top: 1px solid rgba(0,0,0,.06); display:flex; gap:10px; }
+  .faq-input { flex:1; border: 1px solid rgba(0,0,0,.12); border-radius: 12px; padding: 10px 12px; }
+  .faq-send { border: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; background: linear-gradient(135deg,#FF69B4,#FF1493); color:#fff; cursor:pointer; }
+</style>
+<script>
+    function toggleFaq(element) {
+        const faqItem = element.parentElement;
+        faqItem.classList.toggle('active');
+    }
+</script>
+<script src="{{ url_for('static', filename='js/ai_faq_widget.js') }}"></script>
+{% endblock %}
+{% endblock %}
+

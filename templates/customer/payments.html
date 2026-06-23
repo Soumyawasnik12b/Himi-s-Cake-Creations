@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Payments - Himi's Cake Creations{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-gradient-success text-white text-center py-4">
+          <h1 class="mb-1"><i class="fas fa-receipt me-3"></i>Payment History</h1>
+          <p class="lead mb-0">Your transaction records</p>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Receipt</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for order in orders %}
+                <tr>
+                  <td><strong>{{ order.order_id }}</strong></td>
+                  <td>{{ order.order_date }}</td>
+                  <td>
+                    {% if order.order_type == 'custom' %}
+                      Custom {{ order.flavour }} Cake
+                    {% elif order.order_type == 'cupcake_mix' %}
+                      Cupcake Mix ({{ (order.items|length if order.items else 0) }} types)
+                    {% else %}
+                      {{ order.cake_name }}
+                    {% endif %}
+                  </td>
+                  <td><strong class="text-success">₹{{ order.total_price }}</strong></td>
+                  <td>
+                    <span class="badge bg-primary">{{ order.payment_method or 'UPI' }}</span>
+                  </td>
+                  <td>
+                    <span class="badge 
+                      {% if order.payment_status == 'Paid' %}bg-success
+                      {% elif order.payment_status == 'Pending' %}bg-warning
+                      {% else %}bg-secondary{% endif %}">
+                      {{ order.payment_status }}
+                    </span>
+                  </td>
+                  <td>
+                    <a href="#" class="btn btn-sm btn-outline-primary" onclick="sendWhatsAppReceipt('{{ order.order_id }}', '{{ order.phone }}')">
+                      <i class="fab fa-whatsapp"></i> Receipt
+                    </a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% if not orders %}
+          <div class="text-center py-5">
+            <i class="fas fa-wallet fa-4x text-muted mb-4"></i>
+            <h4 class="text-muted mb-3">No payment history</h4>
+            <p class="lead text-muted">Your first order will appear here!</p>
+            <a href="{{ url_for('gallery.gallery') }}" class="btn btn-primary btn-lg">
+              <i class="fas fa-shopping-bag me-2"></i>Start Shopping
+            </a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function sendWhatsAppReceipt(orderId, phone) {
+  fetch('/order/whatsapp-receipt', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: `order_id=${orderId}&phone=${phone}`
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) window.open(data.whatsapp_url, '_blank');
+  });
+}
+</script>
+{% endblock %}

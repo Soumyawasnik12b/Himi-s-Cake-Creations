@@ -1,0 +1,12 @@
+{
+  "coupons": [
+    {
+      "code": "WELCOME10",
+      "discount_type": "percent",
+      "discount_value": 10,
+      "min_order_value": 500,
+      "active": true,
+      "expires_on": "2026-12-31"
+    }
+  ]
+}

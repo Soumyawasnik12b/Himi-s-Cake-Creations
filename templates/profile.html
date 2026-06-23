@@ -1,0 +1,849 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Dashboard - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/customer-dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/customer-dashboard-addons.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .top-banner {
+    background: linear-gradient(135deg, rgba(255,107,157,0.95), rgba(168,237,234,0.95));
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  
+  .btn-master-menu {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 16px;
+    color: white;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+  
+  .btn-master-menu:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.05);
+    color: white;
+  }
+  
+  .dashboard-welcome {
+    color: white;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  
+  .live-badge {
+    font-size: 0.85rem;
+    margin-left: 1rem;
+    color: #065f46;
+    background: rgba(186,220,88,0.2);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+  }
+  
+  .live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: pulse 1.5s infinite;
+    margin-right: 0.5rem;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  
+  .offcanvas {
+    background: rgba(15,23,42,0.98);
+    backdrop-filter: blur(30px);
+    border-left: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* Wishlist card styles */
+  .wishlist-cake-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .wishlist-cake-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+  }
+  .wishlist-cake-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 16px 16px 0 0;
+  }
+  .wishlist-cake-placeholder {
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(135deg, #ff6b9d, #a8edea);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px 16px 0 0;
+  }
+  .btn-wishlist-remove {
+    transition: all 0.2s ease;
+  }
+  .btn-wishlist-remove:hover {
+    background-color: #dc3545;
+    color: white;
+    border-color: #dc3545;
+  }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer-dashboard.js') }}"></script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>AOS.init({ duration: 800 });</script>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper customer-dashboard">
+  <!-- Minimal Top Banner -->
+  <div class="top-banner" style="padding-left: 0; padding-right: 0; margin-left: -12px; margin-right: -12px;">
+    <div class="container-fluid px-4">
+      <div class="row align-items-center">
+        <div class="col-auto">
+          <button class="btn-master-menu" data-bs-toggle="offcanvas" data-bs-target="#masterMenuOffcanvas" aria-controls="masterMenuOffcanvas">
+            <i class="fas fa-bars fa-lg"></i>
+          </button>
+        </div>
+        <div class="col">
+          <h2 class="dashboard-welcome m-0">{{ user.name or session.user_name }} 👋</h2>
+          <p class="dashboard-subtitle mb-0">Here's what's happening with your orders</p>
+
+        </div>
+        <div class="col-auto">
+          <div class="dropdown">
+            <button class="btn btn-icon-quick d-flex align-items-center gap-2 p-2" data-bs-toggle="dropdown">
+              <i class="fas fa-search fs-5"></i>
+              <i class="fas fa-bell fs-5 position-relative">
+                <span class="quick-badge position-absolute top-0 end-0">3</span>
+              </i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end p-3" style="min-width: 300px;">
+              <li class="mb-3">
+                <h6 class="dropdown-header mb-1">Quick Search</h6>
+                <input type="text" class="form-control form-control-sm" id="quickSearch" placeholder="Search orders...">
+              </li>
+              <li>
+                <h6 class="dropdown-header">Notifications</h6>
+                <a class="dropdown-item py-2" href="#">Order #HCC123 delivered</a>
+                <a class="dropdown-item py-2" href="#">New cake recommendation</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Main Content - Full Width -->
+<main class="main-content p-4">
+
+  <!-- Stats Grid -->
+  <section class="stats-section mb-5">
+
+    <div class="stats-grid">
+      <!-- Total Orders -->
+      <a href="{{ url_for('orders.user_orders') }}" class="stat-card card-link" style="text-decoration: none; color: inherit;">
+        <div class="stat-icon">
+          <i class="fas fa-shopping-bag text-orange-500"></i>
+        </div>
+        <div class="stat-value">
+          {{ orders|length|default(0) }}
+        </div>
+        <div class="stat-label">Total Orders</div>
+      </a>
+
+      <!-- Active Orders -->
+{% set active_orders_count = orders|rejectattr('order_status', 'equalto', 'Delivered')|rejectattr('order_status', 'equalto', 'Cancelled')|list|length %}
+<a href="javascript:void(0);"
+   class="stat-card card-link active-orders-card"
+   id="activeOrdersCard">
+
+    <div class="stat-icon">
+        <i class="fas fa-clock text-yellow-500"></i>
+    </div>
+
+    <div class="stat-value">
+        {% if active_orders_count == 0 %}
+          No active orders yet
+        {% else %}
+          {{ active_orders_count }}
+        {% endif %}
+    </div>
+
+    <div class="stat-label">Active Orders</div>
+
+    <div class="card-hover-text">
+        View Active Orders →
+    </div>
+</a>
+
+<style id="xpjjlwm">
+.active-orders-card{
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    cursor: pointer;
+}
+
+.active-orders-card:hover{
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.25);
+    border-color: #ff4fa3;
+}
+
+.card-hover-text{
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    font-size: 13px;
+    color: #ff4fa3;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.active-orders-card:hover .card-hover-text{
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+
+<script id="h8i6gf">
+document.addEventListener("DOMContentLoaded", function () {
+
+    const activeOrdersCard = document.getElementById("activeOrdersCard");
+
+    activeOrdersCard.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const ordersSection = document.getElementById("orders-content");
+
+        if (ordersSection) {
+            ordersSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+            ordersSection.classList.add("orders-highlight");
+
+            setTimeout(() => {
+                ordersSection.classList.remove("orders-highlight");
+            }, 2000);
+        }
+    });
+
+});
+</script>
+
+<style id="ykjsd9">
+.orders-highlight{
+    animation: glowPulse 1s ease infinite alternate;
+}
+
+@keyframes glowPulse{
+    from{
+        box-shadow: 0 0 0 rgba(255,105,180,0);
+    }
+    to{
+        box-shadow: 0 0 25px rgba(255,105,180,0.35);
+    }
+}
+</style>
+
+      <!-- Delivered Orders -->
+      <a href="javascript:void(0);"
+         class="stat-card card-link"
+         data-bs-toggle="tab"
+         data-bs-target="#orders-content"
+         data-orders-status="Delivered">
+        <div class="stat-icon">
+          <i class="fas fa-check-circle text-green-500"></i>
+        </div>
+        <div class="stat-value">
+{{ orders|selectattr('order_status', 'equalto', 'Delivered')|list|length }}
+        </div>
+        <div class="stat-label">Delivered Orders</div>
+      </a>
+
+      <!-- Wishlist Items -->
+      <a href="#" class="stat-card card-link" data-bs-toggle="modal" data-bs-target="#wishlistModal">
+        <div class="stat-icon">
+          <i class="fas fa-heart text-pink-500"></i>
+        </div>
+        <div class="stat-value">
+          {{ (user.likes|length if user.likes else liked_cakes_data|length)|default(0) }}
+        </div>
+        <div class="stat-label">Wishlist Items</div>
+      </a>
+    </div>
+
+
+  </section>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="dashboardTabContent">
+      <!-- Dashboard Content -->
+      <div class="tab-pane fade show active" id="dashboard-content">
+        <!-- Elite Quick Actions - 2 per row -->
+        <div class="d-flex justify-content-center flex-wrap gap-4 mb-5">
+          <a href="{{ url_for('gallery.gallery') }}" class="action-card">
+            <div class="action-icon fs-1 mb-3">🍰</div>
+            <h4 class="action-title mb-2">Browse Gallery</h4>
+            <p class="action-desc mb-0">Premium cake collection</p>
+          </a>
+          <a href="{{ url_for('gallery.cupcake_customize') }}" class="action-card">
+            <div class="action-icon fs-1 mb-3">🧁</div>
+            <h4 class="action-title mb-2">Quick Mix</h4>
+            <p class="action-desc mb-0">Customize cupcakes</p>
+          </a>
+          <a href="{{ url_for('customize.customize') }}" class="action-card">
+            <div class="action-icon fs-1 mb-3">🎂</div>
+            <h4 class="action-title mb-2">Custom Cakes</h4>
+            <p class="action-desc mb-0">Design your dream cake</p>
+          </a>
+          {% set recent_order = orders|last if orders else none %}
+          <a href="{% if recent_order %}{{ url_for('order.track_order', order_id=recent_order.order_id) }}{% else %}#orders-content{% endif %}" class="action-card">
+
+
+            <div class="action-icon fs-1 mb-3">📦</div>
+            <h4 class="action-title mb-2">Track Order</h4>
+            <p class="action-desc mb-0">{{ 'Live: #' ~ recent_order.order_id if recent_order else 'View Orders' }}</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Orders Content -->
+  <div class="tab-pane fade" id="orders-content">
+        <div class="card shadow-lg border-0">
+          <div class="card-header bg-transparent border-0 pb-0">
+            <h4 class="mb-0"><i class="fas fa-clock me-2 text-orange"></i>Recent Orders</h4>
+          </div>
+          <div class="card-body p-4">
+            {% set recent_orders = orders|sort(attribute='order_date', reverse=true)|list|slice(6) %}
+
+            {% if recent_orders %}
+            <div class="row g-4">
+              {% for order in recent_orders %}
+              <div class="col-lg-6 col-xl-4">
+                <div class="order-card h-100">
+                  <div class="p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start mb-4">
+                      <div class="order-left">
+                        <img src="{{ order.image_url if order.image_url else url_for('static', filename='images/cake-placeholder.jpg') }}" 
+                             alt="{{ order.cake_name or 'Custom Cake' }}" 
+                             class="order-image shadow-sm" style="width: 90px; height: 90px; border-radius: 12px; object-fit: cover;">
+                      </div>
+                      <div class="flex-grow-1 ms-3">
+                        <h5 class="fw-bold mb-2">{{ order.cake_name or 'Custom ' ~ order.flavour|default('Cake') }}</h5>
+                        <p class="order-id mb-1">
+                          <small>ID: {{ order.order_id }}</small>
+                        </p>
+                        <p class="text-muted small mb-2">
+                          <i class="fas fa-calendar me-1"></i>{{ order.order_date }}
+                        </p>
+                      </div>
+                      <div class="text-end">
+                        <div class="fw-bold text-primary h6 mb-3">₹{{ order.total_price }}</div>
+                        {% set status = order.order_status|lower %}
+                        <span class="status-badge 
+                          {%- if 'delivered' in status %} bg-success
+                          {%- elif 'cancel' in status %} bg-danger
+                          {%- elif 'process' in status or 'received' in status %} bg-warning
+                          {%- else %} bg-info {%- endif %}
+                          px-3 py-2 rounded-pill fw-semibold d-block mb-3">
+                          {{ order.order_status|title }}
+                        </span>
+                        <div class="d-grid gap-2">
+                          <a href="/order/tracking/{{ order.order_id }}" class="btn btn-primary btn-sm fw-semibold border-radius-25 py-2">
+                            <i class="fas fa-eye me-1"></i>View Details
+                          </a>
+                          <button onclick="confirmReorder('{{ order.order_id }}')" class="btn btn-success btn-sm fw-semibold border-radius-25 py-2">
+                            <i class="fas fa-redo me-1"></i>Reorder
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+            <div class="text-center mt-4 pt-4 border-top">
+              <a href="{{ url_for('orders.user_orders') }}" class="btn btn-outline-primary">
+                <i class="fas fa-list me-2"></i>View All Orders
+              </a>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+              <i class="fas fa-birthday-cake fa-5x text-muted mb-4"></i>
+              <h4 class="text-muted">No recent orders</h4>
+              <p class="lead text-muted">Your delicious cakes will appear here!</p>
+              <a href="{{ url_for('gallery.gallery') }}" class="btn btn-primary">
+                <i class="fas fa-shopping-bag me-2"></i>Browse Cakes
+              </a>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Addresses Content (Placeholder) -->
+      <div class="tab-pane fade" id="addresses-content">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+              <div class="card-body p-5">
+                <h4><i class="fas fa-map-marker-alt me-2 text-primary"></i>Saved Addresses</h4>
+                <p class="text-muted mb-4">Manage your delivery addresses here.</p>
+                {% if user.address %}
+                <div class="alert alert-info">
+                  <h6>Default Address</h6>
+                  <p>{{ user.address }}</p>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                  <i class="fas fa-map-marker-alt fa-4x text-muted mb-4"></i>
+                  <p class="lead text-muted">No addresses saved yet</p>
+                  <p>Add your first delivery address in Profile tab.</p>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Wishlist Content -->
+      <div class="tab-pane fade" id="wishlist-content">
+        <div class="row g-4">
+          {% for cake in liked_cakes_data %}
+          <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card wishlist-cake-card h-100 shadow-sm">
+              {% if cake.image %}
+              <img src="{{ url_for('static', filename='images/' ~ cake.image) }}" class="wishlist-cake-img" alt="{{ cake.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="wishlist-cake-placeholder" style="display:none;">
+                <i class="fas fa-birthday-cake fa-3x text-white"></i>
+              </div>
+              {% else %}
+              <div class="wishlist-cake-placeholder">
+                <i class="fas fa-birthday-cake fa-3x text-white"></i>
+              </div>
+              {% endif %}
+              <div class="card-body p-3 d-flex flex-column">
+                <h6 class="card-title fw-bold mb-1">{{ cake.name }}</h6>
+                <p class="text-muted small mb-2 text-truncate">{{ cake.description or 'Premium quality cake' }}</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <span class="fw-bold text-primary">₹{{ cake.price }}</span>
+                  <button class="btn btn-sm btn-outline-danger btn-wishlist-remove" data-cake-id="{{ cake.id }}">
+                    <i class="fas fa-heart-broken me-1"></i>Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+          
+          {% if not liked_cakes_data %}
+          <div class="col-12 text-center py-5">
+            <i class="fas fa-heart-broken fa-5x text-muted mb-4"></i>
+            <h4 class="text-muted mb-3">Your wishlist is empty</h4>
+            <p class="lead text-muted mb-4">Browse our gallery and like your favorites!</p>
+            <a href="{{ url_for('gallery.gallery') }}" class="btn btn-outline-primary btn-lg px-5">
+              Start Exploring
+            </a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Profile Content -->
+      <div class="tab-pane fade" id="profile-content">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+              <div class="card-body p-5">
+                <div class="text-center mb-5">
+                  <div class="profile-avatar mb-4">
+                    <i class="fas fa-user-circle fa-4x"></i>
+                  </div>
+                  <h3>{{ user.name or 'Customer' }}</h3>
+                  <p class="text-muted lead">Premium Member since {{ user.joined }}</p>
+                </div>
+                
+                <form id="profileForm">
+                  <div class="row g-4">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Full Name</label>
+                      <input type="text" class="form-control form-control-lg" name="name" value="{{ user.name or '' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Email</label>
+                      <input type="email" class="form-control form-control-lg" name="email" value="{{ user.email or '' }}">
+                    </div>
+                  </div>
+                  
+                  <div class="row g-4 mt-3">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Phone</label>
+                      <input type="tel" class="form-control form-control-lg bg-light" value="{{ user.phone or session.user_phone }}" readonly>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Member Since</label>
+                      <input type="text" class="form-control form-control-lg bg-light" value="{{ user.joined }}" readonly>
+                    </div>
+                  </div>
+                  
+                  <div class="mt-4">
+                    <label class="form-label fw-semibold">Delivery Address</label>
+                    <textarea class="form-control form-control-lg" name="address" rows="4" placeholder="Enter your delivery address...">{{ user.address or '' }}</textarea>
+                  </div>
+                  
+                  <div class="text-end mt-5">
+                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                      <i class="fas fa-save me-2"></i>Save Changes
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Content -->
+      <div class="tab-pane fade" id="settings-content">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="card border-0 shadow">
+              <div class="card-body p-5">
+                <h4 class="card-title mb-4">
+                  <i class="fas fa-palette me-2 text-primary"></i>Appearance
+                </h4>
+                <div class="form-check form-switch form-switch-lg d-flex align-items-center p-3 rounded-3 border" style="border-color: rgba(0,0,0,0.1) !important;">
+                  <input class="form-check-input" type="checkbox" id="themeToggle">
+                  <label class="form-check-label ms-3 mb-0 w-100" for="themeToggle">
+                    Dark Mode
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card border-0 shadow">
+              <div class="card-body p-5">
+                <h4 class="card-title mb-4">
+                  <i class="fas fa-bell me-2 text-warning"></i>Notifications
+                </h4>
+                <div class="row g-3">
+                  <div class="col-6">
+                    <div class="form-check form-switch d-flex align-items-center p-3 rounded-3 border" style="border-color: rgba(0,0,0,0.1) !important;">
+                      <input class="form-check-input" type="checkbox" id="emailNotif" checked>
+                      <label class="form-check-label ms-3 mb-0" for="emailNotif">
+                        Email
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="form-check form-switch d-flex align-items-center p-3 rounded-3 border" style="border-color: rgba(0,0,0,0.1) !important;">
+                      <input class="form-check-input" type="checkbox" id="smsNotif" checked>
+                      <label class="form-check-label ms-3 mb-0" for="smsNotif">
+                        SMS
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Support Content -->
+      <div class="tab-pane fade" id="support-content">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="support-card text-center p-5 border rounded-4 shadow-lg">
+              <i class="fas fa-phone fa-3x text-success mb-4"></i>
+              <h5>Call Us</h5>
+              <p class="lead mb-0">+91 91311 55097</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="support-card text-center p-5 border rounded-4 shadow-lg">
+              <i class="fab fa-whatsapp fa-3x text-success mb-4"></i>
+              <h5>WhatsApp</h5>
+              <p class="lead mb-0">Quick chat support</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="support-card text-center p-5 border rounded-4 shadow-lg">
+              <i class="fas fa-envelope fa-3x text-primary mb-4"></i>
+              <h5>Email Support</h5>
+              <p class="lead mb-4">support@himiscakes.com</p>
+              <a href="#" class="btn btn-outline-primary">Send Message</a>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="card shadow-lg">
+              <div class="card-body p-4">
+                <h5>Recent Tickets</h5>
+                <div class="list-group list-group-flush">
+                  <a href="#" class="list-group-item list-group-item-action px-4 py-3">
+                    <div class="row align-items-center">
+                      <div class="col-auto">
+                        <span class="badge bg-warning">Open</span>
+                      </div>
+                      <div class="col">
+                        <h6 class="mb-1">Order delay #HCC123</h6>
+                        <small class="text-muted">2 hours ago</small>
+                      </div>
+                    </div>
+                  </a>
+       
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Fixed Sidebar (Zomato-style) -->
+  <div class="sidebar" style="display:none; position: fixed; left: 0; top: 0; z-index: 1050;">
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="masterMenuOffcanvas" aria-labelledby="masterMenuLabel" style="max-width: 320px;">
+    <div class="offcanvas-header border-bottom">
+      <div class="sidebar-logo-small">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Himi's Cakes" class="me-3" style="height: 40px; border-radius: 8px;">
+        <h5>Himi's Cakes</h5>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+      <ul class="list-unstyled">
+        <li><a class="sidebar-nav-link p-4 active" href="#dashboard-content" data-bs-toggle="tab">
+          <i class="fas fa-tachometer-alt me-3"></i>Dashboard
+        </a></li>
+        <li><a class="sidebar-nav-link p-4" href="#orders-content" data-bs-toggle="tab">
+          <i class="fas fa-shopping-bag me-3"></i>Orders
+          {% if orders %}
+          <span class="badge bg-danger ms-auto">{{ orders|length }}</span>
+          {% endif %}
+        </a></li>
+        <li><a class="sidebar-nav-link p-4" href="#wishlist-content" data-bs-toggle="tab">
+          <i class="fas fa-heart me-3"></i>Wishlist
+          <span class="badge bg-danger ms-auto">{{ user.likes|length if user.likes else liked_cakes_data|length }}</span>
+        </a></li>
+        <li><a class="sidebar-nav-link p-4" href="#profile-content" data-bs-toggle="tab">
+          <i class="fas fa-user me-3"></i>Profile
+        </a></li>
+        <li><a class="sidebar-nav-link p-4" href="#addresses-content" data-bs-toggle="tab">
+          <i class="fas fa-map-marker-alt me-3"></i>Addresses
+        </a></li>
+        <li><a class="sidebar-nav-link p-4" href="#settings-content" data-bs-toggle="tab">
+          <i class="fas fa-cog me-3"></i>Settings
+        </a></li>
+        <li><a class="sidebar-nav-link p-4" href="#support-content" data-bs-toggle="tab">
+          <i class="fas fa-headset me-3"></i>Support
+        </a></li>
+        <li class="p-4 pt-0">
+          <hr class="sidebar-divider">
+        </li>
+        <li><a class="sidebar-nav-link text-danger p-4" href="{{ url_for('auth.logout') }}">
+          <i class="fas fa-sign-out-alt me-3"></i>Logout
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Orders Modal -->
+<div class="modal fade" id="ordersModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-shopping-bag me-2"></i>All Orders ({{ orders|length|default(0) }})</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        {% if orders %}
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in orders|sort(attribute='order_date', reverse=true) %}
+              <tr>
+                <td><strong>{{ order.order_id }}</strong></td>
+                <td>{{ order.order_date }}</td>
+                <td>
+                  {% if order.order_type == 'custom' %}
+                    Custom {{ order.flavour }}
+                  {% else %}
+                    {{ order.cake_name }}
+                  {% endif %}
+                </td>
+                <td><span class="badge bg-{{ order.order_status|lower }} px-2 py-1">{{ order.order_status }}</span></td>
+                <td>₹{{ order.total_price }}</td>
+                <td>
+                  <a href="{{ url_for('order.track_order', order_id=order.order_id) }}" class="btn btn-sm btn-outline-primary" target="_blank">
+                    Track
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+          <i class="fas fa-shopping-bag fa-3x text-muted mb-3"></i>
+          <p class="text-muted">No orders placed yet</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Spent Modal -->
+<div class="modal fade" id="spentModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-indian-rupee-sign me-2 text-success"></i>Spending Breakdown</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row text-center mb-4">
+          <div class="col">
+            <h2>₹{{ orders|sum(attribute='total_price')|default(0)|int }}</h2>
+            <p class="text-muted">Total Spent</p>
+          </div>
+        </div>
+        {% if orders %}
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Order</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in orders|sort(attribute='order_date', reverse=true) %}
+              <tr>
+                <td>{{ order.order_date }}</td>
+                <td>{{ order.order_id }}</td>
+                <td><strong>₹{{ order.total_price }}</strong></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="text-end mt-3">
+          <button class="btn btn-primary" data-bs-dismiss="modal">View All Orders</button>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+          <i class="fas fa-wallet fa-3x text-muted mb-3"></i>
+          <p class="text-muted">No spending history</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Wishlist Modal -->
+<div class="modal fade" id="wishlistModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-heart me-2 text-danger"></i>Wishlist ({{ liked_cakes_data|length|default(0) }})</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        {% if liked_cakes_data %}
+        <div class="row g-4">
+          {% for cake in liked_cakes_data %}
+          <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card wishlist-cake-card h-100 shadow-sm">
+              {% if cake.image %}
+              <img src="{{ url_for('static', filename='images/' ~ cake.image) }}" class="wishlist-cake-img" alt="{{ cake.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="wishlist-cake-placeholder" style="display:none;">
+                <i class="fas fa-birthday-cake fa-3x text-white"></i>
+              </div>
+              {% else %}
+              <div class="wishlist-cake-placeholder">
+                <i class="fas fa-birthday-cake fa-3x text-white"></i>
+              </div>
+              {% endif %}
+              <div class="card-body p-3 d-flex flex-column">
+                <h6 class="card-title fw-bold mb-1">{{ cake.name }}</h6>
+                <p class="text-muted small mb-2 text-truncate">{{ cake.description or 'Premium quality cake' }}</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <span class="fw-bold text-primary">₹{{ cake.price }}</span>
+                  <button class="btn btn-sm btn-outline-danger btn-wishlist-remove" data-cake-id="{{ cake.id }}">
+                    <i class="fas fa-heart-broken me-1"></i>Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+          <i class="fas fa-heart-broken fa-4x text-muted mb-4"></i>
+          <h4>Your wishlist is empty</h4>
+          <a href="{{ url_for('gallery.gallery') }}" class="btn btn-primary">Browse Cakes</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Quick notification toggle
+document.getElementById('quickNotifBtn')?.addEventListener('click', () => {
+  const btn = document.getElementById('notifBtn');
+  btn.click();
+});
+</script>
+{% endblock %}

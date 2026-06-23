@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Customers - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin-theme.css') }}">
+{% endblock %}
+
+{% block content %}
+<style>
+    .admin-card {
+        border: 0;
+        border-radius: 14px;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+    }
+    .stat-card {
+        border-radius: 14px;
+        border: 0;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+        min-height: 98px;
+    }
+    .stat-card .stat-inner {
+        position: relative;
+        z-index: 2;
+        padding: 16px 16px;
+    }
+    .stat-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(212,175,55,0.25), rgba(190,64,255,0.18));
+        opacity: .95;
+    }
+    .stat-kpi {
+        font-weight: 900;
+        font-size: 26px;
+        letter-spacing: .2px;
+        margin-top: 4px;
+    }
+    .stat-label {
+        font-weight: 700;
+        opacity: .92;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+    }
+    .hover-lift {
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 34px rgba(0,0,0,0.10) !important;
+    }
+    .table thead th {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .7px;
+        opacity: .9;
+    }
+    .badge-soft {
+        background: rgba(212, 175, 55, 0.18);
+        color: #111;
+        border: 1px solid rgba(212, 175, 55, 0.28);
+        font-weight: 700;
+    }
+</style>
+
+<div class="container py-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0"><i class="fas fa-users me-2"></i>Customers</h2>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.dashboard') }}"><i class="fas fa-arrow-left me-2"></i>Back</a>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-12">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+                        <div>
+                            <p class="mb-2"><strong>Admin Customer Center</strong></p>
+                            <p class="text-muted mb-0">Review customer profiles, order history, and support-related customer data from this page.</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-sm btn-outline-primary hover-lift" href="#"><i class="fas fa-file-export me-2"></i>Export</a>
+                            <a class="btn btn-sm btn-outline-dark hover-lift" href="#"><i class="fas fa-plus me-2"></i>Add</a>
+                            <a class="btn btn-sm btn-primary hover-lift" href="#"><i class="fas fa-search me-2"></i>Report</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="col-12 col-md-4">
+            <div class="stat-card hover-lift h-100">
+                <div class="stat-inner">
+                    <div class="stat-label"><i class="fas fa-users me-2"></i>Total Customers</div>
+                    <div class="stat-kpi" id="kpi_total_customers">{{ kpis.total_customers if kpis else 0 }}</div>
+                    <div class="text-muted small">Across all time</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="stat-card hover-lift h-100">
+                <div class="stat-inner">
+                    <div class="stat-label"><i class="fas fa-user-check me-2"></i>Active Customers</div>
+                    <div class="stat-kpi" id="kpi_active_customers">{{ kpis.active_customers if kpis else 0 }}</div>
+                    <div class="text-muted small">Last 90 days</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="stat-card hover-lift h-100">
+                <div class="stat-inner">
+                    <div class="stat-label"><i class="fas fa-receipt me-2"></i>Total Orders</div>
+                    <div class="stat-kpi" id="kpi_total_orders">{{ kpis.total_orders if kpis else 0 }}</div>
+                    <div class="text-muted small">All statuses</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="stat-card hover-lift h-100">
+                <div class="stat-inner">
+                    <div class="stat-label"><i class="fas fa-sync-alt me-2"></i>Repeat Customers</div>
+                    <div class="stat-kpi" id="kpi_repeat_customers">{{ kpis.repeat_customers if kpis else 0 }}</div>
+                    <div class="text-muted small">2+ orders</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="stat-card hover-lift h-100">
+                <div class="stat-inner">
+                    <div class="stat-label"><i class="fas fa-calendar-day me-2"></i>New This Month</div>
+                    <div class="stat-kpi" id="kpi_new_customers_month">{{ kpis.new_customers_month if kpis else 0 }}</div>
+                    <div class="text-muted small">Signup growth</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="stat-card hover-lift h-100">
+                <div class="stat-inner">
+                    <div class="stat-label"><i class="fas fa-star me-2"></i>VIP Customers</div>
+                    <div class="stat-kpi" id="kpi_vip_customers">{{ kpis.vip_customers if kpis else 0 }}</div>
+                    <div class="text-muted small">High intent</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search / Filter -->
+        <div class="col-12">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-12 col-lg-5">
+                            <label class="form-label mb-1"><i class="fas fa-magnifying-glass me-2"></i>Search customer</label>
+                            <input type="text" class="form-control" placeholder="Search by name, email, or phone..." disabled value="(No backend data loaded)">
+                        </div>
+
+                        <div class="col-12 col-lg-3">
+                            <label class="form-label mb-1">Filter</label>
+                            <select class="form-select" disabled>
+                                <option>Active</option>
+                                <option>New</option>
+                                <option>VIP</option>
+                                <option>Repeat buyers</option>
+                                <option>Pending orders</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-lg-2">
+                            <label class="form-label mb-1">Sort</label>
+                            <select class="form-select" disabled>
+                                <option>Newest</option>
+                                <option>Most Orders</option>
+                                <option>Most Spent</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-lg-2 d-grid">
+                            <button class="btn btn-primary" type="button" disabled>
+                                <i class="fas fa-filter me-2"></i>Apply
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-muted small mt-2">
+                        Customer data panel UI is ready. Once customer analytics/API is connected, these controls and table will become live.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Table -->
+        <div class="col-12">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <h5 class="mb-0"><i class="fas fa-table me-2"></i>Customer Table</h5>
+                        <div class="text-muted small">Profiles, order count, and support actions</div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Profile</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Orders</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if customers_rows and customers_rows|length > 0 %}
+                                    {% for c in customers_rows %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center" style="width:34px;height:34px;">
+                                                        <i class="fas fa-user text-muted"></i>
+                                                    </div>
+                                                    {% if c.is_vip %}
+                                                        <span class="badge bg-warning text-dark badge-soft rounded-pill">VIP</span>
+                                                    {% endif %}
+                                                </div>
+                                            </td>
+                                            <td>{{ c.name }}</td>
+                                            <td>{{ c.email if c.email else '-' }}</td>
+                                            <td>{{ c.phone if c.phone else '-' }}</td>
+                                            <td>{{ c.orders_count }}</td>
+                                            <td>{{ c.joined if c.joined else '-' }}</td>
+                                            <td>
+                                                <div class="d-flex gap-2">
+                                                    <a class="btn btn-sm btn-outline-primary" href="#"><i class="fas fa-eye me-1"></i>View</a>
+                                                    <a class="btn btn-sm btn-outline-secondary" href="#"><i class="fas fa-comment me-1"></i>Message</a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted py-5">
+                                            <div class="mb-2">
+                                                <i class="fas fa-info-circle fa-2x text-warning"></i>
+                                            </div>
+                                            <div class="fw-bold mb-1">No customer data available</div>
+                                            <div class="small">No customers/users were found in data/users.json (or customer identifiers are missing).</div>
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div class="text-muted small">Showing {{ customers_rows|length if customers_rows else 0 }} results</div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-secondary btn-sm" type="button" disabled>
+                                <i class="fas fa-undo me-2"></i>Reset
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" type="button" disabled>
+                                <i class="fas fa-sync me-2"></i>Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity + VIP -->
+        <div class="col-12 col-lg-7">
+            <div class="card admin-card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Recent Activity</h5>
+                        <div class="text-muted small">Timeline of meaningful customer events</div>
+                    </div>
+
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex gap-3 align-items-start">
+                            <div class="mt-1">
+                                <span class="badge badge-soft rounded-pill"><i class="fas fa-plus me-1"></i>Update</span>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Waiting for activity feed</div>
+                                <div class="text-muted small">Once connected to orders/tickets, events will appear here.</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex gap-3 align-items-start">
+                            <div class="mt-1">
+                                <span class="badge badge-soft rounded-pill"><i class="fas fa-star me-1"></i>VIP</span>
+                            </div>
+                            <div>
+                                <div class="fw-bold">Loyalty milestones</div>
+                                <div class="text-muted small">Repeat buyers and VIP badges will show activity highlights.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="card admin-card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <h5 class="mb-0"><i class="fas fa-crown me-2"></i>VIP Customers</h5>
+                        <div class="text-muted small">Badges based on loyalty</div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-warning text-dark rounded-pill px-3 py-2"><i class="fas fa-crown me-2"></i>VIP</span>
+                        <span class="badge bg-primary rounded-pill px-3 py-2"><i class="fas fa-bolt me-2"></i>Frequent Buyer</span>
+                        <span class="badge bg-success rounded-pill px-3 py-2"><i class="fas fa-leaf me-2"></i>New Customer</span>
+                        <span class="badge bg-info text-dark rounded-pill px-3 py-2"><i class="fas fa-gem me-2"></i>Premium Member</span>
+                    </div>
+
+                    <div class="alert alert-light border mt-3">
+                        <div class="fw-bold mb-1">Next step</div>
+                        <div class="small text-muted">
+                            Add customer analytics backend to calculate active/repeat/VIP counts and populate the table.
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button class="btn btn-primary" type="button" disabled>
+                            <i class="fas fa-wand-magic-sparkles me-2"></i>Generate Loyalty Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Small helper note to avoid huge blank space -->
+        <div class="col-12">
+            <div class="text-muted small">
+                Tip: This page is accessed from the admin dashboard menu and is designed to become a full customer management panel once customer data is connected.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Server-rendered KPIs + table rows are used when available.
+</script>
+{% endblock %}

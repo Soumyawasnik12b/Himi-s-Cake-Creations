@@ -1,0 +1,488 @@
+/* Hero Section */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100vh; /* Full viewport height */
+  background: url('../../images/cake-bg.png') no-repeat center center/cover;
+  color: #fff;
+  position: relative;
+}
+
+.hero::before,
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.3); /* lighter overlay to show image better */
+}
+
+.hero-content {
+  position: relative; /* keep content above overlay */
+  z-index: 1;
+}
+
+.hero .logo {
+  width: 150px;
+  margin-bottom: 20px;
+}
+
+.hero h1,
+.hero-section .hero-title {
+  font-size: 3em;
+  margin-bottom: 10px;
+  text-shadow: 3px 3px 8px rgba(0,0,0,0.8);
+}
+
+.hero p {
+  font-size: 1.2em;
+  margin-bottom: 20px;
+}
+
+.cta-btn {
+  background-color: #f8b400;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1.2em;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.cta-btn:hover {
+  background-color: #ffcf40;
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.2em;
+  }
+  .hero p {
+    font-size: 1em;
+  }
+  .hero .logo {
+    width: 120px;
+  }
+}
+
+/* Premium Header Styles - Pink Bakery Theme */
+.site-header {
+  background: linear-gradient(135deg, #2D1B36 0%, #4A1942 50%, #6B2354 100%);
+  padding: 15px 0;
+  position: relative;
+  z-index: 1050;
+  box-shadow: 0 4px 20px rgba(107, 35, 84, 0.3);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FF69B4, #FFB6C1, #FF1493, #FF69B4);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease infinite;
+}
+
+.site-header .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-header .logo-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #FF69B4;
+  box-shadow: 0 3px 15px rgba(255, 105, 180, 0.4);
+}
+
+.site-header .brand-text {
+  color: #FF69B4;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.site-header .navbar-toggler {
+  border-color: rgba(255, 105, 180, 0.5);
+}
+
+.site-header .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 105, 180, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.site-header .nav-link {
+  color: #fff !important;
+  font-weight: 500;
+  padding: 10px 18px !important;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  margin: 0 5px;
+  position: relative;
+}
+
+.site-header .nav-link:hover {
+  color: #FF69B4 !important;
+  background: rgba(255, 105, 180, 0.15);
+}
+
+.site-header .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: #FF69B4;
+  transition: width 0.3s ease;
+}
+
+.site-header .nav-link:hover::after {
+  width: 60%;
+}
+
+.site-header .btn-order-now {
+  background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+  color: #fff !important;
+  padding: 10px 25px !important;
+  border-radius: 25px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+  transition: all 0.3s ease;
+}
+
+.site-header .btn-order-now:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+  background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+}
+
+/* Fix Order Now button cutoff on mobile/tablet */
+@media (max-width: 992px) {
+  .site-header .btn-order-now {
+    padding: 12px 32px !important;
+    min-width: 130px !important;
+    white-space: nowrap !important;
+    font-size: 0.95rem !important;
+    flex-shrink: 0 !important;
+    margin-left: 8px;
+  }
+  .site-header .navbar-nav .nav-item .nav-link.btn-order-now {
+    border-radius: 25px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-collapse .btn-order-now {
+    display: inline-block !important;
+    width: auto !important;
+    margin: 5px 0 !important;
+    padding: 10px 25px !important;
+    font-size: 1rem !important;
+  }
+}
+
+/* Premium Footer Styles - Pink Bakery Theme */
+.site-footer {
+  background: linear-gradient(135deg, #2D1B36 0%, #4A1942 50%, #6B2354 100%);
+  color: #fff;
+  padding: 70px 0 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative corner elements */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #FF69B4, #FFB6C1, #FF1493, #FF69B4);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease infinite;
+}
+
+/* Decorative flourishes */
+.site-footer::after {
+  content: "✦ ✦ ✦";
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 105, 180, 0.3);
+  font-size: 1.2rem;
+  letter-spacing: 15px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.site-footer .footer-brand {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.site-footer .footer-logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid #FF69B4;
+  box-shadow: 0 5px 25px rgba(255, 105, 180, 0.5), inset 0 0 20px rgba(255, 105, 180, 0.2);
+  margin-bottom: 18px;
+  transition: transform 0.3s ease;
+}
+
+.site-footer .footer-logo:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.site-footer .footer-brand h4 {
+  color: #FF69B4;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.site-footer .footer-desc {
+  color: #b8c5d6;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 22px;
+  font-style: italic;
+}
+
+/* Social Links */
+.site-footer .social-links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.site-footer .social-links a {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF69B4 0%, #FFB6C1 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a1a2e;
+  font-size: 1.3rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+.site-footer .social-links a:hover {
+  transform: translateY(-5px) scale(1.15);
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.6);
+  background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+}
+
+/* Quick Links & Categories Columns */
+.site-footer h5 {
+  color: #FF69B4;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 28px;
+  position: relative;
+  padding-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+.site-footer h5::after {
+  content: "♦";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  color: #FF1493;
+}
+
+.site-footer .footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer .footer-links li {
+  margin-bottom: 14px;
+}
+
+.site-footer .footer-links a {
+  color: #b8c5d6;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+  position: relative;
+  padding-left: 22px;
+}
+
+.site-footer .footer-links a::before {
+  content: "🎂";
+  position: absolute;
+  left: 0;
+  font-size: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.site-footer .footer-links a:hover {
+  color: #FF69B4;
+  transform: translateX(10px);
+}
+
+.site-footer .footer-links a:hover::before {
+  opacity: 1;
+}
+
+/* Contact Column */
+.site-footer .footer-contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer .footer-contact li {
+  color: #b8c5d6;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 0.95rem;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.site-footer .footer-contact li:hover {
+  background: rgba(255, 105, 180, 0.08);
+  transform: translateX(5px);
+}
+
+.site-footer .footer-contact li i {
+  color: #FF69B4;
+  font-size: 1.15rem;
+  margin-top: 3px;
+  min-width: 20px;
+}
+
+.site-footer .footer-contact li i.fa-map-marker-alt {
+  margin-top: 6px;
+}
+
+/* Footer Bottom */
+.site-footer .footer-bottom {
+  margin-top: 50px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 105, 180, 0.25);
+  text-align: center;
+  position: relative;
+}
+
+.site-footer .footer-bottom::before {
+  content: "❀";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2D1B36;
+  padding: 0 15px;
+  color: #FF69B4;
+  font-size: 1rem;
+}
+
+.site-footer .footer-bottom p {
+  color: #8a9ab0;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.site-footer .footer-bottom p span {
+  color: #FF69B4;
+  font-weight: 600;
+}
+
+/* Column Cards */
+.site-footer .col-lg-4, 
+.site-footer .col-lg-2, 
+.site-footer .col-lg-3 {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 18px;
+  padding: 28px 22px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(255, 105, 180, 0.12);
+  transition: all 0.3s ease;
+}
+
+.site-footer .col-lg-4:hover,
+.site-footer .col-lg-2:hover,
+.site-footer .col-lg-3:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 105, 180, 0.35);
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .site-footer {
+    padding: 50px 0 25px;
+  }
+  
+  .site-footer::after {
+    font-size: 0.9rem;
+    letter-spacing: 10px;
+  }
+  
+  .site-footer .col-lg-4,
+  .site-footer .col-lg-2,
+  .site-footer .col-lg-3 {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+  
+  .site-footer h5::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .site-footer .footer-links a::before {
+    display: none;
+  }
+  
+  .site-footer .footer-links a:hover {
+    transform: none;
+  }
+  
+  .site-footer .footer-contact li {
+    justify-content: center;
+  }
+  
+  .site-footer .footer-contact li:hover {
+    transform: none;
+  }
+}

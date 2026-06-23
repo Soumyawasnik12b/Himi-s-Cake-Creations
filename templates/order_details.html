@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout Details - Himi's Cake Creations{% endblock %}
+
+{% block content %}
+<div class="container" style="padding:60px 0; max-width: 900px;">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0" style="border-radius:20px; overflow:hidden;">
+        <div class="card-header text-white" style="background: linear-gradient(135deg, #D4AF37 0%, #722F37 100%);">
+          <h3 class="mb-0">Delivery Details</h3>
+          <div class="text-white-50 mt-1">Please fill these details before placing your order</div>
+        </div>
+
+        <div class="card-body p-4">
+          {% if pending_payload %}
+            {# Preserve any product-specific payload that triggered this checkout #}
+            <form action="{{ url_for('order.order_summary') }}" method="POST">
+              <input type="hidden" name="order_type" value="{{ pending_payload.get('order_type','custom') }}">
+
+              {# Hidden fields from initial product/cart payload #}
+              {% for key, val in pending_payload.items() %}
+                {% if key in ['customer_name','phone','address','delivery_date','time_slot','message'] %}
+                  {# skip checkout fields we collect on this page #}
+                {% else %}
+                  <input type="hidden" name="{{ key }}" value="{{ val }}">
+                {% endif %}
+              {% endfor %}
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Full Name</label>
+                <input class="form-control" name="customer_name" value="{{ pending_payload.get('customer_name','') }}" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Phone</label>
+                <input class="form-control" name="phone" value="{{ pending_payload.get('phone','') }}" required placeholder="10 digits">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Address</label>
+                <textarea class="form-control" name="address" rows="3" required placeholder="Door no, street, area, city, pincode">{{ pending_payload.get('address','') }}</textarea>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-semibold">Delivery Date</label>
+                  <input class="form-control" name="delivery_date" value="{{ pending_payload.get('delivery_date','') }}" required placeholder="YYYY-MM-DD">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-semibold">Time Slot</label>
+                  <select class="form-select" name="time_slot" required>
+                    {% set ts = pending_payload.get('time_slot','Any') %}
+                    <option value="Any" {% if ts == 'Any' %}selected{% endif %}>Any</option>
+                    <option value="9am-12pm" {% if ts == '9am-12pm' %}selected{% endif %}>9am - 12pm</option>
+                    <option value="12pm-3pm" {% if ts == '12pm-3pm' %}selected{% endif %}>12pm - 3pm</option>
+                    <option value="3pm-6pm" {% if ts == '3pm-6pm' %}selected{% endif %}>3pm - 6pm</option>
+                    <option value="6pm-9pm" {% if ts == '6pm-9pm' %}selected{% endif %}>6pm - 9pm</option>
+                  </select>
+                </div>
+              </div>
+
+              {% if pending_payload.get('order_type') == 'custom' %}
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Message on Cake (optional but recommended)</label>
+                  <textarea class="form-control" name="message" rows="3" placeholder="Write the message you'd like on the cake (e.g., Happy Birthday!)">{{ pending_payload.get('message','') }}</textarea>
+                </div>
+              {% endif %}
+
+              <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn" style="background: #D4AF37; color: white; font-weight:700; flex:1;">
+                  Continue to Order Summary
+                </button>
+                <a href="/" class="btn btn-outline-secondary" style="flex:0;">
+                  Cancel
+                </a>
+              </div>
+            </form>
+          {% else %}
+            <div class="alert alert-warning mb-0">
+              No pending order details found. Please go back and try again.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

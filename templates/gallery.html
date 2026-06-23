@@ -1,0 +1,471 @@
+{% extends "base.html" %}
+
+{% block title %}Cake Gallery - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/like-btn.css') }}">
+<style>
+/* Gallery Hero */
+.gallery-hero {
+    background: linear-gradient(135deg, #FFF8F0 0%, #FFE4EC 50%, #FFF0F5 100%);
+    padding: 80px 0 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.gallery-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(255,105,180,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,182,193,0.15) 0%, transparent 50%);
+}
+.gallery-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: #C71585;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+}
+.gallery-hero p {
+    font-size: 1.2rem;
+    color: #8B7355;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Category Filter Tabs */
+.category-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+.category-tabs .btn {
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+.category-tabs .btn.active {
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    color: white;
+    box-shadow: 0 8px 25px rgba(255,105,180,0.4);
+}
+.category-tabs .btn:not(.active) {
+    background: white;
+    color: #C71585;
+    border-color: #FFB6C1;
+}
+.category-tabs .btn:hover:not(.active) {
+    background: #FFF0F5;
+    transform: translateY(-2px);
+}
+
+/* Search Bar */
+.search-section {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    position: relative;
+    z-index: 1;
+}
+.search-section .input-group {
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+.search-section input {
+    border: none;
+    padding: 18px 25px;
+    font-size: 1.1rem;
+    border-radius: 50px 0 0 50px;
+}
+.search-section button {
+    border: none;
+    padding: 18px 30px;
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    color: white;
+    border-radius: 0 50px 50px 0;
+    font-weight: 600;
+}
+
+/* Cake Grid */
+.cake-grid-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #FFF8F0 0%, #F8F1E9 100%);
+}
+.cake-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+@media (max-width: 1199px) {
+    .cake-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 991px) {
+    .cake-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+    .cake-grid { grid-template-columns: 1fr; }
+}
+
+/* Cake Card */
+.cake-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(255,105,180,0.15);
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+    position: relative;
+}
+.cake-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 25px 60px rgba(255,105,180,0.3);
+    border-color: #FFB6C1;
+}
+.cake-card-img {
+    height: 220px;
+    background: linear-gradient(135deg, #FFF0F5, #FFE4EC);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.cake-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+.cake-card-img i {
+    font-size: 4rem;
+    color: #FFB6C1;
+    z-index: 1;
+    position: absolute;
+}
+
+/* Wishlist Heart */
+.wishlist-heart {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 45px;
+    height: 45px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    border: none;
+}
+.wishlist-heart:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 20px rgba(255,105,180,0.4);
+}
+.wishlist-heart i {
+    font-size: 1.3rem;
+    color: #ddd;
+    z-index: 1;
+    position: static;
+}
+.wishlist-heart.liked i {
+    color: #FF1493;
+}
+
+/* Category Badge */
+.category-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    z-index: 5;
+    letter-spacing: 0.5px;
+}
+.category-badge.birthday { background: linear-gradient(135deg, #FF69B4, #FF1493); color: white; }
+.category-badge.wedding { background: linear-gradient(135deg, #FFD700, #FFA500); color: white; }
+.category-badge.anniversary { background: linear-gradient(135deg, #FF6B6B, #EE5A5A); color: white; }
+.category-badge.festive { background: linear-gradient(135deg, #FF8C00, #FF7F50); color: white; }
+.category-badge.cupcakes { background: linear-gradient(135deg, #DA70D6, #BA55D3); color: white; }
+.category-badge.pastries { background: linear-gradient(135deg, #20B2AA, #48D1CC); color: white; }
+.category-badge.brownies { background: linear-gradient(135deg, #4B2E2A, #C7865A); color: white; }
+.category-badge.jar_cakes { background: linear-gradient(135deg, #6D4C41, #D2B48C); color: white; }
+.category-badge.cake_jars { background: linear-gradient(135deg, #6D4C41, #D2B48C); color: white; }
+
+
+
+/* Card Body */
+.cake-card-body {
+    padding: 25px;
+}
+.cake-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #8B4513;
+    margin-bottom: 10px;
+}
+.cake-card-desc {
+    color: #A67C52;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.cake-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #f0e6d2;
+}
+.cake-card-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #FF1493;
+}
+.cake-card-btn {
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255,105,180,0.3);
+}
+.cake-card-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255,105,180,0.5);
+    color: white;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+.empty-state i {
+    font-size: 5rem;
+    color: #FFB6C1;
+    margin-bottom: 25px;
+}
+.empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    color: #C71585;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+.empty-state p {
+    color: #8B7355;
+    font-size: 1.1rem;
+}
+
+/* Results Count */
+.results-count {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    color: #8B7355;
+}
+.results-count strong {
+    color: #C71585;
+}
+
+/* Section Titles */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #C71585;
+    margin-bottom: 15px;
+}
+.section-title p {
+    color: #8B7355;
+    font-size: 1.1rem;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.body.dataset.userLoggedIn = "{% if session.get('user_id') %}true{% else %}false{% endif %}";
+</script>
+<script src="{{ url_for('static', filename='js/gallery-wishlist.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ai_recommendations_widget.js') }}"></script>
+{% endblock %}
+
+
+{% block content %}
+<!-- Gallery Hero -->
+<section class="gallery-hero">
+    <div class="container">
+        <h1>Our Cake Collection 🎂</h1>
+        <p>Explore our handcrafted masterpieces for every celebration</p>
+        
+        <!-- Search Bar -->
+        <form class="search-section" method="GET" action="{{ url_for('gallery.gallery') }}">
+            <div class="input-group">
+                <input type="text" name="search" placeholder="Search for your dream cake..." value="{{ search }}" class="form-control">
+                <button type="submit" class="btn">
+                    <i class="fas fa-search me-2"></i>Search
+                </button>
+            </div>
+        </form>
+        
+        <!-- Category Filter Tabs -->
+        <div class="category-tabs">
+            <a href="{{ url_for('gallery.gallery') }}" class="btn {% if current_category == 'all' %}active{% endif %}">
+                <i class="fas fa-layer-group me-2"></i>All Cakes
+            </a>
+            <a href="{{ url_for('gallery.gallery', category='birthday') }}" class="btn {% if current_category == 'birthday' %}active{% endif %}">
+                <i class="fas fa-birthday-cake me-2"></i>Birthday
+            </a>
+            <a href="{{ url_for('gallery.gallery', category='wedding') }}" class="btn {% if current_category == 'wedding' %}active{% endif %}">
+                <i class="fas fa-rings-wedding me-2"></i>Wedding
+            </a>
+            <a href="{{ url_for('gallery.gallery', category='anniversary') }}" class="btn {% if current_category == 'anniversary' %}active{% endif %}">
+                <i class="fas fa-heart me-2"></i>Anniversary
+            </a>
+            <a href="{{ url_for('gallery.gallery', category='festive') }}" class="btn {% if current_category == 'festive' %}active{% endif %}">
+                <i class="fas fa-star me-2"></i>Festive
+            </a>
+            <a href="{{ url_for('gallery.gallery', category='cupcakes') }}" class="btn {% if current_category == 'cupcakes' %}active{% endif %}">
+                🧁 Cupcakes
+            </a>
+            <a href="{{ url_for('gallery.gallery', category='pastries') }}" class="btn {% if current_category == 'pastries' %}active{% endif %}">
+                🍰 Pastries
+            </a>
+            <a href="{{ url_for('gallery.gallery', category='brownies') }}" class="btn {% if current_category == 'brownies' %}active{% endif %}">
+                🍫 Brownies
+            </a>
+            <a href="{{ url_for('gallery.gallery', category='jar_cakes') }}" class="btn {% if current_category == 'jar_cakes' %}active{% endif %}">
+                🧃 Jar Cakes
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- AI Picks Section -->
+<section class="mb-4" aria-label="AI recommendations">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div>
+                <h3 class="mb-0" style="font-family: 'Playfair Display', serif; color:#C71585;">AI Picks for You</h3>
+                <div class="text-muted">People also liked (based on your wishlist)</div>
+            </div>
+        </div>
+<div class="row g-3 mt-2" data-ai-recs-root data-ai-recs-limit="6">
+
+            <div class="col-12" data-ai-recs-loading style="display:none;">Loading...</div>
+            <div class="col-12" data-ai-recs-list></div>
+        </div>
+    </div>
+</section>
+
+<!-- Cake Grid Section -->
+<section class="cake-grid-section">
+    <div class="container">
+        <!-- Results Count -->
+        {% if search %}
+        <div class="results-count">
+            Showing results for "<strong>{{ search }}</strong>" — <strong>{{ cakes|length }}</strong> cakes found
+        </div>
+        {% else %}
+        <div class="results-count">
+            Showing <strong>{{ cakes|length }}</strong> delicious creations
+        </div>
+        {% endif %}
+        
+        {% if cakes %}
+        <!-- Cake Cards Grid -->
+        <div class="cake-grid">
+            {% for cake in cakes %}
+            <div class="cake-card" data-cake-id="{{ cake.id }}">
+                <div class="cake-card-img">
+                    <!-- Wishlist Heart -->
+                    <button class="wishlist-heart {% if session.get('wishlist') and cake.id in session.wishlist %}liked{% endif %}" data-cake-id="{{ cake.id }}">
+                        <i class="{% if session.get('wishlist') and cake.id in session.wishlist %}fas{% else %}far{% endif %} fa-heart"></i>
+                    </button>
+                    
+<!-- Category Badge -->
+                    <span class="category-badge {{ cake.category }}">{{ cake.category }}</span>
+                    {% if cake.image and cake.image != '' %}
+                    <!-- Optional handcrafted/premium tags (driven by description/category if added later) -->
+                    {% endif %}
+                    
+                    <!-- Cake Image -->
+                    {% if cake.image and cake.image != '' %}
+                    <img src="{{ url_for('static', filename='images/' + cake.image) }}" alt="{{ cake.name }}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <i class="fas fa-birthday-cake" style="display:none;"></i>
+                    {% else %}
+                    <i class="fas fa-birthday-cake"></i>
+                    {% endif %}
+                </div>
+                
+                <div class="cake-card-body">
+                    <h5 class="cake-card-title">{{ cake.name }}</h5>
+                    <p class="cake-card-desc">{{ cake.description }}</p>
+                    <div class="cake-card-footer">
+                        <span class="cake-card-price">₹{{ cake.price }}{% if cake.pack_size %}<small style="font-size:0.7rem; color:#A67C52;">/{{ cake.pack_size }}pcs</small>{% endif %}</span>
+                        <a href="{{ url_for('gallery.cake_detail', cake_id=cake.id) }}" class="cake-card-btn">View</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="empty-state">
+            <i class="fas fa-cookie-bite"></i>
+            <h3>No Cakes Found 😢</h3>
+            <p>{% if search %}We couldn't find any cakes matching "<strong>{{ search }}</strong>". Try a different search term!{% else %}No cakes available in this category yet. Check back soon!{% endif %}</p>
+            <a href="{{ url_for('gallery.gallery') }}" class="btn btn-lg mt-3" style="background: linear-gradient(135deg, #FF69B4, #FF1493); color: white; padding: 15px 40px; border-radius: 30px; font-weight: 600;">
+                <i class="fas fa-home me-2"></i>View All Cakes
+            </a>
+        </div>
+        {% endif %}
+        
+        <!-- CTA Section -->
+        <div class="text-center mt-5 pt-4">
+            <a href="{{ url_for('customize.customize') }}" class="btn btn-lg me-3" style="background: linear-gradient(135deg, #FF69B4, #FF1493); color: white; padding: 15px 40px; border-radius: 30px; font-weight: 600; box-shadow: 0 10px 30px rgba(255,105,180,0.4);">
+                <i class="fas fa-palette me-2"></i>Customize Cake
+            </a>
+            <a href="{{ url_for('gallery.cupcake_customize') }}" class="btn btn-lg" style="background: white; color: #FF1493; border: 2px solid #FF69B4; padding: 15px 40px; border-radius: 30px; font-weight: 600;">
+                🧁 Quick Mix
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

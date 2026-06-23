@@ -1,0 +1,51 @@
+{% if session.admin_logged_in %}
+<style>
+    #sidebar.sidebar .nav a,
+    #sidebar.sidebar .nav a:link,
+    #sidebar.sidebar .nav a:visited,
+    #sidebar.sidebar .nav a:hover,
+    #sidebar.sidebar .nav a:active,
+    #sidebar.sidebar .nav a:focus {
+        display: block;
+        color: #212529 !important;
+        text-decoration: none !important;
+        padding: 10px 12px;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        outline: none;
+    }
+
+    #sidebar.sidebar .nav a:hover,
+    #sidebar.sidebar .nav a:focus {
+        color: #111 !important;
+        background: rgba(212, 175, 55, 0.18);
+        text-decoration: none !important;
+    }
+
+    #sidebar.sidebar .nav a.active,
+    #sidebar.sidebar .nav a.active:link,
+    #sidebar.sidebar .nav a.active:visited {
+        color: #111 !important;
+        background: rgba(212, 175, 55, 0.28);
+        font-weight: 700;
+        text-decoration: none !important;
+    }
+</style>
+
+<nav id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+        <h4>Admin Panel</h4>
+    </div>
+    <ul class="nav flex-column">
+        <li><a class="{% if request.path == url_for('admin.dashboard') %}active{% endif %}" href="{{ url_for('admin.dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a class="{% if request.path == url_for('admin.all_orders') %}active{% endif %}" href="{{ url_for('admin.all_orders') }}"><i class="fas fa-list"></i> All Orders</a></li>
+        <li><a class="{% if request.path == url_for('admin.cake_upload') %}active{% endif %}" href="{{ url_for('admin.cake_upload') }}"><i class="fas fa-images"></i> Cake Upload</a></li>
+        <li><a class="{% if request.path == '/admin/analytics' %}active{% endif %}" href="/admin/analytics"><i class="fas fa-chart-line"></i> Analytics</a></li>
+        <li><a class="{% if request.path == '/admin/inventory' %}active{% endif %}" href="/admin/inventory"><i class="fas fa-box"></i> Inventory</a></li>
+        <li><a class="{% if request.path == url_for('admin.customers') %}active{% endif %}" href="{{ url_for('admin.customers') }}"><i class="fas fa-users"></i> Customers</a></li>
+        <li><a class="{% if request.path == url_for('admin.payments') %}active{% endif %}" href="{{ url_for('admin.payments') }}"><i class="fas fa-credit-card"></i> Payments</a></li>
+        <li><a class="{% if request.path == url_for('admin.reports') %}active{% endif %}" href="{{ url_for('admin.reports') }}"><i class="fas fa-chart-pie"></i> Reports</a></li>
+        <li><a class="{% if request.path == url_for('admin.settings') %}active{% endif %}" href="{{ url_for('admin.settings') }}"><i class="fas fa-cog"></i> Settings</a></li>
+    </ul>
+</nav>
+{% endif %}

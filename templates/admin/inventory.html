@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory Management - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin-theme.css') }}">
+<style>
+    .inventory-page {
+        background: var(--bg-secondary);
+        min-height: calc(100vh - 72px);
+    }
+
+    .inventory-main {
+        padding: 16px 18px 22px;
+    }
+
+    .inventory-header {
+        background: linear-gradient(135deg, #D4AF37 0%, #722F37 100%);
+        color: #fff;
+        border-radius: var(--radius-lg);
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        box-shadow: var(--shadow-soft);
+        margin-bottom: 14px;
+    }
+
+    .inventory-header h2 {
+        margin: 0;
+        font-size: 1.35rem;
+        color: #fff;
+    }
+
+    .stats-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-soft);
+        padding: 14px;
+        margin-bottom: 14px;
+    }
+
+    .stats-card h5 {
+        margin-bottom: 10px;
+        color: var(--text-primary);
+    }
+
+    .stats-card .row > div {
+        color: var(--text-primary);
+    }
+
+    .inventory-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 14px;
+        margin-top: 0;
+    }
+
+    .inventory-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 14px;
+        box-shadow: var(--shadow-soft);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .inventory-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+    }
+
+    .inventory-thumb {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 10px;
+        background: #f3f3f3;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .inventory-card h6 {
+        margin-bottom: 4px;
+        color: var(--text-primary);
+    }
+
+    .inventory-card .text-muted {
+        color: var(--text-muted) !important;
+    }
+
+    .stock-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: .84rem;
+    }
+
+    .stock-high { background: #d4edda; color: #155724; }
+    .stock-medium { background: #fff3cd; color: #856404; }
+    .stock-low { background: #f8d7da; color: #721c24; }
+    .stock-out { background: #f5c6cb; color: #721c24; font-weight: 700; }
+
+    .admin-panel-left {
+        position: sticky;
+        top: 14px;
+    }
+
+    @media (max-width: 992px) {
+        .inventory-main {
+            padding: 10px;
+        }
+
+        .admin-panel-left {
+            position: static;
+            margin-bottom: 12px;
+        }
+
+        .inventory-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .inventory-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid inventory-page">
+    <div class="row">
+        <div class="col-lg-3 col-md-4">
+            <div class="admin-panel-left">
+                {% include "admin/sidebar.html" %}
+            </div>
+        </div>
+
+        <div class="col-lg-9 col-md-8">
+            <div class="inventory-main">
+                <div class="inventory-header">
+                    <h2>Inventory Management</h2>
+                    <a href="{{ url_for('admin.admin_logout') }}" class="btn btn-outline-light">Logout</a>
+                </div>
+
+                <!-- Dark Mode Toggle & Voice -->
+                <div class="dark-toggle">
+                    <label class="form-switch">
+                        <input type="checkbox" id="darkToggle">
+                        <span class="form-switch-slider"><i class="fas fa-moon"></i></span>
+                    </label>
+                </div>
+                <button id="voiceBtn" title="Voice Commands"><i class="fas fa-microphone"></i></button>
+
+                <div class="stats-card">
+                    <h5>Inventory Overview</h5>
+                    <div class="row g-2">
+                        <div class="col-lg-3 col-sm-6">
+                            <div>Total Items: <strong id="total-items">12</strong></div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div>Low Stock: <strong class="text-danger" id="low-stock">2</strong></div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div>Out of Stock: <strong class="text-danger" id="out-stock">0</strong></div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div>Value: <strong>₹{{ stats.total_revenue|default(0) }}</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inventory-grid">
+                    <div class="inventory-card">
+                        <img src="{{ url_for('static', filename='images/cake-bg.png') }}" alt="Vanilla Cake" class="inventory-thumb">
+                        <h6>Vanilla Delight</h6>
+                        <p class="text-muted mb-2">Classic vanilla sponge</p>
+                        <div class="d-flex justify-content-between">
+                            <span class="stock-badge stock-high">Stock: 25</span>
+                            <span>₹450/lb</span>
+                        </div>
+                    </div>
+
+                    <div class="inventory-card">
+                        <img src="{{ url_for('static', filename='images/cake-bg.png') }}" alt="Chocolate" class="inventory-thumb">
+                        <h6>Rich Chocolate</h6>
+                        <p class="text-muted mb-2">Dark chocolate ganache</p>
+                        <div class="d-flex justify-content-between">
+                            <span class="stock-badge stock-medium">Stock: 8</span>
+                            <span>₹550/lb</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+        </div>
+    </div>
+</div>
+{% endblock %}

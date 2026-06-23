@@ -1,0 +1,885 @@
+{% extends "base.html" %}
+
+{% block title %}{{ cake.name }} - Himi's Cake Creations{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Premium bakery - soft pastel aesthetic (clean & elegant) */
+
+.cake-detail-section {
+        padding: 42px 0;
+        background: linear-gradient(180deg, #FFF8F0 0%, #F5E6D3 100%);
+        min-height: 45vh;
+    }
+    
+.cake-detail-image {
+        background:
+            radial-gradient(circle at 50% 44%, rgba(255, 182, 193, 0.22), transparent 34%),
+            radial-gradient(circle at 22% 18%, rgba(255, 248, 240, 0.20), transparent 30%),
+            linear-gradient(135deg, #8B4513 0%, #D2691E 52%, #A0522D 100%);
+        border: 1px solid rgba(210, 180, 140, 0.55);
+        border-radius: 24px;
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+            0 18px 38px rgba(93, 58, 26, 0.16),
+            0 6px 16px rgba(139, 69, 19, 0.10),
+            inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        transition: all 0.3s ease;
+    }
+
+    .cake-detail-image:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 248, 240, 0.62);
+        box-shadow:
+            0 24px 48px rgba(93, 58, 26, 0.20),
+            0 10px 22px rgba(139, 69, 19, 0.14),
+            inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .cake-detail-image::before {
+        content: '';
+        position: absolute;
+        inset: 18px;
+        z-index: 0;
+        border-radius: 20px;
+        background: radial-gradient(circle, rgba(255, 248, 240, 0.18), transparent 64%);
+        filter: blur(6px);
+        pointer-events: none;
+    }
+
+    .cake-detail-image::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(135deg, rgba(255,255,255,0.16), transparent 32%, rgba(0,0,0,0.10));
+        backdrop-filter: blur(1px);
+        transition: opacity 0.3s ease;
+    }
+
+    .cake-detail-image:hover::after {
+        opacity: 0.82;
+    }
+
+    .cake-detail-image i {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 15px 40px rgba(139, 69, 19, 0.3);
+    }
+    
+    .cake-detail-image i {
+        font-size: 10rem;
+        color: #FFB6C1;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .cake-detail-image img {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 20px;
+        transition: transform 0.3s ease;
+    }
+
+    .cake-detail-image:hover img {
+        transform: scale(1.035);
+    }
+    
+.cake-detail-info {
+        display: flex;
+        flex-direction: column;
+        background: rgba(255, 248, 240, 0.78);
+        border: 1px solid rgba(210, 180, 140, 0.45);
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: 0 16px 34px rgba(139, 69, 19, 0.10);
+    }
+
+    .cake-detail-info h1 {
+        font-family: 'Playfair Display', serif;
+        color: #5D3A1A;
+        margin-bottom: 15px;
+        font-size: 2.2rem;
+    }
+
+    
+    .cake-detail-category {
+        display: inline-block;
+        background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+        color: white;
+        padding: 6px 18px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+        text-transform: capitalize;
+        box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+    }
+
+    .cake-detail-desc {
+        color: #6B5344;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+
+    .cake-price-large {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #5D3A1A;
+        margin-bottom: 22px;
+    }
+
+    /* Subtle layout polish for additional sections */
+    .info-card{
+        background: rgba(255,255,255,0.78);
+        border: 1px solid rgba(210, 180, 140, 0.35);
+        border-radius: 18px;
+        padding: 18px 16px;
+        box-shadow: 0 10px 25px rgba(139, 69, 19, 0.06);
+    }
+
+    .info-title{
+        font-family: 'Playfair Display', serif;
+        color: #5D3A1A;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .info-body{
+        color: #6B5344;
+    }
+
+    .info-text{
+        margin: 0 0 8px;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .size-selector {
+        margin-bottom: 25px;
+    }
+    
+    .size-selector label {
+        font-weight: 600;
+        color: #5D3A1A;
+        margin-bottom: 12px;
+        display: block;
+        font-size: 1.1rem;
+    }
+    
+    .size-options {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    
+    .size-option {
+        padding: 12px 22px;
+        border: 2px solid #D2B48C;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: #FFF8F0;
+    }
+    
+    .size-option:hover,
+    .size-option.active {
+        border-color: #8B4513;
+        background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+        color: white;
+    }
+    
+    .quantity-selector {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+    
+    .quantity-selector label {
+        font-weight: 600;
+        color: #5D3A1A;
+        font-size: 1.1rem;
+    }
+    
+    .quantity-selector input {
+        width: 80px;
+        padding: 12px;
+        text-align: center;
+        border: 2px solid #D2B48C;
+        border-radius: 12px;
+        background: #FFF8F0;
+        font-size: 1rem;
+    }
+    
+    .quantity-selector input:focus {
+        border-color: #8B4513;
+        outline: none;
+    }
+    
+    .mb-3 label {
+        font-weight: 600;
+        color: #5D3A1A;
+        margin-bottom: 8px;
+        display: block;
+    }
+    
+    .mb-3 .form-control {
+        border: 2px solid #D2B48C;
+        border-radius: 12px;
+        padding: 12px 15px;
+        background: #FFF8F0;
+        color: #5D3A1A;
+    }
+    
+    .mb-3 .form-control:focus {
+        border-color: #8B4513;
+        box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        outline: none;
+    }
+    
+    .order-buttons {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    /* Make the form content (labels/selects/text) breathe properly */
+    #orderForm .mb-3,
+    #orderForm .flavor-selector,
+    #orderForm .filling-selector,
+    #orderForm .size-selector,
+    #orderForm .quantity-selector {
+        margin-bottom: 18px;
+    }
+
+    /* Improve vertical rhythm inside the thin column */
+    #orderForm .mb-3 label,
+    #orderForm label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #5D3A1A;
+        line-height: 1.35;
+    }
+
+
+    #orderForm .form-control,
+    #orderForm select.form-control,
+    #orderForm textarea.form-control,
+    #orderForm input[type="date"].form-control {
+        width: 100%;
+    }
+
+    /* Make long text/controls not look cramped */
+    #orderForm textarea.form-control {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+
+    .btn-primary-custom {
+        background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+        border: none;
+        padding: 16px 45px;
+        font-size: 1.1rem;
+        border-radius: 30px;
+        color: white;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(139, 69, 19, 0.3);
+    }
+    
+    .btn-primary-custom:hover {
+        background: linear-gradient(135deg, #D2691E 0%, #8B4513 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(139, 69, 19, 0.4);
+        color: white;
+    }
+    
+    .cake-features {
+        background: linear-gradient(135deg, #FFF8F0 0%, #F5E6D3 100%);
+        padding: 30px;
+        border-radius: 20px;
+        border: 2px solid #D2B48C;
+    }
+    
+    .cake-features h5 {
+        color: #5D3A1A;
+        font-family: 'Playfair Display', serif;
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+    }
+    
+    .cake-features li {
+        padding: 12px 0;
+        border-bottom: 1px dashed #D2B48C;
+        color: #6B5344;
+    }
+    
+    .cake-features li:last-child {
+        border-bottom: none;
+    }
+    
+    .cake-features i {
+        color: #D2691E;
+    }
+    
+    .related-cakes {
+        margin-top: 60px;
+        padding-top: 40px;
+        border-top: 2px dashed #D2B48C;
+    }
+    
+    .related-cakes h3 {
+        font-family: 'Playfair Display', serif;
+        color: #5D3A1A;
+        margin-bottom: 30px;
+        font-size: 1.8rem;
+    }
+    
+    .related-cakes .cake-item {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(139, 69, 19, 0.1);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+    }
+    
+    .related-cakes .cake-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(139, 69, 19, 0.2);
+        border-color: #D2B48C;
+    }
+    
+    .related-cakes .cake-image {
+        background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .related-cakes .cake-image i {
+        color: #FFB6C1;
+        font-size: 3rem;
+    }
+    
+    .related-cakes .cake-info {
+        padding: 20px;
+    }
+    
+    .related-cakes .cake-info h5 {
+        font-family: 'Playfair Display', serif;
+        color: #5D3A1A;
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+    }
+    
+    .related-cakes .cake-info p {
+        color: #6B5344;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        margin-bottom: 12px;
+    }
+    
+    .related-cakes .cake-price {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #8B4513;
+    }
+    
+    .related-cakes .btn-view {
+        background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+        border: none;
+        color: white;
+        padding: 10px 22px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+        box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    }
+    
+    .related-cakes .btn-view:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+        color: white;
+    }
+    
+    
+    /* Product layout */
+    .cake-detail-container{
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .cake-detail-hero{
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(280px, 420px) minmax(0, 560px);
+        justify-content: center;
+        align-items: flex-start;
+        gap: clamp(32px, 5vw, 64px);
+    }
+
+    .cake-detail-image-wrap{
+        width: 100%;
+        max-width: 420px;
+        justify-self: end;
+    }
+
+    .cake-detail-info-wrap{
+        width: 100%;
+        max-width: 520px;
+        justify-self: start;
+    }
+
+    /* Avoid conflicting centering behavior from prior layout */
+    .cake-detail-hero-row{
+        margin-left: 0;
+        margin-right: 0;
+        align-items: flex-start;
+    }
+
+    @media (max-width: 991.98px) {
+        .cake-detail-container{
+            max-width: 760px;
+        }
+
+        .cake-detail-hero{
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+
+        .cake-detail-image-wrap,
+        .cake-detail-info-wrap{
+            max-width: 620px;
+            justify-self: center;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .cake-detail-section {
+            padding: 32px 0;
+        }
+
+        .cake-detail-image {
+            margin-bottom: 10px;
+        }
+
+        .cake-detail-image i {
+            font-size: 6rem;
+        }
+
+        .cake-detail-info h1 {
+            font-size: 1.6rem;
+        }
+
+        /* Related cakes spacing */
+        .related-cakes .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .related-cakes .col-md-3 {
+            flex: 0 0 calc(50% - 7px);
+            max-width: calc(50% - 7px);
+        }
+
+        /* Keep controls from overflowing */
+        .quantity-selector input {
+            width: 70px;
+        }
+
+        .order-buttons {
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary-custom {
+            width: 100%;
+            padding: 14px 28px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+        .related-cakes .col-md-3 {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        .order-buttons {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-primary-custom {
+            width: 100%;
+            text-align: center;
+            padding: 14px 20px;
+        }
+
+        .cake-price-large {
+            font-size: 1.9rem;
+        }
+
+        .quantity-selector {
+            justify-content: space-between;
+        }
+
+        .mb-3 .form-control {
+            padding: 12px 12px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="cake-detail-section">
+    <div class="container cake-detail-container">
+        <div class="cake-detail-hero">
+            <div class="cake-detail-image-wrap">
+                <div class="cake-detail-image">
+                    {% if cake.image and cake.image != '' %}
+                    <img src="{{ url_for('static', filename='images/' + cake.image) }}" alt="{{ cake.name }}" loading="lazy">
+                    {% else %}
+                    <i class="fas fa-birthday-cake"></i>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="cake-detail-info-wrap">
+                <div class="cake-detail-info">
+                    <span class="cake-detail-category">{{ category }}</span>
+                    <h1>{{ cake.name }}</h1>
+                    <p class="cake-detail-desc">{{ cake.description }}</p>
+
+                    <div class="cake-price-large">₹{{ cake.price }}</div>
+
+                    <form id="orderForm" data-is-cupcake="{% if category == 'cupcakes' or category == 'pastries' %}true{% else %}false{% endif %}" action="{{ url_for('order.order_summary') }}" method="POST">
+                        <input type="hidden" name="order_type" value="premade">
+                        <input type="hidden" name="cake_id" value="{{ cake.id }}">
+                        <input type="hidden" name="cake_name" value="{{ cake.name }}">
+                        <input type="hidden" name="category" value="{{ category }}">
+                        <input type="hidden" name="cake_price" id="cake_price" value="{{ cake.price }}">
+                        <input type="hidden" name="total_price" id="total_price" value="0">
+                        <input type="hidden" name="delivery_charge" id="delivery_charge" value="0">
+
+                        {# Brownies should show ONLY box options (4/6/9/12) #}
+{% if (category|string)|lower|trim == 'brownies' %}
+                        <div class="mb-3" style="background:#FFF8F0;border:1px solid #D2B48C;border-radius:14px;padding:14px;">
+                            <div style="font-weight:800;color:#5D3A1A;margin-bottom:6px;">Brownies (Size Fixed: 2x2 inch)</div>
+                            <input type="hidden" name="size" value="2">
+                            <div style="color:#6B5344;font-weight:700;font-size:0.95rem;margin-bottom:10px;">Choose your box</div>
+                            <div class="row g-3" id="browniesBoxGrid">
+                                <div class="col-6">
+                                    <label style="display:block;border:2px solid #D2B48C;border-radius:18px;padding:18px;background:white;cursor:pointer;transition:0.3s ease;height:100%;position:relative;">
+                                        <input type="radio" name="brownies_variant" value="basic_4" checked style="position:absolute;top:18px;left:18px;transform:scale(1.1);">
+                                        <div style="font-size:18px;font-weight:700;color:#5c3b1e;margin-left:26px;">Box of 4</div>
+                                        <div style="font-size:22px;font-weight:800;color:#b86b2b;margin-top:8px;margin-left:26px;">₹340</div>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <label style="display:block;border:2px solid #D2B48C;border-radius:18px;padding:18px;background:white;cursor:pointer;transition:0.3s ease;height:100%;position:relative;">
+                                        <input type="radio" name="brownies_variant" value="basic_6" style="position:absolute;top:18px;left:18px;transform:scale(1.1);">
+                                        <div style="font-size:18px;font-weight:700;color:#5c3b1e;margin-left:26px;">Box of 6</div>
+                                        <div style="font-size:22px;font-weight:800;color:#b86b2b;margin-top:8px;margin-left:26px;">₹500</div>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <label style="display:block;border:2px solid #D2B48C;border-radius:18px;padding:18px;background:white;cursor:pointer;transition:0.3s ease;height:100%;position:relative;">
+                                        <input type="radio" name="brownies_variant" value="basic_9" style="position:absolute;top:18px;left:18px;transform:scale(1.1);">
+                                        <div style="font-size:18px;font-weight:700;color:#5c3b1e;margin-left:26px;">Box of 9</div>
+                                        <div style="font-size:22px;font-weight:800;color:#b86b2b;margin-top:8px;margin-left:26px;">₹730</div>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <label style="display:block;border:2px solid #D2B48C;border-radius:18px;padding:18px;background:white;cursor:pointer;transition:0.3s ease;height:100%;position:relative;">
+                                        <input type="radio" name="brownies_variant" value="basic_12" style="position:absolute;top:18px;left:18px;transform:scale(1.1);">
+                                        <div style="font-size:18px;font-weight:700;color:#5c3b1e;margin-left:26px;">Box of 12</div>
+                                        <div style="font-size:22px;font-weight:800;color:#b86b2b;margin-top:8px;margin-left:26px;">₹960</div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        {# Non-brownies: normal cake sizing UI #}
+                        {% if category not in ['cupcakes','pastries','jar_cakes'] %}
+                        <div class="size-selector">
+                            <label>Select Size:</label>
+<div class="size-options">
+                                {% for size, price in prices.items() %}
+                                <label class="size-option">
+                                    <input type="radio" name="size" value="{{ size }}" 
+                                           data-price="{{ price }}" {% if size == '1' %}checked{% endif %}>
+                                    <span>{{ size }} pound</span>
+                                    <span class="d-block" style="font-size: 0.8rem;">₹{{ price }}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+
+                            {# Brownies: hard-disable pound UI if any brownies variant inputs exist #}
+                            <script>
+                              (function(){
+                                const browniesInputs = document.querySelectorAll('input[name="brownies_variant"]');
+                                if (browniesInputs && browniesInputs.length) {
+                                  const sel = document.querySelector('.size-selector');
+                                  if (sel) sel.remove();
+                                }
+                              })();
+                            </script>
+                        </div>
+                        {% endif %}
+
+                        {% endif %}
+
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="quantity" value="1" min="1" max="10" id="quantity">
+                        </div>
+
+                        {% if category == 'cupcakes' or category == 'pastries' %}
+                        <div class="quantity-selector" id="pieces-display">
+                            <label>Total Pieces:</label>
+                            <span style="font-weight: bold; color: #8B4513; font-size: 1.2rem;" id="total-pieces">12 pieces</span>
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label>Delivery Date:</label>
+                            <input type="date" name="delivery_date" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Time Slot:</label>
+                            <select name="time_slot" class="form-control">
+                                <option>Morning (9AM - 12PM)</option>
+                                <option>Afternoon (12PM - 3PM)</option>
+                                <option>Evening (3PM - 6PM)</option>
+                                <option>Night (6PM - 8PM)</option>
+                            </select>
+                        </div>
+
+                        <div class="order-buttons">
+                            <button type="button" class="btn btn-primary-custom" id="btnBuyNow">
+                                Buy Now
+                            </button>
+                            <button type="submit" class="btn btn-primary-custom" id="btnAddToCart" name="cta" value="cart">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <input type="hidden" name="cta_action" id="cta_action" value="buy">
+                    </form>
+
+                    <div class="cake-features mt-4">
+                        <h5>Features:</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check me-2"></i> Freshly Baked</li>
+                            <li><i class="fas fa-check me-2"></i> Premium Ingredients</li>
+                            <li><i class="fas fa-check me-2"></i> Free Delivery above ₹500</li>
+                            <li><i class="fas fa-check me-2"></i> Custom Message on Cake</li>
+                        </ul>
+                    </div>
+
+                    <!-- Product Information Sections -->
+                    <div class="mt-4" aria-label="Product information">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5 class="info-title"><i class="fas fa-seedling me-2"></i>Ingredients</h5>
+                                    <div class="info-body">
+                                        <p class="info-text">Made with premium ingredients and freshly prepared batter.</p>
+                                        <p class="info-text mb-0">Prepared with attention to quality, taste, and freshness.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5 class="info-title"><i class="fas fa-warehouse me-2"></i>Storage</h5>
+                                    <div class="info-body">
+                                        <p class="info-text">Keep refrigerated for best freshness. Consume within 1-2 days.</p>
+                                        <p class="info-text mb-0">Bring to room temperature for ~10 minutes before serving.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5 class="info-title"><i class="fas fa-truck me-2"></i>Delivery</h5>
+                                    <div class="info-body">
+                                        <p class="info-text mb-0">We deliver on your selected date and time slot. Delivery charges may apply as per your order total.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5 class="info-title"><i class="fas fa-wand-magic-sparkles me-2"></i>Customization</h5>
+                                    <div class="info-body">
+                                        <p class="info-text">You can request a custom message on the cake during ordering.</p>
+                                        <p class="info-text mb-0">For specific design requests, add notes in your order.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Cakes -->
+        <div class="related-cakes" id="related-cakes">
+            <h3>Related Cakes</h3>
+            <div class="row g-3">
+                {% for related in related_cakes %}
+                {% if related.id != cake.id %}
+                <div class="col-md-3">
+                    <div class="cake-item" data-cake-id="{{ related.id }}">
+                        <div class="cake-image" style="height: 180px;">
+                            <div class="wishlist-heart unliked" data-cake-id="{{ related.id }}">
+                              <i class="far fa-heart heart-icon"></i>
+                            </div>
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+
+                        <div class="cake-info">
+                            <h5>{{ related.name }}</h5>
+                            <p class="mb-2">{{ related.description }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="cake-price">₹{{ related.price }}</span>
+                                <a href="{{ url_for('gallery.cake_detail', cake_id=related.id) }}" class="btn-view">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+</div>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const form = document.getElementById('orderForm');
+    const btnBuyNow = document.getElementById('btnBuyNow');
+    const btnAddToCart = document.getElementById('btnAddToCart');
+    const ctaAction = document.getElementById('cta_action');
+
+    const isCupcake = form.dataset.isCupcake === 'true';
+
+    if (btnBuyNow) {
+        btnBuyNow.addEventListener('click', () => {
+            if (ctaAction) ctaAction.value = 'buy';
+            form.submit();
+        });
+    }
+
+    if (btnAddToCart) {
+        btnAddToCart.addEventListener('click', () => {
+            // No real cart system exists in current backend; submit the same order flow.
+            if (ctaAction) ctaAction.value = 'cart';
+        });
+    }
+
+
+
+    const sizeOptions = document.querySelectorAll('.size-option input');
+    const cakePrice = {{ cake.price }};
+    const quantityInput = document.getElementById('quantity');
+    const priceInput = document.getElementById('cake_price');
+
+    const browniesBoxInputs = document.querySelectorAll('input[name="brownies_variant"]');
+
+    // Wire up pound-size selector ONLY for cakes (not brownies/jar_cakes/fixed items)
+    if (!isCupcake && "{{ category }}" !== 'brownies' && document.querySelector('.size-selector') !== null && !document.querySelector('input[name="brownies_variant"]')) {
+        sizeOptions.forEach(option => {
+            option.addEventListener('change', function() {
+                document.querySelectorAll('.size-option').forEach(opt => opt.classList.remove('active'));
+                this.closest('.size-option').classList.add('active');
+                updatePrice();
+            });
+        });
+    }
+
+    // Wire up brownies box selection
+    if (browniesBoxInputs && browniesBoxInputs.length) {
+        browniesBoxInputs.forEach(input => {
+            input.addEventListener('change', function() {
+                updatePrice();
+            });
+        });
+    }
+
+    quantityInput.addEventListener('input', updatePrice);
+
+    function updatePrice() {
+        const qty = parseInt(quantityInput.value) || 1;
+
+        // Brownies fixed box pricing
+        if ("{{ category }}" === 'brownies') {
+            const selected = document.querySelector('input[name="brownies_variant"]:checked');
+            const map = {
+                basic_4: 340,
+                basic_6: 500,
+                basic_9: 730,
+                basic_12: 960
+            };
+            const unit = map[(selected && selected.value) ? selected.value : 'basic_4'] || 340;
+            const cakeTotal = unit * qty;
+            const deliveryCharge = cakeTotal >= 500 ? 0 : 50;
+            const grandTotal = cakeTotal + deliveryCharge;
+
+            priceInput.value = cakeTotal;
+            document.getElementById('delivery_charge').value = deliveryCharge;
+            document.getElementById('total_price').value = grandTotal;
+            return;
+        }
+
+        let sizeMult = 1;
+        if (!isCupcake) {
+            const selectedSize = document.querySelector('.size-option input:checked');
+            const sizeValue = selectedSize ? parseFloat(selectedSize.value) : 1;
+            sizeMult = sizeValue;
+        }
+
+        // Cakes only: calculate total including delivery
+        const cakeTotal = Math.round(cakePrice * sizeMult * qty);
+        const deliveryCharge = cakeTotal >= 500 ? 0 : 50;
+        const grandTotal = cakeTotal + deliveryCharge;
+
+        priceInput.value = cakeTotal;
+        document.getElementById('delivery_charge').value = deliveryCharge;
+        document.getElementById('total_price').value = grandTotal;
+
+        if (isCupcake && document.getElementById('total-pieces')) {
+            document.getElementById('total-pieces').textContent = (qty * 12) + ' pieces';
+        }
+    }
+
+// Initial calculation
+updatePrice();
+</script>
+{% endblock %}
